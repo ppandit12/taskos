@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+frontend/dist/
+runs/
+output/
+reports/
+workspace/
+jobs/
+*.zip

@@ -1,0 +1,49 @@
+# Repository adapter for pallets/click.
+# Every command below was verified against Click 8.5.1
+# (cf19179e8e2fd54c601378cec9e0d21bb12b6fb1): 2356 passed, 102 skipped, 1 xfailed.
+#
+# NOTE: the blueprint template used `pip install -e ".[dev]"`. In Click 8.5.x `dev`
+# is a PEP 735 *dependency group* (ruff/tox), not an extra, and it does not include
+# pytest. The correct install is `pip install -e . pytest`.
+repository:
+  name: click
+  slug: pallets/click
+  url: https://github.com/pallets/click
+  language: python
+  license: BSD-3-Clause
+  default_ref: "8.5.1"
+
+environment:
+  base_image: "python:3.11-slim"
+  python_version: "3.11"
+  pytest_version: "8.4.1"
+  workdir: /app
+
+commands:
+  install:
+    - ["pip", "install", "--no-cache-dir", "-e", "."]
+  test: ["python", "-m", "pytest", "-p", "no:cacheprovider", "-q"]
+
+paths:
+  source: src/click
+  tests: tests
+  changelog: CHANGES.md
+
+harbor:
+  version: "0.25.x"
+  agent_timeout_sec: 1800
+  verifier_timeout_sec: 900
+  # Evaluated tasks run without network access (blueprint §9.2).
+  network_mode: "no-network"
+  cpus: 2
+  memory_mb: 4096
+
+# Feature families used to steer ideation toward behavioural variety (blueprint §8.5).
+feature_families:
+  - parameter_processing
+  - command_interaction
+  - context_management
+  - help_documentation
+  - completion
+  - testing_utilities
+  - termui_output

@@ -1,0 +1,30 @@
+# TaskOS task environment: {{ repo_slug }} @ {{ base_commit }}
+# Network is only used at *build* time; task execution runs with network_mode={{ network_mode }}.
+FROM {{ base_image }}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR {{ workdir }}
+
+# Fetch exactly the pinned commit (shallow), verify it, then drop upstream history so the
+# evaluated agent cannot read later commits that might contain the feature.
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}" \
+ && rm -rf .git
+
+RUN pip install -e . "pytest=={{ pytest_version }}"
+
+# Fresh single-commit history: agents may use `git diff`, nothing upstream is visible.
+RUN git init -q \
+ && git add -A \
+ && git -c user.name=taskos -c user.email=taskos@localhost commit -qm "baseline {{ base_commit }}"

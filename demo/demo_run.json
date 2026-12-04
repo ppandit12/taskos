@@ -1,0 +1,3889 @@
+{
+ "demo_label": "SIMULATED DEMO DATA - recorded example, not a live Harbor validation run",
+ "run": {
+  "id": "demo",
+  "repository": "click",
+  "ref": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "status": "completed",
+  "stage": "report",
+  "stage_label": "Writing evidence report",
+  "completed_stages": [
+   "prepare",
+   "analyze",
+   "baseline",
+   "ideate",
+   "filter",
+   "build",
+   "package",
+   "report"
+  ],
+  "settings": {
+   "n_tasks": 5,
+   "simulated": true
+  },
+  "budget_usd": 40.0,
+  "spent_usd": 17.48,
+  "started_at": "2026-12-04T09:00:00+00:00",
+  "completed_at": "2026-12-04T12:03:35+00:00",
+  "error": null,
+  "active": false,
+  "accepted": 5,
+  "n_tasks": 5,
+  "task_counts": {
+   "PACKAGED": 5,
+   "REJECTED": 1
+  },
+  "tasks": [
+   {
+    "id": "demo-task-1",
+    "slot": 1,
+    "title": "Step alignment for IntRange",
+    "state": "PACKAGED",
+    "label": "Passed (packaged)",
+    "attempt": 0,
+    "status_note": "All gates passed",
+    "category": "parameter_processing",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mutation_score": 1.0,
+     "mutation": {
+      "total": 27,
+      "killed": 27,
+      "survived": 0
+     },
+     "second_solver_review": "acceptable",
+     "upstream_leak": "not_found",
+     "precheck": {
+      "f2p": 17,
+      "feature_p2p": 1,
+      "broken": 0,
+      "regressions": 0,
+      "apply_ok": true
+     }
+    },
+    "updated_at": "2026-12-04T09:28:05+00:00"
+   },
+   {
+    "id": "demo-task-2",
+    "slot": 2,
+    "title": "Per-group auto_envvar_prefix override",
+    "state": "PACKAGED",
+    "label": "Passed (packaged)",
+    "attempt": 1,
+    "status_note": "All gates passed",
+    "category": "context_management",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mutation_score": 0.864,
+     "mutation": {
+      "total": 22,
+      "killed": 19,
+      "survived": 3
+     },
+     "second_solver_review": "acceptable",
+     "upstream_leak": "not_found",
+     "precheck": {
+      "f2p": 7,
+      "feature_p2p": 1,
+      "broken": 0,
+      "regressions": 0,
+      "apply_ok": true
+     }
+    },
+    "updated_at": "2026-12-04T09:53:10+00:00"
+   },
+   {
+    "id": "demo-task-3",
+    "slot": 3,
+    "title": "Grouped option sections in help",
+    "state": "PACKAGED",
+    "label": "Passed (packaged)",
+    "attempt": 0,
+    "status_note": "All gates passed",
+    "category": "help_documentation",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mutation_score": 0.857,
+     "mutation": {
+      "total": 28,
+      "killed": 24,
+      "survived": 4
+     },
+     "second_solver_review": "acceptable",
+     "upstream_leak": "not_found",
+     "precheck": {
+      "f2p": 8,
+      "feature_p2p": 1,
+      "broken": 0,
+      "regressions": 0,
+      "apply_ok": true
+     }
+    },
+    "updated_at": "2026-12-04T10:26:15+00:00"
+   },
+   {
+    "id": "demo-task-4",
+    "slot": 4,
+    "title": "Timeout for CliRunner.invoke",
+    "state": "REJECTED",
+    "label": "Not passed",
+    "attempt": 3,
+    "status_note": "Not deterministic after 3 repairs; reserve promoted",
+    "category": "testing_utilities",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      0.67,
+      0.83
+     ]
+    },
+    "updated_at": "2026-12-04T11:06:50+00:00"
+   },
+   {
+    "id": "demo-task-5",
+    "slot": 5,
+    "title": "Custom ETA formatter for progressbar",
+    "state": "PACKAGED",
+    "label": "Passed (packaged)",
+    "attempt": 1,
+    "status_note": "All gates passed",
+    "category": "termui_output",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mutation_score": 0.85,
+     "mutation": {
+      "total": 20,
+      "killed": 17,
+      "survived": 3
+     },
+     "second_solver_review": "acceptable",
+     "upstream_leak": "not_found",
+     "precheck": {
+      "f2p": 10,
+      "feature_p2p": 1,
+      "broken": 0,
+      "regressions": 0,
+      "apply_ok": true
+     }
+    },
+    "updated_at": "2026-12-04T12:01:55+00:00"
+   },
+   {
+    "id": "demo-task-6",
+    "slot": 4,
+    "title": "Choice suggestions for near-miss values",
+    "state": "PACKAGED",
+    "label": "Passed (packaged)",
+    "attempt": 0,
+    "status_note": "All gates passed",
+    "category": "parameter_processing",
+    "gate": {
+     "nop_rewards": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oracle_rewards": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mutation_score": 0.938,
+     "mutation": {
+      "total": 16,
+      "killed": 15,
+      "survived": 1
+     },
+     "second_solver_review": "acceptable",
+     "upstream_leak": "not_found",
+     "precheck": {
+      "f2p": 11,
+      "feature_p2p": 1,
+      "broken": 0,
+      "regressions": 0,
+      "apply_ok": true
+     }
+    },
+    "updated_at": "2026-12-04T10:43:05+00:00"
+   }
+  ],
+  "candidate_counts": {
+   "selected": 6,
+   "reserve": 6,
+   "rejected": 6
+  }
+ },
+ "events": [
+  {
+   "id": 1,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": null,
+   "type": "run.created",
+   "level": "info",
+   "message": "Run created for pallets/click @ 8.5.1 (SIMULATED DEMO)",
+   "payload": {},
+   "created_at": "2026-12-04T09:00:00+00:00"
+  },
+  {
+   "id": 2,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "prepare",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Preparing project",
+   "payload": {
+    "stage": "prepare",
+    "index": 0
+   },
+   "created_at": "2026-12-04T09:00:00+00:00"
+  },
+  {
+   "id": 3,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "prepare",
+   "type": "log",
+   "level": "info",
+   "message": "Pinned 8.5.1 -> cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "payload": {},
+   "created_at": "2026-12-04T09:00:08+00:00"
+  },
+  {
+   "id": 4,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "analyze",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Studying code",
+   "payload": {
+    "stage": "analyze",
+    "index": 1
+   },
+   "created_at": "2026-12-04T09:00:20+00:00"
+  },
+  {
+   "id": 5,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "baseline",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Running original tests",
+   "payload": {
+    "stage": "baseline",
+    "index": 2
+   },
+   "created_at": "2026-12-04T09:00:45+00:00"
+  },
+  {
+   "id": 6,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "baseline",
+   "type": "log",
+   "level": "info",
+   "message": "Baseline green: {'passed': 2371, 'skipped': 22, 'xfailed': 1}",
+   "payload": {},
+   "created_at": "2026-12-04T09:05:45+00:00"
+  },
+  {
+   "id": 7,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "ideate",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Creating task ideas",
+   "payload": {
+    "stage": "ideate",
+    "index": 3
+   },
+   "created_at": "2026-12-04T09:06:40+00:00"
+  },
+  {
+   "id": 8,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "ideate",
+   "type": "candidate.ideated",
+   "level": "info",
+   "message": "18 feature ideas generated",
+   "payload": {},
+   "created_at": "2026-12-04T09:08:30+00:00"
+  },
+  {
+   "id": 9,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "filter",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Selecting distinct ideas",
+   "payload": {
+    "stage": "filter",
+    "index": 4
+   },
+   "created_at": "2026-12-04T09:08:40+00:00"
+  },
+  {
+   "id": 10,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "filter",
+   "type": "candidate.filtered",
+   "level": "info",
+   "message": "6 rejected, 6 reserves, 5 selected; variation matrix written",
+   "payload": {},
+   "created_at": "2026-12-04T09:09:10+00:00"
+  },
+  {
+   "id": 11,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "build",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Building & checking tasks",
+   "payload": {
+    "stage": "build",
+    "index": 5
+   },
+   "created_at": "2026-12-04T09:09:20+00:00"
+  },
+  {
+   "id": 12,
+   "run_id": "demo",
+   "task_id": "demo-task-1",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:10:00+00:00"
+  },
+  {
+   "id": 13,
+   "run_id": "demo",
+   "task_id": "demo-task-1",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:10:05+00:00"
+  },
+  {
+   "id": 14,
+   "run_id": "demo",
+   "task_id": "demo-task-1",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:14:05+00:00"
+  },
+  {
+   "id": 15,
+   "run_id": "demo",
+   "task_id": "demo-task-1",
+   "stage": null,
+   "type": "task.validation",
+   "level": "info",
+   "message": "NOP 0.0 x3, Oracle 1.0 x3, mutation 100%, second solver solved it",
+   "payload": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 1.0,
+    "mutation": {
+     "total": 27,
+     "killed": 27,
+     "survived": 0
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 17,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "created_at": "2026-12-04T09:28:05+00:00"
+  },
+  {
+   "id": 16,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:28:05+00:00"
+  },
+  {
+   "id": 17,
+   "run_id": "demo",
+   "task_id": "demo-task-1",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "ACCEPTED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:28:07+00:00"
+  },
+  {
+   "id": 18,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:28:10+00:00"
+  },
+  {
+   "id": 19,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:32:10+00:00"
+  },
+  {
+   "id": 20,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 1: precheck: 2 FAIL_TO_PASS tests already pass on the unchanged repository",
+   "payload": {},
+   "created_at": "2026-12-04T09:34:10+00:00"
+  },
+  {
+   "id": 21,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Needs repair",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T09:34:11+00:00"
+  },
+  {
+   "id": 22,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T09:35:10+00:00"
+  },
+  {
+   "id": 23,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T09:39:10+00:00"
+  },
+  {
+   "id": 24,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.validation",
+   "level": "info",
+   "message": "NOP 0.0 x3, Oracle 1.0 x3, mutation 86%, second solver solved it",
+   "payload": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.864,
+    "mutation": {
+     "total": 22,
+     "killed": 19,
+     "survived": 3
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 7,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "created_at": "2026-12-04T09:53:10+00:00"
+  },
+  {
+   "id": 25,
+   "run_id": "demo",
+   "task_id": "demo-task-2",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "ACCEPTED",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T09:53:12+00:00"
+  },
+  {
+   "id": 26,
+   "run_id": "demo",
+   "task_id": "demo-task-3",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:08:10+00:00"
+  },
+  {
+   "id": 27,
+   "run_id": "demo",
+   "task_id": "demo-task-3",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:08:15+00:00"
+  },
+  {
+   "id": 28,
+   "run_id": "demo",
+   "task_id": "demo-task-3",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:12:15+00:00"
+  },
+  {
+   "id": 29,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "candidate.filtered",
+   "level": "info",
+   "message": "Promoted reserve 'Choice suggestions for near-miss values' into slot 4",
+   "payload": {},
+   "created_at": "2026-12-04T10:24:55+00:00"
+  },
+  {
+   "id": 30,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:25:00+00:00"
+  },
+  {
+   "id": 31,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:25:05+00:00"
+  },
+  {
+   "id": 32,
+   "run_id": "demo",
+   "task_id": "demo-task-3",
+   "stage": null,
+   "type": "task.validation",
+   "level": "info",
+   "message": "NOP 0.0 x3, Oracle 1.0 x3, mutation 86%, second solver solved it",
+   "payload": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.857,
+    "mutation": {
+     "total": 28,
+     "killed": 24,
+     "survived": 4
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 8,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "created_at": "2026-12-04T10:26:15+00:00"
+  },
+  {
+   "id": 33,
+   "run_id": "demo",
+   "task_id": "demo-task-3",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "ACCEPTED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:26:17+00:00"
+  },
+  {
+   "id": 34,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:29:05+00:00"
+  },
+  {
+   "id": 35,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:41:15+00:00"
+  },
+  {
+   "id": 36,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:41:20+00:00"
+  },
+  {
+   "id": 37,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.validation",
+   "level": "info",
+   "message": "NOP 0.0 x3, Oracle 1.0 x3, mutation 94%, second solver solved it",
+   "payload": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.938,
+    "mutation": {
+     "total": 16,
+     "killed": 15,
+     "survived": 1
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 11,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "created_at": "2026-12-04T10:43:05+00:00"
+  },
+  {
+   "id": 38,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "ACCEPTED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:43:07+00:00"
+  },
+  {
+   "id": 39,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:45:20+00:00"
+  },
+  {
+   "id": 40,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 1: oracle: reward 0.67 on run 2 (timing-dependent test)",
+   "payload": {},
+   "created_at": "2026-12-04T10:47:20+00:00"
+  },
+  {
+   "id": 41,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Needs repair",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:47:21+00:00"
+  },
+  {
+   "id": 42,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:48:20+00:00"
+  },
+  {
+   "id": 43,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:52:20+00:00"
+  },
+  {
+   "id": 44,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 2: oracle: reward 0.83 on run 3",
+   "payload": {},
+   "created_at": "2026-12-04T10:54:20+00:00"
+  },
+  {
+   "id": 45,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Needs repair",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:54:21+00:00"
+  },
+  {
+   "id": 46,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T10:55:20+00:00"
+  },
+  {
+   "id": 47,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T10:59:20+00:00"
+  },
+  {
+   "id": 48,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 3: repeatability: rewards differ between runs",
+   "payload": {},
+   "created_at": "2026-12-04T11:01:20+00:00"
+  },
+  {
+   "id": 49,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Needs repair",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T11:01:21+00:00"
+  },
+  {
+   "id": 50,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:02:20+00:00"
+  },
+  {
+   "id": 51,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:06:20+00:00"
+  },
+  {
+   "id": 52,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "warning",
+   "message": "Not passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REJECTED",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:06:50+00:00"
+  },
+  {
+   "id": 53,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:36:50+00:00"
+  },
+  {
+   "id": 54,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:36:55+00:00"
+  },
+  {
+   "id": 55,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:40:55+00:00"
+  },
+  {
+   "id": 56,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 1: mutation score 0.70 < 0.80 (6 surviving mutants)",
+   "payload": {},
+   "created_at": "2026-12-04T11:42:55+00:00"
+  },
+  {
+   "id": 57,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Needs repair",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:42:56+00:00"
+  },
+  {
+   "id": 58,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T11:43:55+00:00"
+  },
+  {
+   "id": 59,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T11:47:55+00:00"
+  },
+  {
+   "id": 60,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.validation",
+   "level": "info",
+   "message": "NOP 0.0 x3, Oracle 1.0 x3, mutation 85%, second solver solved it",
+   "payload": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.85,
+    "mutation": {
+     "total": 20,
+     "killed": 17,
+     "survived": 3
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 10,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "created_at": "2026-12-04T12:01:55+00:00"
+  },
+  {
+   "id": 61,
+   "run_id": "demo",
+   "task_id": "demo-task-5",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "ACCEPTED",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T12:01:57+00:00"
+  },
+  {
+   "id": 62,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "package",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Packaging accepted tasks",
+   "payload": {
+    "stage": "package",
+    "index": 6
+   },
+   "created_at": "2026-12-04T12:02:55+00:00"
+  },
+  {
+   "id": 63,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "package",
+   "type": "log",
+   "level": "info",
+   "message": "Exported 5 Harbor task folders to output/demo",
+   "payload": {},
+   "created_at": "2026-12-04T12:03:15+00:00"
+  },
+  {
+   "id": 64,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": "report",
+   "type": "run.stage",
+   "level": "info",
+   "message": "Writing evidence report",
+   "payload": {
+    "stage": "report",
+    "index": 7
+   },
+   "created_at": "2026-12-04T12:03:25+00:00"
+  },
+  {
+   "id": 65,
+   "run_id": "demo",
+   "task_id": null,
+   "stage": null,
+   "type": "run.completed",
+   "level": "info",
+   "message": "Run finished: 5/5 tasks accepted and packaged",
+   "payload": {},
+   "created_at": "2026-12-04T12:03:35+00:00"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "cand-01",
+   "ordinal": 1,
+   "title": "Step alignment for IntRange",
+   "category": "parameter_processing",
+   "behaviour": "IntRange accepts a step argument; values must align to min (or 0) plus a multiple of step, clamp snaps to the nearest aligned value, and the range description shows the step.",
+   "verdict": "selected",
+   "reason": "selected (slot 1)",
+   "acceptance_criteria": [
+    "Aligned values are accepted",
+    "Unaligned values fail with a clear message",
+    "clamp=True snaps to the nearest aligned value inside the range",
+    "step must be a positive integer",
+    "Range description includes ', step N'"
+   ],
+   "new_api": [
+    "IntRange(step=...)"
+   ],
+   "files": [
+    "src/click/types.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "id": "cand-02",
+   "ordinal": 2,
+   "title": "Per-group auto_envvar_prefix override",
+   "category": "context_management",
+   "behaviour": "A Group may declare its own auto_envvar_prefix that applies to its subcommands, overriding the prefix inherited from the root context, while explicit envvar settings still win.",
+   "verdict": "selected",
+   "reason": "selected (slot 2)",
+   "acceptance_criteria": [
+    "Subcommands read variables under the group prefix",
+    "Root prefix applies outside the group",
+    "Explicit envvar= on an option still wins",
+    "Nested groups use the closest prefix"
+   ],
+   "new_api": [
+    "Group(auto_envvar_prefix=...)"
+   ],
+   "files": [
+    "src/click/core.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "id": "cand-03",
+   "ordinal": 3,
+   "title": "Grouped option sections in help",
+   "category": "help_documentation",
+   "behaviour": "Options can declare help_group='Name'; --help renders each group under its own heading in declaration order, with ungrouped options under the default Options heading.",
+   "verdict": "selected",
+   "reason": "selected (slot 3)",
+   "acceptance_criteria": [
+    "Grouped options appear under their heading",
+    "Ungrouped options stay under Options",
+    "Headings keep first-declaration order",
+    "Hidden options are not shown in any group"
+   ],
+   "new_api": [
+    "Option(help_group=...)"
+   ],
+   "files": [
+    "src/click/core.py",
+    "src/click/formatting.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "id": "cand-04",
+   "ordinal": 4,
+   "title": "Timeout for CliRunner.invoke",
+   "category": "testing_utilities",
+   "behaviour": "CliRunner.invoke accepts timeout seconds; when the command runs longer, the result reports a timeout exception and exit code 1 instead of hanging the test.",
+   "verdict": "selected",
+   "reason": "selected (slot 4)",
+   "acceptance_criteria": [
+    "Fast commands are unaffected",
+    "Slow commands stop with a timeout result",
+    "Result.exception is a TimeoutError",
+    "Output written before the timeout is kept"
+   ],
+   "new_api": [
+    "CliRunner.invoke(timeout=...)"
+   ],
+   "files": [
+    "src/click/testing.py"
+   ],
+   "difficulty": "hard"
+  },
+  {
+   "id": "cand-05",
+   "ordinal": 5,
+   "title": "Custom ETA formatter for progressbar",
+   "category": "termui_output",
+   "behaviour": "click.progressbar accepts eta_formatter, a callable that turns remaining seconds into text, used wherever the ETA is rendered; the default output is unchanged.",
+   "verdict": "selected",
+   "reason": "selected (slot 5)",
+   "acceptance_criteria": [
+    "Default ETA text is unchanged",
+    "A custom formatter's text is rendered",
+    "The formatter receives remaining seconds as an int",
+    "No ETA is shown when length is unknown"
+   ],
+   "new_api": [
+    "progressbar(eta_formatter=...)"
+   ],
+   "files": [
+    "src/click/termui.py",
+    "src/click/_termui_impl.py"
+   ],
+   "difficulty": "medium"
+  },
+  {
+   "id": "cand-06",
+   "ordinal": 6,
+   "title": "Choice suggestions for near-miss values",
+   "category": "parameter_processing",
+   "behaviour": "When a Choice value is invalid, the error lists up to three closest choices using difflib similarity, as 'Did you mean ...?'.",
+   "verdict": "selected",
+   "reason": "promoted from reserve into slot 4",
+   "acceptance_criteria": [
+    "Close misspellings get a suggestion",
+    "Unrelated values get none",
+    "At most three suggestions are listed",
+    "Case-insensitive choices compare folded"
+   ],
+   "new_api": [
+    "Choice(suggest=True)"
+   ],
+   "files": [
+    "src/click/types.py"
+   ],
+   "difficulty": "easy"
+  },
+  {
+   "id": "cand-x0",
+   "ordinal": 7,
+   "title": "Fix crash when prompt default is None",
+   "category": "parameter_processing",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "looks like a bug fix / refactor (only features allowed)",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x1",
+   "ordinal": 8,
+   "title": "Read options from a remote URL config",
+   "category": "context_management",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "requires network/credential/security scope",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x2",
+   "ordinal": 9,
+   "title": "Bytes-size parameter type (e.g. 10MB)",
+   "category": "parameter_processing",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x3",
+   "ordinal": 10,
+   "title": "Alias names for commands in groups",
+   "category": "command_interaction",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "overlaps behaviour of 'Grouped option sections in help' (similarity 0.36)",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x4",
+   "ordinal": 11,
+   "title": "Shell completion for envvar names",
+   "category": "completion",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x5",
+   "ordinal": 12,
+   "title": "Colourised diff output helper",
+   "category": "termui_output",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "untestable: fewer than 3 acceptance criteria",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x6",
+   "ordinal": 13,
+   "title": "Deprecation messages for option values",
+   "category": "parameter_processing",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "feature found upstream after base: changelog on main",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x7",
+   "ordinal": 14,
+   "title": "Confirmation prompt with timeout",
+   "category": "termui_output",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x8",
+   "ordinal": 15,
+   "title": "Mutually exclusive option groups",
+   "category": "parameter_processing",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x9",
+   "ordinal": 16,
+   "title": "Refactor Context.invoke internals",
+   "category": "context_management",
+   "behaviour": "",
+   "verdict": "rejected",
+   "reason": "looks like a bug fix / refactor (only features allowed)",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x10",
+   "ordinal": 17,
+   "title": "Command usage examples section",
+   "category": "help_documentation",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  },
+  {
+   "id": "cand-x11",
+   "ordinal": 18,
+   "title": "Isolated filesystem with seeded files",
+   "category": "testing_utilities",
+   "behaviour": "",
+   "verdict": "reserve",
+   "reason": "eligible reserve",
+   "acceptance_criteria": [],
+   "new_api": [],
+   "files": []
+  }
+ ],
+ "variation": {
+  "rows": [
+   {
+    "candidate_id": "cand-01",
+    "title": "Step alignment for IntRange",
+    "category": "parameter_processing",
+    "behaviour": "IntRange accepts a step argument; values must align to min (or 0) plus a multiple of step, clamp snaps to the nearest aligned value, and the range description shows the step.",
+    "new_api": [
+     "IntRange(step=...)"
+    ],
+    "acceptance_criteria": [
+     "Aligned values are accepted",
+     "Unaligned values fail with a clear message",
+     "clamp=True snaps to the nearest aligned value inside the range",
+     "step must be a positive integer",
+     "Range description includes ', step N'"
+    ],
+    "files": [
+     "src/click/types.py"
+    ],
+    "symbols": [
+     "IntRange.convert"
+    ]
+   },
+   {
+    "candidate_id": "cand-02",
+    "title": "Per-group auto_envvar_prefix override",
+    "category": "context_management",
+    "behaviour": "A Group may declare its own auto_envvar_prefix that applies to its subcommands, overriding the prefix inherited from the root context, while explicit envvar settings still win.",
+    "new_api": [
+     "Group(auto_envvar_prefix=...)"
+    ],
+    "acceptance_criteria": [
+     "Subcommands read variables under the group prefix",
+     "Root prefix applies outside the group",
+     "Explicit envvar= on an option still wins",
+     "Nested groups use the closest prefix"
+    ],
+    "files": [
+     "src/click/core.py"
+    ],
+    "symbols": [
+     "Context.__init__"
+    ]
+   },
+   {
+    "candidate_id": "cand-03",
+    "title": "Grouped option sections in help",
+    "category": "help_documentation",
+    "behaviour": "Options can declare help_group='Name'; --help renders each group under its own heading in declaration order, with ungrouped options under the default Options heading.",
+    "new_api": [
+     "Option(help_group=...)"
+    ],
+    "acceptance_criteria": [
+     "Grouped options appear under their heading",
+     "Ungrouped options stay under Options",
+     "Headings keep first-declaration order",
+     "Hidden options are not shown in any group"
+    ],
+    "files": [
+     "src/click/core.py",
+     "src/click/formatting.py"
+    ],
+    "symbols": [
+     "Command.format_options"
+    ]
+   },
+   {
+    "candidate_id": "cand-05",
+    "title": "Custom ETA formatter for progressbar",
+    "category": "termui_output",
+    "behaviour": "click.progressbar accepts eta_formatter, a callable that turns remaining seconds into text, used wherever the ETA is rendered; the default output is unchanged.",
+    "new_api": [
+     "progressbar(eta_formatter=...)"
+    ],
+    "acceptance_criteria": [
+     "Default ETA text is unchanged",
+     "A custom formatter's text is rendered",
+     "The formatter receives remaining seconds as an int",
+     "No ETA is shown when length is unknown"
+    ],
+    "files": [
+     "src/click/termui.py",
+     "src/click/_termui_impl.py"
+    ],
+    "symbols": [
+     "ProgressBar.format_eta"
+    ]
+   },
+   {
+    "candidate_id": "cand-06",
+    "title": "Choice suggestions for near-miss values",
+    "category": "parameter_processing",
+    "behaviour": "When a Choice value is invalid, the error lists up to three closest choices using difflib similarity, as 'Did you mean ...?'.",
+    "new_api": [
+     "Choice(suggest=True)"
+    ],
+    "acceptance_criteria": [
+     "Close misspellings get a suggestion",
+     "Unrelated values get none",
+     "At most three suggestions are listed",
+     "Case-insensitive choices compare folded"
+    ],
+    "files": [
+     "src/click/types.py"
+    ],
+    "symbols": [
+     "Choice.convert"
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "a": "cand-01",
+    "b": "cand-02",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-01",
+    "b": "cand-03",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-01",
+    "b": "cand-05",
+    "behaviour_similarity": 0.024,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-01",
+    "b": "cand-06",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [
+     "src/click/types.py"
+    ],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-02",
+    "b": "cand-03",
+    "behaviour_similarity": 0.119,
+    "criteria_similarity": 0.071,
+    "file_overlap": [
+     "src/click/core.py"
+    ],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-02",
+    "b": "cand-05",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-02",
+    "b": "cand-06",
+    "behaviour_similarity": 0.02,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-03",
+    "b": "cand-05",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-03",
+    "b": "cand-06",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   },
+   {
+    "a": "cand-05",
+    "b": "cand-06",
+    "behaviour_similarity": 0.0,
+    "criteria_similarity": 0.0,
+    "file_overlap": [],
+    "symbol_overlap": [],
+    "api_overlap": []
+   }
+  ],
+  "threshold": 0.34,
+  "note": "SIMULATED DEMO. Similarity is a screening aid."
+ },
+ "task_details": {
+  "demo-task-1": {
+   "id": "demo-task-1",
+   "slot": 1,
+   "title": "Step alignment for IntRange",
+   "state": "PACKAGED",
+   "label": "Passed (packaged)",
+   "attempt": 0,
+   "status_note": "All gates passed",
+   "category": "parameter_processing",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 1.0,
+    "mutation": {
+     "total": 27,
+     "killed": 27,
+     "survived": 0
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 17,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "updated_at": "2026-12-04T09:28:05+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Step alignment for IntRange",
+    "behaviour": "IntRange accepts a step argument; values must align to min (or 0) plus a multiple of step, clamp snaps to the nearest aligned value, and the range description shows the step.",
+    "acceptance_criteria": [
+     "Aligned values are accepted",
+     "Unaligned values fail with a clear message",
+     "clamp=True snaps to the nearest aligned value inside the range",
+     "step must be a positive integer",
+     "Range description includes ', step N'"
+    ],
+    "new_api": [
+     "IntRange(step=...)"
+    ],
+    "likely_files": [
+     "src/click/types.py"
+    ],
+    "difficulty": "medium"
+   },
+   "repairs": [],
+   "package_dir": "output/demo/task_001_cand-01",
+   "files": {
+    "instruction": "# Add a `step` constraint to `click.IntRange`\n\n## Background\n\n`click.IntRange` restricts an integer option or argument to a range, optionally clamping\nout-of-range values. CLI authors often also need values on a fixed grid (for example port\nblocks, page sizes or percentages in steps of 5). Today they must write a custom callback.\nAdd a `step` parameter so `IntRange` can enforce this directly.\n\n## Required behaviour\n\n1. `click.IntRange` accepts a new keyword argument `step` (default `None`). With `step=None`\n   the type behaves exactly as it does today.\n2. A value is *aligned* when `(value - anchor) % step == 0`, where the anchor is `min` if `min`\n   is set, otherwise `0`.\n3. The range check runs first. An out-of-range value (with `clamp=False`) fails with the existing\n   range error, whose range description now includes the step, e.g.\n   `12 is not in the range 0<=x<=10, step 5.`\n4. An in-range value that is not aligned fails with a usage error (exit code 2) whose message is\n   exactly `{value} is not aligned to step {step} starting at {anchor}.`, for example\n   `17 is not aligned to step 5 starting at 0.`\n5. With `clamp=True`, an out-of-range value is first clamped as today; if the clamped value is not\n   aligned it moves to the nearest aligned value *inside* the range (downwards when clamped at the\n   upper bound, upwards when clamped at the lower bound). Example: `IntRange(0, 10, step=4,\n   clamp=True)` turns `12` and `100` into `8`, and `-3` into `0`;\n   `IntRange(1, 10, min_open=True, step=4, clamp=True)` turns `-5` into `5`.\n6. `clamp=True` does not rescue an in-range value that is not aligned: it fails as in item 4.\n7. When `step` is set, the range description used in help output and in `repr()` gains the suffix\n   `, step {step}`: help shows `[0<=x<=100, step 5]` and\n   `repr(IntRange(0, 100, step=5)) == \"<IntRange 0<=x<=100, step 5>\"`.\n\n## Public API\n\n```python\nclick.IntRange(min=None, max=None, min_open=False, max_open=False, clamp=False, step=None)\n```\n\n`step` must be a positive `int`. Anything else (`0`, negative numbers, floats such as `1.5`,\nor booleans such as `True`) raises `ValueError(\"'step' must be a positive integer.\")` when the\n`IntRange` is constructed.\n\n## Edge cases\n\n- `step=1` accepts every integer in the range.\n- Negative values are aligned relative to the anchor, e.g. with no `min` and `step=3`, `-3` is valid\n  and `4` is not.\n- `min_open=True` does not change the anchor (still `min`).\n\n## Unchanged behaviour\n\n- `IntRange` without `step`: conversion, errors, clamping, help text and `repr` are unchanged.\n- `FloatRange` is unchanged and does not gain a `step` parameter.\n- `IntRange.to_info_dict()` is unchanged.\n\n## Constraints\n\n- Do not add dependencies and do not modify existing tests.\n- Keep the change backwards compatible.\n",
+    "tests": "\"\"\"Feature tests for: IntRange gains a ``step`` constraint.\n\nEvery test in this file must FAIL on the untouched baseline commit and PASS once\nthe feature described in instruction.md is implemented.\n\"\"\"\n\nimport pytest\n\nimport click\nfrom click.testing import CliRunner\n\n\ndef _cli(range_type):\n    @click.command()\n    @click.option(\"--n\", type=range_type, required=True)\n    def cli(n):\n        click.echo(f\"n={n}\")\n\n    return cli\n\n\ndef test_step_accepts_aligned_value():\n    result = CliRunner().invoke(_cli(click.IntRange(0, 100, step=5)), [\"--n\", \"15\"])\n    assert result.exit_code == 0, result.output\n    assert result.output == \"n=15\\n\"\n\n\ndef test_step_rejects_unaligned_value_with_message():\n    result = CliRunner().invoke(_cli(click.IntRange(0, 100, step=5)), [\"--n\", \"17\"])\n    assert result.exit_code == 2\n    assert \"17 is not aligned to step 5 starting at 0.\" in result.output\n\n\ndef test_step_is_anchored_at_min():\n    cli = _cli(click.IntRange(min=3, step=4))\n    ok = CliRunner().invoke(cli, [\"--n\", \"7\"])\n    assert ok.exit_code == 0, ok.output\n    assert ok.output == \"n=7\\n\"\n\n    bad = CliRunner().invoke(cli, [\"--n\", \"8\"])\n    assert bad.exit_code == 2\n    assert \"8 is not aligned to step 4 starting at 3.\" in bad.output\n\n\ndef test_step_is_anchored_at_zero_without_min():\n    cli = _cli(click.IntRange(max=10, step=3))\n    ok = CliRunner().invoke(cli, [\"--n\", \"-3\"])\n    assert ok.exit_code == 0, ok.output\n    assert ok.output == \"n=-3\\n\"\n\n    bad = CliRunner().invoke(cli, [\"--n\", \"4\"])\n    assert bad.exit_code == 2\n    assert \"4 is not aligned to step 3 starting at 0.\" in bad.output\n\n\ndef test_out_of_range_error_is_reported_before_step_error():\n    result = CliRunner().invoke(_cli(click.IntRange(0, 10, step=5)), [\"--n\", \"12\"])\n    assert result.exit_code == 2\n    assert \"12 is not in the range 0<=x<=10, step 5.\" in result.output\n\n\n@pytest.mark.parametrize(\n    (\"value\", \"expected\"),\n    [(\"12\", 8), (\"-3\", 0), (\"100\", 8)],\n)\ndef test_clamp_moves_to_nearest_aligned_value_inside_range(value, expected):\n    cli = _cli(click.IntRange(0, 10, step=4, clamp=True))\n    result = CliRunner().invoke(cli, [\"--n\", value])\n    assert result.exit_code == 0, result.output\n    assert result.output == f\"n={expected}\\n\"\n\n\ndef test_clamp_does_not_rescue_unaligned_in_range_value():\n    cli = _cli(click.IntRange(0, 10, step=4, clamp=True))\n    result = CliRunner().invoke(cli, [\"--n\", \"5\"])\n    assert result.exit_code == 2\n    assert \"5 is not aligned to step 4 starting at 0.\" in result.output\n\n\n@pytest.mark.parametrize(\"bad_step\", [0, -2, 1.5, True])\ndef test_invalid_step_raises_value_error(bad_step):\n    with pytest.raises(ValueError, match=\"'step' must be a positive integer.\"):\n        click.IntRange(0, 10, step=bad_step)\n\n\ndef test_help_shows_step():\n    result = CliRunner().invoke(_cli(click.IntRange(0, 100, step=5)), [\"--help\"])\n    assert result.exit_code == 0\n    assert \"0<=x<=100, step 5\" in result.output\n\n\ndef test_repr_includes_step():\n    assert repr(click.IntRange(0, 100, step=5)) == \"<IntRange 0<=x<=100, step 5>\"\n\n\ndef test_step_of_one_accepts_every_integer():\n    result = CliRunner().invoke(_cli(click.IntRange(0, 10, step=1)), [\"--n\", \"7\"])\n    assert result.exit_code == 0, result.output\n    assert result.output == \"n=7\\n\"\n\n\ndef test_clamp_up_from_open_min_moves_to_next_aligned_value():\n    cli = _cli(click.IntRange(1, 10, min_open=True, step=4, clamp=True))\n    result = CliRunner().invoke(cli, [\"--n\", \"-5\"])\n    assert result.exit_code == 0, result.output\n    assert result.output == \"n=5\\n\"\n\n\n# Behaviour that must stay unchanged when ``step`` is not used. These pass on the\n# baseline too, so TaskOS records them as PASS_TO_PASS rather than FAIL_TO_PASS.\ndef test_without_step_behaviour_is_unchanged():\n    cli = _cli(click.IntRange(0, 10))\n    result = CliRunner().invoke(cli, [\"--n\", \"7\"])\n    assert result.exit_code == 0, result.output\n    assert result.output == \"n=7\\n\"\n    help_result = CliRunner().invoke(cli, [\"--help\"])\n    assert \"0<=x<=10\" in help_result.output\n    assert \"step\" not in help_result.output\n",
+    "patch": "diff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..43843c9 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -752,12 +752,86 @@ class IntRange(_NumberRangeBase[int, int], IntParamType):\n     If ``clamp`` is enabled, a value outside the range is clamped to the\n     boundary instead of failing.\n \n+    If ``step`` is given, only values that are a whole number of steps\n+    away from ``min`` (or from ``0`` when ``min`` is not set) are\n+    accepted. When ``clamp`` is also enabled, an out-of-range value is\n+    clamped to the nearest aligned value inside the range.\n+\n+    .. versionchanged:: 8.6\n+        Added the ``step`` parameter.\n+\n     .. versionchanged:: 8.0\n         Added the ``min_open`` and ``max_open`` parameters.\n     \"\"\"\n \n     name = \"integer range\"\n \n+    def __init__(\n+        self,\n+        min: int | None = None,\n+        max: int | None = None,\n+        min_open: bool = False,\n+        max_open: bool = False,\n+        clamp: bool = False,\n+        step: int | None = None,\n+    ) -> None:\n+        super().__init__(\n+            min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp\n+        )\n+\n+        if step is not None and (\n+            isinstance(step, bool) or not isinstance(step, int) or step < 1\n+        ):\n+            raise ValueError(\"'step' must be a positive integer.\")\n+\n+        self.step = step\n+\n+    def _anchor(self) -> int:\n+        return self.min if self.min is not None else 0\n+\n+    def convert(\n+        self,\n+        value: t.SupportsInt | t.SupportsIndex,\n+        param: Parameter | None,\n+        ctx: Context | None,\n+    ) -> int:\n+        rv = super().convert(value, param, ctx)\n+        step = self.step\n+\n+        if step is None:\n+            return rv\n+\n+        anchor = self._anchor()\n+        offset = (rv - anchor) % step\n+\n+        if offset == 0:\n+            return rv\n+\n+        if self.clamp:\n+            raw = IntParamType.convert(self, value, param, ctx)\n+\n+            if raw > rv:\n+                return rv - offset\n+\n+            if raw < rv:\n+                return rv + (step - offset)\n+\n+        self.fail(\n+            _(\"{value} is not aligned to step {step} starting at {anchor}.\").format(\n+                value=rv, step=step, anchor=anchor\n+            ),\n+            param,\n+            ctx,\n+        )\n+\n+    def _describe_range(self) -> str:\n+        rv = super()._describe_range()\n+\n+        if self.step is not None:\n+            return f\"{rv}, step {self.step}\"\n+\n+        return rv\n+\n     def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -> int:\n         if not open:\n             return bound\n",
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [
+     "tests/test_taskos_feature.py::test_0",
+     "tests/test_taskos_feature.py::test_1",
+     "tests/test_taskos_feature.py::test_2",
+     "tests/test_taskos_feature.py::test_3",
+     "tests/test_taskos_feature.py::test_4",
+     "tests/test_taskos_feature.py::test_5",
+     "tests/test_taskos_feature.py::test_6",
+     "tests/test_taskos_feature.py::test_7",
+     "tests/test_taskos_feature.py::test_8",
+     "tests/test_taskos_feature.py::test_9",
+     "tests/test_taskos_feature.py::test_10",
+     "tests/test_taskos_feature.py::test_11",
+     "tests/test_taskos_feature.py::test_12",
+     "tests/test_taskos_feature.py::test_13",
+     "tests/test_taskos_feature.py::test_14",
+     "tests/test_taskos_feature.py::test_15",
+     "tests/test_taskos_feature.py::test_16"
+    ],
+    "pass_to_pass_count": 2371,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  },
+  "demo-task-2": {
+   "id": "demo-task-2",
+   "slot": 2,
+   "title": "Per-group auto_envvar_prefix override",
+   "state": "PACKAGED",
+   "label": "Passed (packaged)",
+   "attempt": 1,
+   "status_note": "All gates passed",
+   "category": "context_management",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.864,
+    "mutation": {
+     "total": 22,
+     "killed": 19,
+     "survived": 3
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 7,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "updated_at": "2026-12-04T09:53:10+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Per-group auto_envvar_prefix override",
+    "behaviour": "A Group may declare its own auto_envvar_prefix that applies to its subcommands, overriding the prefix inherited from the root context, while explicit envvar settings still win.",
+    "acceptance_criteria": [
+     "Subcommands read variables under the group prefix",
+     "Root prefix applies outside the group",
+     "Explicit envvar= on an option still wins",
+     "Nested groups use the closest prefix"
+    ],
+    "new_api": [
+     "Group(auto_envvar_prefix=...)"
+    ],
+    "likely_files": [
+     "src/click/core.py"
+    ],
+    "difficulty": "medium"
+   },
+   "repairs": [
+    {
+     "attempt": 1,
+     "reason": "precheck: 2 FAIL_TO_PASS tests already pass on the unchanged repository",
+     "action": "Regenerated the tests so every feature test needs the new behaviour",
+     "created_at": "2026-12-04T09:34:45+00:00"
+    }
+   ],
+   "package_dir": "output/demo/task_002_cand-02",
+   "files": {
+    "instruction": "# Per-group auto_envvar_prefix override\n\n(SIMULATED DEMO TEXT)\n\nA Group may declare its own auto_envvar_prefix that applies to its subcommands, overriding the prefix inherited from the root context, while explicit envvar settings still win.\n\n## Requirements\n\n- Subcommands read variables under the group prefix\n- Root prefix applies outside the group\n- Explicit envvar= on an option still wins\n- Nested groups use the closest prefix",
+    "tests": "# SIMULATED DEMO: hidden tests are produced by a real run.\n",
+    "patch": null,
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [
+     "tests/test_taskos_feature.py::test_0",
+     "tests/test_taskos_feature.py::test_1",
+     "tests/test_taskos_feature.py::test_2",
+     "tests/test_taskos_feature.py::test_3",
+     "tests/test_taskos_feature.py::test_4",
+     "tests/test_taskos_feature.py::test_5",
+     "tests/test_taskos_feature.py::test_6"
+    ],
+    "pass_to_pass_count": 2371,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  },
+  "demo-task-3": {
+   "id": "demo-task-3",
+   "slot": 3,
+   "title": "Grouped option sections in help",
+   "state": "PACKAGED",
+   "label": "Passed (packaged)",
+   "attempt": 0,
+   "status_note": "All gates passed",
+   "category": "help_documentation",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.857,
+    "mutation": {
+     "total": 28,
+     "killed": 24,
+     "survived": 4
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 8,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "updated_at": "2026-12-04T10:26:15+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Grouped option sections in help",
+    "behaviour": "Options can declare help_group='Name'; --help renders each group under its own heading in declaration order, with ungrouped options under the default Options heading.",
+    "acceptance_criteria": [
+     "Grouped options appear under their heading",
+     "Ungrouped options stay under Options",
+     "Headings keep first-declaration order",
+     "Hidden options are not shown in any group"
+    ],
+    "new_api": [
+     "Option(help_group=...)"
+    ],
+    "likely_files": [
+     "src/click/core.py",
+     "src/click/formatting.py"
+    ],
+    "difficulty": "medium"
+   },
+   "repairs": [],
+   "package_dir": "output/demo/task_003_cand-03",
+   "files": {
+    "instruction": "# Grouped option sections in help\n\n(SIMULATED DEMO TEXT)\n\nOptions can declare help_group='Name'; --help renders each group under its own heading in declaration order, with ungrouped options under the default Options heading.\n\n## Requirements\n\n- Grouped options appear under their heading\n- Ungrouped options stay under Options\n- Headings keep first-declaration order\n- Hidden options are not shown in any group",
+    "tests": "# SIMULATED DEMO: hidden tests are produced by a real run.\n",
+    "patch": null,
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [
+     "tests/test_taskos_feature.py::test_0",
+     "tests/test_taskos_feature.py::test_1",
+     "tests/test_taskos_feature.py::test_2",
+     "tests/test_taskos_feature.py::test_3",
+     "tests/test_taskos_feature.py::test_4",
+     "tests/test_taskos_feature.py::test_5",
+     "tests/test_taskos_feature.py::test_6",
+     "tests/test_taskos_feature.py::test_7"
+    ],
+    "pass_to_pass_count": 2371,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  },
+  "demo-task-4": {
+   "id": "demo-task-4",
+   "slot": 4,
+   "title": "Timeout for CliRunner.invoke",
+   "state": "REJECTED",
+   "label": "Not passed",
+   "attempt": 3,
+   "status_note": "Not deterministic after 3 repairs; reserve promoted",
+   "category": "testing_utilities",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     0.67,
+     0.83
+    ]
+   },
+   "updated_at": "2026-12-04T11:06:50+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Timeout for CliRunner.invoke",
+    "behaviour": "CliRunner.invoke accepts timeout seconds; when the command runs longer, the result reports a timeout exception and exit code 1 instead of hanging the test.",
+    "acceptance_criteria": [
+     "Fast commands are unaffected",
+     "Slow commands stop with a timeout result",
+     "Result.exception is a TimeoutError",
+     "Output written before the timeout is kept"
+    ],
+    "new_api": [
+     "CliRunner.invoke(timeout=...)"
+    ],
+    "likely_files": [
+     "src/click/testing.py"
+    ],
+    "difficulty": "hard"
+   },
+   "repairs": [
+    {
+     "attempt": 1,
+     "reason": "oracle: reward 0.67 on run 2 (timing-dependent test)",
+     "action": "Regenerated tests without wall-clock sleeps",
+     "created_at": "2026-12-04T10:47:55+00:00"
+    },
+    {
+     "attempt": 2,
+     "reason": "oracle: reward 0.83 on run 3",
+     "action": "Regenerated the solution to use a worker thread",
+     "created_at": "2026-12-04T10:54:35+00:00"
+    },
+    {
+     "attempt": 3,
+     "reason": "repeatability: rewards differ between runs",
+     "action": "Stopped: attempt limit reached; promoted a reserve idea",
+     "created_at": "2026-12-04T11:01:15+00:00"
+    }
+   ],
+   "package_dir": null,
+   "files": {
+    "instruction": "# Timeout for CliRunner.invoke\n\n(SIMULATED DEMO TEXT)\n\nCliRunner.invoke accepts timeout seconds; when the command runs longer, the result reports a timeout exception and exit code 1 instead of hanging the test.\n\n## Requirements\n\n- Fast commands are unaffected\n- Slow commands stop with a timeout result\n- Result.exception is a TimeoutError\n- Output written before the timeout is kept",
+    "tests": "# SIMULATED DEMO: hidden tests are produced by a real run.\n",
+    "patch": null,
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [],
+    "pass_to_pass_count": 0,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  },
+  "demo-task-5": {
+   "id": "demo-task-5",
+   "slot": 5,
+   "title": "Custom ETA formatter for progressbar",
+   "state": "PACKAGED",
+   "label": "Passed (packaged)",
+   "attempt": 1,
+   "status_note": "All gates passed",
+   "category": "termui_output",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.85,
+    "mutation": {
+     "total": 20,
+     "killed": 17,
+     "survived": 3
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 10,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "updated_at": "2026-12-04T12:01:55+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Custom ETA formatter for progressbar",
+    "behaviour": "click.progressbar accepts eta_formatter, a callable that turns remaining seconds into text, used wherever the ETA is rendered; the default output is unchanged.",
+    "acceptance_criteria": [
+     "Default ETA text is unchanged",
+     "A custom formatter's text is rendered",
+     "The formatter receives remaining seconds as an int",
+     "No ETA is shown when length is unknown"
+    ],
+    "new_api": [
+     "progressbar(eta_formatter=...)"
+    ],
+    "likely_files": [
+     "src/click/termui.py",
+     "src/click/_termui_impl.py"
+    ],
+    "difficulty": "medium"
+   },
+   "repairs": [
+    {
+     "attempt": 1,
+     "reason": "mutation score 0.70 < 0.80 (6 surviving mutants)",
+     "action": "Added tests for the surviving mutants' lines",
+     "created_at": "2026-12-04T11:43:30+00:00"
+    }
+   ],
+   "package_dir": "output/demo/task_005_cand-05",
+   "files": {
+    "instruction": "# Custom ETA formatter for progressbar\n\n(SIMULATED DEMO TEXT)\n\nclick.progressbar accepts eta_formatter, a callable that turns remaining seconds into text, used wherever the ETA is rendered; the default output is unchanged.\n\n## Requirements\n\n- Default ETA text is unchanged\n- A custom formatter's text is rendered\n- The formatter receives remaining seconds as an int\n- No ETA is shown when length is unknown",
+    "tests": "# SIMULATED DEMO: hidden tests are produced by a real run.\n",
+    "patch": null,
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [
+     "tests/test_taskos_feature.py::test_0",
+     "tests/test_taskos_feature.py::test_1",
+     "tests/test_taskos_feature.py::test_2",
+     "tests/test_taskos_feature.py::test_3",
+     "tests/test_taskos_feature.py::test_4",
+     "tests/test_taskos_feature.py::test_5",
+     "tests/test_taskos_feature.py::test_6",
+     "tests/test_taskos_feature.py::test_7",
+     "tests/test_taskos_feature.py::test_8",
+     "tests/test_taskos_feature.py::test_9"
+    ],
+    "pass_to_pass_count": 2371,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  },
+  "demo-task-6": {
+   "id": "demo-task-6",
+   "slot": 4,
+   "title": "Choice suggestions for near-miss values",
+   "state": "PACKAGED",
+   "label": "Passed (packaged)",
+   "attempt": 0,
+   "status_note": "All gates passed",
+   "category": "parameter_processing",
+   "gate": {
+    "nop_rewards": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "oracle_rewards": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mutation_score": 0.938,
+    "mutation": {
+     "total": 16,
+     "killed": 15,
+     "survived": 1
+    },
+    "second_solver_review": "acceptable",
+    "upstream_leak": "not_found",
+    "precheck": {
+     "f2p": 11,
+     "feature_p2p": 1,
+     "broken": 0,
+     "regressions": 0,
+     "apply_ok": true
+    }
+   },
+   "updated_at": "2026-12-04T10:43:05+00:00",
+   "run_id": "demo",
+   "candidate": {
+    "title": "Choice suggestions for near-miss values",
+    "behaviour": "When a Choice value is invalid, the error lists up to three closest choices using difflib similarity, as 'Did you mean ...?'.",
+    "acceptance_criteria": [
+     "Close misspellings get a suggestion",
+     "Unrelated values get none",
+     "At most three suggestions are listed",
+     "Case-insensitive choices compare folded"
+    ],
+    "new_api": [
+     "Choice(suggest=True)"
+    ],
+    "likely_files": [
+     "src/click/types.py"
+    ],
+    "difficulty": "easy"
+   },
+   "repairs": [],
+   "package_dir": "output/demo/task_004_cand-06",
+   "files": {
+    "instruction": "# Choice suggestions for near-miss values\n\n(SIMULATED DEMO TEXT)\n\nWhen a Choice value is invalid, the error lists up to three closest choices using difflib similarity, as 'Did you mean ...?'.\n\n## Requirements\n\n- Close misspellings get a suggestion\n- Unrelated values get none\n- At most three suggestions are listed\n- Case-insensitive choices compare folded",
+    "tests": "# SIMULATED DEMO: hidden tests are produced by a real run.\n",
+    "patch": null,
+    "task_toml": null,
+    "dockerfile": null,
+    "fail_to_pass": [
+     "tests/test_taskos_feature.py::test_0",
+     "tests/test_taskos_feature.py::test_1",
+     "tests/test_taskos_feature.py::test_2",
+     "tests/test_taskos_feature.py::test_3",
+     "tests/test_taskos_feature.py::test_4",
+     "tests/test_taskos_feature.py::test_5",
+     "tests/test_taskos_feature.py::test_6",
+     "tests/test_taskos_feature.py::test_7",
+     "tests/test_taskos_feature.py::test_8",
+     "tests/test_taskos_feature.py::test_9",
+     "tests/test_taskos_feature.py::test_10"
+    ],
+    "pass_to_pass_count": 2371,
+    "second_solver_patch": null
+   },
+   "metadata": {
+    "simulated": true
+   }
+  }
+ },
+ "validations": {
+  "demo-task-1": [
+   {
+    "id": "demo-task-1-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:15:40+00:00"
+   },
+   {
+    "id": "demo-task-1-nop-0",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:16:05+00:00"
+   },
+   {
+    "id": "demo-task-1-nop-1",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:17:25+00:00"
+   },
+   {
+    "id": "demo-task-1-nop-2",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:18:45+00:00"
+   },
+   {
+    "id": "demo-task-1-oracle-0",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:16:05+00:00"
+   },
+   {
+    "id": "demo-task-1-oracle-1",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:17:25+00:00"
+   },
+   {
+    "id": "demo-task-1-oracle-2",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:18:45+00:00"
+   },
+   {
+    "id": "demo-task-1-mut",
+    "attempt": 0,
+    "check_type": "mutation",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": 1.0,
+    "duration_sec": 140.0,
+    "log_path": null,
+    "details": {
+     "mutants": [
+      {
+       "path": "src/click/types.py",
+       "line": 300,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 301,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 302,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 303,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 304,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 305,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 306,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 307,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 308,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 309,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 310,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 311,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 312,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 313,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 314,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 315,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 316,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 317,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 318,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 319,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 320,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 321,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 322,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 323,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 324,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 325,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 326,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      }
+     ]
+    },
+    "created_at": "2026-12-04T09:22:25+00:00"
+   },
+   {
+    "id": "demo-task-1-solver",
+    "attempt": 0,
+    "check_type": "second_solver",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 310.0,
+    "log_path": null,
+    "details": {
+     "outcome": "solved"
+    },
+    "created_at": "2026-12-04T09:27:45+00:00"
+   }
+  ],
+  "demo-task-2": [
+   {
+    "id": "demo-task-2-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "failed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:33:45+00:00"
+   },
+   {
+    "id": "demo-task-2-pre-1",
+    "attempt": 1,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:40:45+00:00"
+   },
+   {
+    "id": "demo-task-2-nop-0",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:41:10+00:00"
+   },
+   {
+    "id": "demo-task-2-nop-1",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:42:30+00:00"
+   },
+   {
+    "id": "demo-task-2-nop-2",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:43:50+00:00"
+   },
+   {
+    "id": "demo-task-2-oracle-0",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:41:10+00:00"
+   },
+   {
+    "id": "demo-task-2-oracle-1",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:42:30+00:00"
+   },
+   {
+    "id": "demo-task-2-oracle-2",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T09:43:50+00:00"
+   },
+   {
+    "id": "demo-task-2-mut",
+    "attempt": 1,
+    "check_type": "mutation",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": 0.864,
+    "duration_sec": 140.0,
+    "log_path": null,
+    "details": {
+     "mutants": [
+      {
+       "path": "src/click/core.py",
+       "line": 300,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 301,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 302,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 303,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 304,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 305,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 306,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 307,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 308,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 309,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 310,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 311,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 312,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 313,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 314,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 315,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 316,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 317,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 318,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 319,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": false
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 320,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": false
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 321,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": false
+      }
+     ]
+    },
+    "created_at": "2026-12-04T09:47:30+00:00"
+   },
+   {
+    "id": "demo-task-2-solver",
+    "attempt": 1,
+    "check_type": "second_solver",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 310.0,
+    "log_path": null,
+    "details": {
+     "outcome": "solved"
+    },
+    "created_at": "2026-12-04T09:52:50+00:00"
+   }
+  ],
+  "demo-task-3": [
+   {
+    "id": "demo-task-3-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:13:50+00:00"
+   },
+   {
+    "id": "demo-task-3-nop-0",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:14:15+00:00"
+   },
+   {
+    "id": "demo-task-3-nop-1",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:15:35+00:00"
+   },
+   {
+    "id": "demo-task-3-nop-2",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:16:55+00:00"
+   },
+   {
+    "id": "demo-task-3-oracle-0",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:14:15+00:00"
+   },
+   {
+    "id": "demo-task-3-oracle-1",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:15:35+00:00"
+   },
+   {
+    "id": "demo-task-3-oracle-2",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:16:55+00:00"
+   },
+   {
+    "id": "demo-task-3-mut",
+    "attempt": 0,
+    "check_type": "mutation",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": 0.857,
+    "duration_sec": 140.0,
+    "log_path": null,
+    "details": {
+     "mutants": [
+      {
+       "path": "src/click/core.py",
+       "line": 300,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 301,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 302,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 303,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 304,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 305,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 306,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 307,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 308,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 309,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 310,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 311,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 312,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 313,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 314,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 315,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 316,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 317,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 318,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 319,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 320,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 321,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 322,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 323,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 324,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": false
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 325,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": false
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 326,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": false
+      },
+      {
+       "path": "src/click/core.py",
+       "line": 327,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": false
+      }
+     ]
+    },
+    "created_at": "2026-12-04T10:20:35+00:00"
+   },
+   {
+    "id": "demo-task-3-solver",
+    "attempt": 0,
+    "check_type": "second_solver",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 310.0,
+    "log_path": null,
+    "details": {
+     "outcome": "solved"
+    },
+    "created_at": "2026-12-04T10:25:55+00:00"
+   }
+  ],
+  "demo-task-4": [
+   {
+    "id": "demo-task-4-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "failed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:46:55+00:00"
+   },
+   {
+    "id": "demo-task-4-pre-1",
+    "attempt": 1,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "failed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:53:55+00:00"
+   },
+   {
+    "id": "demo-task-4-pre-2",
+    "attempt": 2,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "failed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:00:55+00:00"
+   },
+   {
+    "id": "demo-task-4-pre-3",
+    "attempt": 3,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:07:55+00:00"
+   }
+  ],
+  "demo-task-5": [
+   {
+    "id": "demo-task-5-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "failed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:42:30+00:00"
+   },
+   {
+    "id": "demo-task-5-pre-1",
+    "attempt": 1,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:49:30+00:00"
+   },
+   {
+    "id": "demo-task-5-nop-0",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:49:55+00:00"
+   },
+   {
+    "id": "demo-task-5-nop-1",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:51:15+00:00"
+   },
+   {
+    "id": "demo-task-5-nop-2",
+    "attempt": 1,
+    "check_type": "nop",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:52:35+00:00"
+   },
+   {
+    "id": "demo-task-5-oracle-0",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:49:55+00:00"
+   },
+   {
+    "id": "demo-task-5-oracle-1",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:51:15+00:00"
+   },
+   {
+    "id": "demo-task-5-oracle-2",
+    "attempt": 1,
+    "check_type": "oracle",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T11:52:35+00:00"
+   },
+   {
+    "id": "demo-task-5-mut",
+    "attempt": 1,
+    "check_type": "mutation",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": 0.85,
+    "duration_sec": 140.0,
+    "log_path": null,
+    "details": {
+     "mutants": [
+      {
+       "path": "src/click/termui.py",
+       "line": 300,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 301,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 302,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 303,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 304,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 305,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 306,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 307,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 308,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 309,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 310,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 311,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 312,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 313,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 314,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 315,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 316,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 317,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": false
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 318,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": false
+      },
+      {
+       "path": "src/click/termui.py",
+       "line": 319,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": false
+      }
+     ]
+    },
+    "created_at": "2026-12-04T11:56:15+00:00"
+   },
+   {
+    "id": "demo-task-5-solver",
+    "attempt": 1,
+    "check_type": "second_solver",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 310.0,
+    "log_path": null,
+    "details": {
+     "outcome": "solved"
+    },
+    "created_at": "2026-12-04T12:01:35+00:00"
+   }
+  ],
+  "demo-task-6": [
+   {
+    "id": "demo-task-6-pre-0",
+    "attempt": 0,
+    "check_type": "precheck",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": null,
+    "duration_sec": 95.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:30:40+00:00"
+   },
+   {
+    "id": "demo-task-6-nop-0",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:31:05+00:00"
+   },
+   {
+    "id": "demo-task-6-nop-1",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:32:25+00:00"
+   },
+   {
+    "id": "demo-task-6-nop-2",
+    "attempt": 0,
+    "check_type": "nop",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 0.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:33:45+00:00"
+   },
+   {
+    "id": "demo-task-6-oracle-0",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 70.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:31:05+00:00"
+   },
+   {
+    "id": "demo-task-6-oracle-1",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 1,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 79.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:32:25+00:00"
+   },
+   {
+    "id": "demo-task-6-oracle-2",
+    "attempt": 0,
+    "check_type": "oracle",
+    "run_index": 2,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 88.0,
+    "log_path": null,
+    "details": {},
+    "created_at": "2026-12-04T10:33:45+00:00"
+   },
+   {
+    "id": "demo-task-6-mut",
+    "attempt": 0,
+    "check_type": "mutation",
+    "run_index": 0,
+    "status": "passed",
+    "reward": null,
+    "mutation_score": 0.938,
+    "duration_sec": 140.0,
+    "log_path": null,
+    "details": {
+     "mutants": [
+      {
+       "path": "src/click/types.py",
+       "line": 300,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 301,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 302,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 303,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 304,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 305,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 306,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 307,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 308,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 309,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 310,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 311,
+       "operator": "binop",
+       "original": "+",
+       "mutated": "-",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 312,
+       "operator": "const",
+       "original": "True",
+       "mutated": "False",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 313,
+       "operator": "return_none",
+       "original": "return value",
+       "mutated": "return None",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 314,
+       "operator": "negate_if",
+       "original": "if x",
+       "mutated": "if not x",
+       "killed": true
+      },
+      {
+       "path": "src/click/types.py",
+       "line": 315,
+       "operator": "compare",
+       "original": "<",
+       "mutated": "<=",
+       "killed": false
+      }
+     ]
+    },
+    "created_at": "2026-12-04T10:37:25+00:00"
+   },
+   {
+    "id": "demo-task-6-solver",
+    "attempt": 0,
+    "check_type": "second_solver",
+    "run_index": 0,
+    "status": "passed",
+    "reward": 1.0,
+    "mutation_score": null,
+    "duration_sec": 310.0,
+    "log_path": null,
+    "details": {
+     "outcome": "solved"
+    },
+    "created_at": "2026-12-04T10:42:45+00:00"
+   }
+  ]
+ }
+}

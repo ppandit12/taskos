@@ -1,0 +1,9 @@
+.venv
+**/node_modules
+frontend/dist
+runs
+output
+reports
+workspace
+.env
+**/__pycache__

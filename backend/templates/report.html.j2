@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskOS evidence report - {{ r.run.run_id }}</title>
+<style>
+  :root { --ink:#16202c; --muted:#5b6776; --line:#d9dee5; --ok:#1f7a4d; --bad:#b42318; --warn:#9a6700; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); margin:0; background:var(--bg); }
+  main { max-width:1180px; margin:0 auto; padding:32px 24px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:36px 0 10px; } h3 { font-size:16px; margin:0 0 6px; }
+  .muted { color:var(--muted); } code { font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .card b { display:block; font-size:22px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
+  th { background:#eef1f5; font-weight:600; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .task { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin:12px 0; }
+  details summary { cursor:pointer; color:var(--muted); }
+  ul { margin:4px 0 4px 18px; padding:0; }
+</style>
+</head>
+<body><main>
+<h1>TaskOS evidence report</h1>
+<div class="muted">Run <code>{{ r.run.run_id }}</code> · {{ r.run.repository }} @ <code>{{ r.run.base_commit }}</code>
+  (ref {{ r.run.ref }}) · status <b>{{ r.run.status }}</b> · TaskOS {{ r.taskos_version }} · Harbor {{ r.harbor_version }} · generated {{ r.generated_at[:19] }} UTC</div>
+
+<div class="cards">
+  <div class="card"><span class="muted">Accepted tasks</span><b>{{ r.summary.accepted }}</b></div>
+  <div class="card"><span class="muted">Tasks attempted</span><b>{{ r.summary.tasks_attempted }}</b></div>
+  <div class="card"><span class="muted">Candidates ideated</span><b>{{ r.summary.candidates }}</b></div>
+  <div class="card"><span class="muted">Baseline tests passing</span><b>{{ r.baseline.p2p_count if r.baseline else "n/a" }}</b></div>
+  <div class="card"><span class="muted">LLM spend</span><b>${{ "%.2f"|format(r.run.spent_usd) }}</b></div>
+</div>
+{% if r.run.error %}<p class="bad"><b>Run error:</b> {{ r.run.error }}</p>{% endif %}
+
+<h2>Acceptance policy</h2>
+<table><tr><th>Gate</th><th>Rule</th></tr>
+{% for k, v in r.acceptance_policy.items() %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+</table>
+
+<h2>Tasks</h2>
+<table>
+<tr><th>#</th><th>Task</th><th>Status</th><th>NOP</th><th>Oracle</th><th>Mutation</th><th>2nd solver</th><th>Upstream</th><th>Attempts</th></tr>
+{% for t in r.tasks %}
+<tr>
+  <td>{{ t.slot }}</td><td><b>{{ t.title }}</b><br><span class="muted">{{ t.category }}</span></td>
+  <td>{% if t.state in ("ACCEPTED","PACKAGED") %}<span class="pill ok">✓ Passed</span>{% elif t.state == "REJECTED" %}<span class="pill bad">✗ Not passed</span>{% else %}<span class="pill warn">{{ t.state }}</span>{% endif %}</td>
+  <td>{{ t.gate.nop_rewards if t.gate.nop_rewards is defined else "-" }}</td>
+  <td>{{ t.gate.oracle_rewards if t.gate.oracle_rewards is defined else "-" }}</td>
+  <td>{% if t.gate.mutation_score is defined and t.gate.mutation_score is not none %}{{ "%.0f"|format(t.gate.mutation_score*100) }}%{% else %}-{% endif %}</td>
+  <td>{{ t.gate.second_solver_review if t.gate.second_solver_review is defined else "-" }}</td>
+  <td>{{ t.gate.upstream_leak if t.gate.upstream_leak is defined else "-" }}</td>
+  <td>{{ t.attempts }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% for t in r.tasks %}
+<div class="task">
+  <h3>{{ t.slot }}. {{ t.title }} <span class="muted">({{ t.task_id }})</span></h3>
+  <div>{{ t.behaviour }}</div>
+  {% if t.new_api %}<div class="muted">New API: {% for a in t.new_api %}<code>{{ a }}</code> {% endfor %}</div>{% endif %}
+  {% if t.package_dir %}<div class="muted">Package: <code>{{ t.package_dir }}</code></div>{% endif %}
+  {% if t.repairs %}<details><summary>Repair history ({{ t.repairs|length }})</summary><ul>
+    {% for rp in t.repairs %}<li>attempt {{ rp.attempt }}: {{ rp.reason }} → {{ rp.action }}</li>{% endfor %}</ul></details>{% endif %}
+  <details><summary>Validation log ({{ t.validations|length }} checks)</summary>
+  <table><tr><th>Attempt</th><th>Check</th><th>Run</th><th>Status</th><th>Reward</th><th>Duration</th></tr>
+  {% for v in t.validations %}<tr><td>{{ v.attempt }}</td><td>{{ v.check }}</td><td>{{ v.run_index }}</td>
+    <td class="{{ 'ok' if v.status == 'passed' else 'bad' if v.status in ('failed','error') else 'muted' }}">{{ v.status }}</td>
+    <td>{{ v.reward if v.reward is not none else (("%.0f%%"|format(v.mutation_score*100)) if v.mutation_score is not none else "-") }}</td><td>{{ v.duration_sec }}s</td></tr>{% endfor %}
+  </table></details>
+</div>
+{% endfor %}
+
+{% if r.variation_matrix %}
+<h2>Variation matrix</h2>
+<p class="muted">{{ r.variation_matrix.note }} Screening threshold: behaviour similarity &lt; {{ r.variation_matrix.threshold }}.</p>
+<table><tr><th>Task idea</th><th>Category</th><th>Behaviour</th><th>New API</th><th>Files</th></tr>
+{% for row in r.variation_matrix.rows %}<tr><td>{{ row.title }}</td><td>{{ row.category }}</td><td>{{ row.behaviour }}</td>
+<td>{% for a in row.new_api %}<code>{{ a }}</code><br>{% endfor %}</td><td>{% for f in row.files %}<code>{{ f }}</code><br>{% endfor %}</td></tr>{% endfor %}
+</table>
+<h3 style="margin-top:14px">Pairwise overlap</h3>
+<table><tr><th>A</th><th>B</th><th>Behaviour sim.</th><th>Criteria sim.</th><th>Shared files</th><th>Shared API</th></tr>
+{% for p in r.variation_matrix.pairs %}<tr><td><code>{{ p.a }}</code></td><td><code>{{ p.b }}</code></td><td>{{ p.behaviour_similarity }}</td><td>{{ p.criteria_similarity }}</td><td>{{ p.file_overlap|join(", ") or "-" }}</td><td>{{ p.api_overlap|join(", ") or "-" }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Candidate decisions</h2>
+<table><tr><th>#</th><th>Candidate</th><th>Category</th><th>Verdict</th><th>Reason</th></tr>
+{% for c in r.candidates %}<tr><td>{{ c.ordinal }}</td><td>{{ c.title }}</td><td>{{ c.category }}</td>
+<td class="{{ 'ok' if c.verdict in ('selected','promoted') else 'bad' if c.verdict == 'rejected' else 'muted' }}">{{ c.verdict }}</td><td>{{ c.reason or "" }}</td></tr>{% endfor %}
+</table>
+
+<h2>Models and tools</h2>
+<table><tr><th>Model</th><th>Calls</th><th>Cached</th><th>Input tokens</th><th>Output tokens</th><th>Cost (USD)</th></tr>
+{% for m, v in r.models.items() %}<tr><td><code>{{ m }}</code></td><td>{{ v.calls }}</td><td>{{ v.cached }}</td><td>{{ v.input_tokens }}</td><td>{{ v.output_tokens }}</td><td>{{ v.cost_usd }}</td></tr>{% endfor %}
+</table>
+<p class="muted">Prompt templates: {% for p in r.prompts %}<code>{{ p }}</code> {% endfor %}· Validation: Harbor {{ r.harbor_version }} + Docker.
+LLMs draft specifications, tests and patches; acceptance is decided only by Docker/Harbor results.</p>
+</main></body></html>

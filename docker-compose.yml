@@ -1,0 +1,20 @@
+# docker compose up --build   ->  dashboard at http://127.0.0.1:8765
+#
+# TaskOS starts Docker containers (baseline tests, prechecks, Harbor trials) on the host daemon.
+# Bind mounts are resolved by the HOST daemon, so the data directory is mounted at the SAME
+# absolute path inside the container as on the host (TASKOS_HOST_DATA, default ./data).
+services:
+  taskos:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TASKOS_DATA_DIR: ${TASKOS_HOST_DATA:-${PWD}/data}
+      TASKOS_IN_CONTAINER: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${TASKOS_HOST_DATA:-${PWD}/data}:${TASKOS_HOST_DATA:-${PWD}/data}
+    restart: unless-stopped
