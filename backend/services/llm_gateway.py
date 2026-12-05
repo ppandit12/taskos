@@ -185,11 +185,14 @@ class LLMGateway:
         if not key:
             raise LLMError("Set TASKOS_OPENAI_API_KEY (or OPENAI_API_KEY) for the openai provider.")
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+        # OpenAI's own API rejects `max_tokens` on current models and wants `max_completion_tokens`;
+        # other OpenAI-compatible servers generally still expect `max_tokens`.
+        limit_field = "max_completion_tokens" if "api.openai.com" in settings.openai_base_url else "max_tokens"
         with httpx.Client(timeout=settings.llm_timeout_sec) as c:
             r = c.post(
                 settings.openai_base_url.rstrip("/") + "/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
-                json={"model": model, "messages": msgs, "max_tokens": settings.llm_max_tokens},
+                json={"model": model, "messages": msgs, limit_field: settings.llm_max_tokens},
             )
         if r.status_code != 200:
             raise LLMError(f"OpenAI-compatible endpoint returned {r.status_code}: {r.text[:300]}")
