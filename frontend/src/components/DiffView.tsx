@@ -37,23 +37,23 @@ export function DiffView({ patch }: { patch: string | null | undefined }) {
         const adds = f.lines.filter((l) => l.kind === "add").length;
         const dels = f.lines.filter((l) => l.kind === "del").length;
         return (
-          <div key={f.path} className="overflow-hidden rounded-md border border-slate-800">
-            <div className="flex items-center justify-between bg-slate-900 px-3 py-2 text-xs">
-              <code className="text-slate-200">{f.path}</code>
-              <span><span className="text-emerald-400">+{adds}</span> <span className="text-rose-400">−{dels}</span></span>
+          <div key={f.path} className="overflow-hidden rounded-lg border border-line">
+            <div className="flex items-center justify-between bg-paper px-3 py-2 text-xs">
+              <code className="font-mono text-ink">{f.path}</code>
+              <span><span className="text-ready">+{adds}</span> <span className="text-problem">−{dels}</span></span>
             </div>
-            <div className="max-h-[520px] overflow-auto bg-slate-950">
+            <div className="max-h-[520px] overflow-auto bg-card">
               <table className="w-full border-collapse font-mono text-xs leading-5">
                 <tbody>
                   {f.lines.map((l, i) => (
-                    <tr key={i} className={cn(l.kind === "add" && "bg-emerald-500/10", l.kind === "del" && "bg-rose-500/10",
-                      l.kind === "hunk" && "bg-sky-500/5 text-sky-300/80")}>
-                      <td className="w-10 select-none px-2 text-right text-slate-600">{l.oldNo ?? ""}</td>
-                      <td className="w-10 select-none px-2 text-right text-slate-600">{l.newNo ?? ""}</td>
-                      <td className={cn("w-4 select-none text-center", l.kind === "add" ? "text-emerald-400" : l.kind === "del" ? "text-rose-400" : "text-slate-600")}>
+                    <tr key={i} className={cn(l.kind === "add" && "bg-ready-soft", l.kind === "del" && "bg-problem-soft",
+                      l.kind === "hunk" && "bg-accent-soft text-accent")}>
+                      <td className="w-10 select-none px-2 text-right text-ink-faint">{l.oldNo ?? ""}</td>
+                      <td className="w-10 select-none px-2 text-right text-ink-faint">{l.newNo ?? ""}</td>
+                      <td className={cn("w-4 select-none text-center", l.kind === "add" ? "text-ready" : l.kind === "del" ? "text-problem" : "text-ink-faint")}>
                         {l.kind === "add" ? "+" : l.kind === "del" ? "−" : ""}
                       </td>
-                      <td className="whitespace-pre pr-4 text-slate-300">{l.text}</td>
+                      <td className="whitespace-pre pr-4 text-ink">{l.text}</td>
                     </tr>
                   ))}
                 </tbody>

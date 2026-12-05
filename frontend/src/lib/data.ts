@@ -3,6 +3,8 @@
  * demo bundle; every other id reads the live API (the same orchestrator the CLI drives).
  */
 import { useQuery } from "@tanstack/react-query";
+import { useParams } from "react-router-dom";
+import { useUi } from "./store";
 import { api } from "./api";
 import type { CandidateOut, RunDetail, RunEvent, TaskDetail, ValidationOut, VariationMatrix } from "./types";
 
@@ -77,4 +79,11 @@ export function fmtTime(iso?: string | null) {
   if (!iso) return "";
   const d = new Date(iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z");
   return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+/** The run the user is looking at (route) or last opened, for run-scoped navigation. */
+export function useCurrentRunId(): string | null {
+  const { runId } = useParams();
+  const lastRunId = useUi((s) => s.lastRunId);
+  return runId ?? lastRunId;
 }

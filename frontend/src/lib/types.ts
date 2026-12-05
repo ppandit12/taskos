@@ -83,3 +83,11 @@ export interface DemoBundle {
   task_details: Record<string, TaskDetail>;
   validations: Record<string, ValidationOut[]>;
 }
+
+export interface ExplainOut {
+  answer: string;
+  /** "rules": built directly from saved events; "model": written by the fast model from those events. */
+  mode: "rules" | "model";
+  source_event_id: number | null;
+  source_time: string | null;
+}

@@ -42,10 +42,10 @@ FRIENDLY = {
     TaskState.QUEUED: "Waiting",
     TaskState.GENERATING: "Creating",
     TaskState.VALIDATING: "Checking",
-    TaskState.REPAIRING: "Needs repair",
-    TaskState.ACCEPTED: "Passed",
+    TaskState.REPAIRING: "Fixing",
+    TaskState.ACCEPTED: "Ready",
     TaskState.REJECTED: "Not passed",
-    TaskState.PACKAGED: "Passed (packaged)",
+    TaskState.PACKAGED: "Ready (packaged)",
 }
 
 TERMINAL = {TaskState.REJECTED, TaskState.PACKAGED}

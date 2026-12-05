@@ -133,12 +133,13 @@ def main() -> None:
 
     by_id = {c["id"]: c for c in CANDS}
     clock = 600.0
+    rejected_end: float | None = None  # the reserve starts only after the task it replaces failed
     for n, (slot, cid, final, attempts, mut, repairs) in enumerate(TASKS):
         c = by_id[cid]
         tid = f"demo-task-{n + 1}"
         start = clock + (0 if n < 2 else 900 * (n // 2))
         if cid == "cand-06":
-            start = 600 + 3 * 1500
+            start = (rejected_end + 15) if rejected_end is not None else 600 + 3 * 1500
             ev(start - 5, "candidate.filtered", f"Promoted reserve '{c['title']}' into slot {slot}", task=tid)
         ev(start, "task.state", "Waiting", task=tid, payload={"from": None, "to": "QUEUED", "attempt": 0})
         t = start + 5
@@ -154,7 +155,7 @@ def main() -> None:
                 why, action = repairs[a]
                 t += 120
                 ev(t, "task.repair", f"Repair {a + 1}: {why}", task=tid, level="warning")
-                ev(t + 1, "task.state", "Needs repair", task=tid, payload={"from": "VALIDATING", "to": "REPAIRING", "attempt": a})
+                ev(t + 1, "task.state", "Fixing", task=tid, payload={"from": "VALIDATING", "to": "REPAIRING", "attempt": a})
                 t += 60
                 ev(t, "task.state", "Creating", task=tid, payload={"from": "REPAIRING", "to": "GENERATING", "attempt": a + 1})
         gate = {}
@@ -185,7 +186,7 @@ def main() -> None:
             t += 840
             ev(t, "task.validation", "NOP 0.0 x3, Oracle 1.0 x3, mutation "
                f"{round(score * 100)}%, second solver solved it", task=tid, payload=gate)
-            ev(t + 2, "task.state", "Passed", task=tid, payload={"from": "VALIDATING", "to": "ACCEPTED", "attempt": attempts})
+            ev(t + 2, "task.state", "Ready", task=tid, payload={"from": "VALIDATING", "to": "ACCEPTED", "attempt": attempts})
             note = "All gates passed"
         else:
             t += 30
@@ -193,10 +194,11 @@ def main() -> None:
                payload={"from": "VALIDATING", "to": "REJECTED", "attempt": attempts})
             gate = {"nop_rewards": [0.0, 0.0, 0.0], "oracle_rewards": [1.0, 0.67, 0.83]}
             note = "Not deterministic after 3 repairs; reserve promoted"
+            rejected_end = t
         clock = max(clock, t)
         state = final
         summary = dict(id=tid, slot=slot, title=c["title"], state=state,
-                       label="Passed (packaged)" if state == "PACKAGED" else "Not passed", attempt=attempts,
+                       label="Ready (packaged)" if state == "PACKAGED" else "Not passed", attempt=attempts,
                        status_note=note, category=c["category"], gate=gate, updated_at=ts(t))
         tasks.append(summary)
         real = cid == "cand-01"

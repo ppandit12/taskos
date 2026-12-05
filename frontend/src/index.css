@@ -2,10 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-html { color-scheme: dark; }
-body { font-size: 14px; }
-*:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
-pre, code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+html { color-scheme: light; }
+body { font-size: 14px; background: #FAF8F4; color: #1F1E1B; -webkit-font-smoothing: antialiased; }
+*:focus-visible { outline: 2px solid #4A55C9; outline-offset: 2px; border-radius: 4px; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
+::-webkit-scrollbar-thumb { background: #D6D1C7; border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* Dotted canvas behind the factory map */
+.dot-grid {
+  background-color: #fff;
+  background-image: radial-gradient(#E2DED6 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* cmdk command menu */
+[cmdk-group-heading] { padding: 8px 12px 4px; font-size: 11px; font-weight: 600; color: #9C978D; text-transform: uppercase; letter-spacing: .04em; }
+[cmdk-item] { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; color: #1F1E1B; }
+[cmdk-item][data-selected="true"] { background: #EEF0FB; color: #3E48B3; }
+[cmdk-item][data-disabled="true"] { opacity: .45; cursor: default; }
+[cmdk-empty] { padding: 24px 12px; text-align: center; font-size: 13px; color: #6B6760; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

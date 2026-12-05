@@ -13,7 +13,9 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -55,7 +57,9 @@ def _run_summary(s, run: Run) -> dict[str, Any]:
         stage=run.stage, stage_label=orchestrator.STAGE_LABELS.get(run.stage, run.stage),
         completed_stages=list((run.completed_stages or {}).keys()), settings=run.settings or {},
         budget_usd=run.budget_usd, spent_usd=round(run.spent_usd or 0, 4), started_at=run.started_at,
-        completed_at=run.completed_at, error=run.error, active=orchestrator.is_active(run.id),
+        # A run that has already recorded its outcome is not active, even while its worker is still exiting.
+        completed_at=run.completed_at, error=run.error,
+        active=orchestrator.is_active(run.id) and run.status in ("queued", "running"),
         accepted=counts.get("ACCEPTED", 0) + counts.get("PACKAGED", 0),
         n_tasks=int((run.settings or {}).get("n_tasks", 5)), task_counts=counts,
     )
@@ -345,6 +349,27 @@ def run_export(run_id: str):
     if not z.exists():
         raise HTTPException(404, "no export yet: the package stage has not completed for this run")
     return FileResponse(z, filename=z.name, media_type="application/zip")
+
+
+class ExplainIn(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+
+
+@app.post("/api/runs/{run_id}/explain")
+async def explain_run(run_id: str, body: ExplainIn):
+    """Explain panel: a plain-language answer built only from this run's saved state.
+    The demo run always uses the rule-based answers (no model calls, no cost)."""
+    from backend.services.explain_service import model_answer, rules_answer
+    if run_id == "demo":
+        data = demo_bundle()
+        return rules_answer(body.question, data["run"], data["run"]["tasks"], data["events"])
+    with db() as s:
+        run = _run_summary(s, _get_run(s, run_id))
+        tasks = [_task_summary(s, t) for t in s.query(Task).filter_by(run_id=run_id).order_by(Task.slot).all()]
+        evs = s.query(RunEvent).filter_by(run_id=run_id).order_by(RunEvent.id.desc()).limit(300).all()
+        events = [serialize_event(e) for e in reversed(evs)]
+    run["id"] = run_id
+    return await asyncio.to_thread(model_answer, body.question, run, jsonable_encoder(tasks), events)
 
 
 # ---------------------------------------------------------------- demo mode (labelled)

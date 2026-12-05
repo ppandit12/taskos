@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskOS — System Blueprint (Innodata AI Hackathon)</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  :root {
+    --ink: #1c2330; --muted: #5b6573; --line: #d9dee5; --soft: #f3f5f8;
+    --accent: #4A55C9; --accent-soft: #EEF0FB;
+    --ok: #1a7f4b; --ok-soft: #e4f4ea; --warn: #9a6200; --warn-soft: #fbf0dc;
+    --bad: #b3261e; --bad-soft: #fbe5e3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         font-size: 9.6pt; line-height: 1.42; margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 6pt; color: var(--accent); font-weight: 650; }
+  h2 { font-size: 12.5pt; margin: 11pt 0 4pt; color: var(--ink); font-weight: 650; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; font-weight: 650; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; }
+  code { background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--soft); border: 1px solid var(--line);
+        border-radius: 6px; padding: 8pt 10pt; margin: 0 0 10pt; line-height: 1.4; white-space: pre; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 8pt; font-size: 8.8pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { text-align: left; font-weight: 650; background: var(--soft); border-bottom: 1.5px solid var(--line); padding: 3.5pt 5pt; }
+  td { border-bottom: 1px solid var(--line); padding: 3.5pt 5pt; vertical-align: top; }
+  .section { page-break-before: always; }
+  .eyebrow { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 650; margin-bottom: 2pt; }
+  .lead { font-size: 10.4pt; color: var(--muted); margin-bottom: 7pt; }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 7pt 10pt; border-radius: 0 6px 6px 0; margin: 6pt 0 10pt; page-break-inside: avoid; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .callout b:first-child { display: block; margin-bottom: 2pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 8pt 10pt; page-break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .pill { display: inline-block; font-size: 8pt; font-weight: 650; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .p-ok { background: var(--ok-soft); color: var(--ok); }
+  .p-warn { background: var(--warn-soft); color: var(--warn); }
+  .p-bad { background: var(--bad-soft); color: var(--bad); }
+  .p-info { background: var(--accent-soft); color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
+  figure { margin: 2pt 0 8pt; page-break-inside: avoid; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .avoid { page-break-inside: avoid; }
+
+  /* Cover */
+  .cover { height: 265mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { padding-top: 30mm; }
+  .cover h1 { font-size: 34pt; margin-bottom: 8pt; }
+  .cover .sub { font-size: 14pt; color: var(--muted); max-width: 140mm; }
+  .cover .meta { border-top: 1px solid var(--line); padding-top: 10pt; font-size: 9.5pt; color: var(--muted); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+  .cover .meta b { display: block; color: var(--ink); font-size: 10pt; }
+  .toc { margin-top: 16mm; columns: 2; column-gap: 12mm; font-size: 10pt; }
+  .toc div { padding: 2pt 0; border-bottom: 1px dotted var(--line); break-inside: avoid; }
+  .toc span { color: var(--accent); font-weight: 650; display: inline-block; width: 18pt; }
+
+  figure.mock svg { width: 93%; }
+  /* Mockup styles (inline SVG) */
+  svg .m-h1 { font-size: 17px; font-weight: 650; fill: #1F1E1B; }
+  svg .m-h2 { font-size: 12px; font-weight: 650; fill: #1F1E1B; }
+  svg .m-b { font-size: 10.5px; fill: #1F1E1B; }
+  svg .m-s { font-size: 9.5px; fill: #6B6760; }
+  svg .m-xs { font-size: 8.3px; fill: #6B6760; }
+  svg .m-bold { font-weight: 650; }
+  svg .m-w { fill: #FFFFFF; }
+  svg .m-hand { font-family: "Segoe Print", "Ink Free", "Comic Sans MS", cursive; }
+  svg .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+  svg .m-card { fill: #FFFFFF; stroke: #E8E4DC; }
+  svg .m-paper { fill: #FAF8F4; }
+  svg .m-acc { fill: #4A55C9; }
+  svg .m-accs { fill: #EEF0FB; }
+  svg .m-ok { fill: #2F7D4F; }
+  svg .m-oks { fill: #E5F2EA; }
+  svg .m-warns { fill: #FBF1DE; }
+  svg .m-bads { fill: #FBE9E5; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F1E1B" stroke-width="1.6"/></marker>
+    <marker id="ha2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#B26B00" stroke-width="1.6"/></marker>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#fff"/><circle cx="2" cy="2" r=".9" fill="#E2DED6"/></pattern>
+    <symbol id="chrome" overflow="visible">
+      <rect width="720" height="700" fill="#FAF8F4"/>
+      <rect width="720" height="38" fill="#fff"/><line x1="0" y1="38" x2="720" y2="38" stroke="#E8E4DC"/>
+      <rect x="14" y="11" width="17" height="17" rx="5" fill="#4A55C9"/><text x="22.5" y="23.5" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">T</text>
+      <text x="38" y="24" font-size="12.5" font-weight="650" fill="#1F1E1B">TaskOS</text>
+      <text x="90" y="24" font-size="10" fill="#6B6760">/  Click 8.5.1</text>
+      <rect x="396" y="9" width="186" height="20" rx="10" fill="#F3F1EC"/><text x="408" y="23" font-size="9.5" fill="#6B6760">⌕  Search or ask…</text><text x="572" y="23" font-size="8.5" fill="#9C978D" text-anchor="end">Ctrl K</text>
+      <text x="598" y="23" font-size="10" fill="#1F1E1B">? Help</text>
+      <rect x="640" y="11" width="42" height="16" rx="8" fill="#F0EEE9"/><text x="661" y="22.5" font-size="8.5" fill="#6B6760" text-anchor="middle">Demo</text>
+      <circle cx="703" cy="19" r="9" fill="#EEF0FB"/><text x="703" y="22.5" font-size="9" font-weight="650" fill="#4A55C9" text-anchor="middle">M</text>
+      <rect x="0" y="38" width="138" height="662" fill="#F5F3EE"/><line x1="138" y1="38" x2="138" y2="700" stroke="#E8E4DC"/>
+      <g font-size="10" fill="#6B6760" text-anchor="middle"><text x="20" y="66">⌂</text><text x="20" y="90">✓</text><text x="20" y="114">＋</text><text x="20" y="138">◉</text><text x="20" y="162">☰</text><text x="20" y="186">⇄</text><text x="20" y="210">⇪</text></g>
+      <g font-size="10.5" fill="#1F1E1B"><text x="34" y="66">Home</text><text x="34" y="90">Check my computer</text><text x="34" y="114">Start new run</text><text x="34" y="138">Live run</text><text x="34" y="162">Tasks</text><text x="34" y="186">Compare tasks</text><text x="34" y="210">Submit</text></g>
+      <line x1="14" y1="230" x2="124" y2="230" stroke="#E8E4DC"/>
+      <text x="20" y="250" font-size="9.5" fill="#6B6760">?  Glossary</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================== COVER ============================== -->
+<div class="cover">
+  <div class="top">
+    <div class="eyebrow">Innodata AI Hackathon · Team MARG</div>
+    <h1>TaskOS<br>System Blueprint</h1>
+    <p class="sub">What we are building, which languages we use and why, how every part talks to every other part, and how the screens explain themselves to someone who has never written code.</p>
+    <div class="toc">
+      <div><span>1</span>The project in plain words</div>
+      <div><span>2</span>What the rules require</div>
+      <div><span>3</span>Technology choices &amp; why Python</div>
+      <div><span>4</span>System architecture</div>
+      <div><span>5</span>How the parts communicate</div>
+      <div><span>6</span>The task-factory pipeline</div>
+      <div><span>7</span>Quality gates &amp; validation</div>
+      <div><span>8</span>Task package &amp; Harbor contract</div>
+      <div><span>9</span>Data model &amp; API</div>
+      <div><span>10</span>UI research</div>
+      <div><span>11</span>Design system</div>
+      <div><span>12</span>Screens (7 mockups)</div>
+      <div><span>13</span>Button guide</div>
+      <div><span>14</span>Track 2 design (Vision Lab)</div>
+      <div><span>15</span>Security &amp; reliability</div>
+      <div><span>16</span>Repository layout &amp; tools</div>
+      <div><span>17</span>Plan to the deadline</div>
+      <div><span>18</span>Risks &amp; glossary</div>
+    </div>
+  </div>
+  <div class="meta">
+    <div><b>Track</b>Track 1 · Coding Task Factory (primary)</div>
+    <div><b>Target repository</b>pallets/click 8.5.1<br><span class="mono" style="font-size:7.5pt">cf19179e8e2f…6fb1</span></div>
+    <div><b>Stack</b>React + TypeScript · Python 3.12 + FastAPI</div>
+    <div><b>Submission closes</b>Sun 6 Dec 2026, 11:55 PM IST</div>
+  </div>
+</div>
+
+<!-- ============================== 1. PLAIN WORDS ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 1</div>
+  <h1>The project in plain words</h1>
+  <p class="lead">Companies that train AI coding assistants need thousands of realistic practice exercises. Writing them by hand is slow. We build a <b>factory</b> that writes them automatically, and then <b>proves</b> each one is fair before it ships.</p>
+
+  <div class="grid3">
+    <div class="card"><h3>1 · Read a real project</h3>We take a well-known open-source project, <b>Click</b> (a Python toolkit for command-line programs), frozen at one exact version where all its own tests pass.</div>
+    <div class="card"><h3>2 · Invent new features</h3>An AI proposes realistic new features for that project, for example "let number options accept a step size". Bug fixes are not allowed.</div>
+    <div class="card"><h3>3 · Write the exercise</h3>For each feature it writes the instructions, hidden tests that check the feature, and a model answer (the "answer key").</div>
+    <div class="card"><h3>4 · Prove it is fair</h3>The exercise must fail on the untouched project (score 0.0) and pass with the answer key (score 1.0), without breaking anything that already worked.</div>
+    <div class="card"><h3>5 · Prove the tests are strong</h3>We break the answer key on purpose in many small ways. Good tests notice. We also check another AI can solve it from the instructions alone.</div>
+    <div class="card"><h3>6 · Package five, all different</h3>Five exercises that differ in behaviour, not just wording, are packaged in the official <b>Harbor</b> format with a full evidence report.</div>
+  </div>
+
+  <h2>What the hackathon offers, and where we stand</h2>
+  <table>
+    <tr><th style="width:24%">Item in the guide</th><th>What it means</th><th style="width:30%">Our decision</th></tr>
+    <tr><td><b>Track 1 — Coding Task Factory</b></td><td>Build an automated pipeline that reads one approved repository and produces 5 different feature-development task packages, validated by Harbor.</td><td><span class="pill p-ok">Primary entry</span> TaskOS. Most of the code already exists in <code>taskos/</code>.</td></tr>
+    <tr><td><b>Track 2 — Visual Problem</b></td><td>Pick an image family and define a visual problem with practical impact.</td><td rowspan="2"><span class="pill p-info">Designed, optional</span> Section 14 designs a "Vision Lab" module on the same platform. Only build it if the team decides to enter Track 2.</td></tr>
+    <tr><td><b>Track 2 — Model Evaluation</b></td><td>Run AI models on those visual tasks and report their strengths and weaknesses.</td></tr>
+  </table>
+
+  <div class="callout warn"><b>Recommendation</b>With the deadline on 6 December at 11:55 PM IST, spend the remaining time finishing and proving Track 1 (Section 17). Each track is judged as its own complete package, and a half-finished second track scores nothing while it takes time from the first.</div>
+</div>
+
+<!-- ============================== 2. REQUIREMENTS ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 2</div>
+  <h1>What the rules require</h1>
+  <p class="lead">Every rule from the participant guide, mapped to the part of TaskOS that satisfies it.</p>
+
+  <table>
+    <tr><th style="width:34%">Rule (from the guide)</th><th>How TaskOS meets it</th><th style="width:16%">Where</th></tr>
+    <tr><td>Automated pipeline, not hand-crafted tasks</td><td>One command or one button runs all 8 stages end-to-end; hand-written task only used as a smoke test.</td><td><code>core/orchestrator.py</code></td></tr>
+    <tr><td>Only feature work or behaviour changes; no bug fixes</td><td>Ideas are classified by the filter; anything that reads as a fix is rejected and logged with the reason.</td><td><code>variation_filter.py</code></td></tr>
+    <tr><td>Start from a real commit where all tests pass; never from a modified repository</td><td>Ref pinned to a 40-character SHA; the full original suite runs in Docker first and must be green.</td><td><code>analyzer.py</code></td></tr>
+    <tr><td>One of three repositories: click, zod, jsoncpp</td><td><b>pallets/click 8.5.1</b>. Adapter file holds every repository-specific command, so zod or jsoncpp would be a new YAML file.</td><td><code>adapters/click.yaml</code></td></tr>
+    <tr><td>5 substantively different tasks</td><td>~18 ideas across 7 feature families; greedy selection on a similarity matrix; reserves replace rejects.</td><td><code>ideator.py</code>, filter</td></tr>
+    <tr><td>Generated features must not exist upstream</td><td>Upstream-leak check against the repository's later history and changelog, with an AI judge for close calls.</td><td>filter + <code>upstream_judge</code></td></tr>
+    <tr><td>Tasks use the repo's own language and test runner</td><td>Task images: <code>python:3.11-slim</code>, <code>pip install -e .</code>, <code>pytest</code>.</td><td>templates</td></tr>
+    <tr><td>Harbor 0.25.x task format, 5 parts</td><td><code>instruction.md</code>, <code>solution/</code>, <code>tests/</code> (with <code>fail_to_pass.json</code>, <code>pass_to_pass.json</code>), <code>environment/Dockerfile</code>, <code>task.toml</code> with <code>base_commit</code>.</td><td><code>packager.py</code></td></tr>
+    <tr><td>NOP check → reward 0.0; Oracle check → reward 1.0</td><td>Both run through the real Harbor CLI, three repeats each, before a task is accepted.</td><td><code>harbor_service.py</code></td></tr>
+    <tr><td>No tests needing network or real credentials</td><td>Validation containers run with <code>--network none</code>; tests are self-contained.</td><td><code>docker_service.py</code></td></tr>
+    <tr><td>Declare every model and tool</td><td>Declared in <code>docs/MODELS_AND_TOOLS.md</code>; every model call is also logged with tokens and cost.</td><td>docs + DB</td></tr>
+    <tr><td>Mutation testing (strongly recommended)</td><td>Mutants of the solution's added lines; hidden tests must kill ≥ 80%.</td><td><code>mutation_service.py</code></td></tr>
+    <tr><td>Judges re-run it in a standard Docker environment</td><td><code>Dockerfile</code> + <code>docker-compose.yml</code>; <code>doctor</code> checks the machine and prints fixes.</td><td>root</td></tr>
+  </table>
+
+  <h2>The five things we must hand in</h2>
+  <table>
+    <tr><th style="width:24%">Deliverable</th><th>What we hand in</th></tr>
+    <tr><td>Runnable source code</td><td>The <code>taskos/</code> repository with README quick start, Docker Compose, and <code>doctor</code>.</td></tr>
+    <tr><td>Sample outputs</td><td>5 Harbor task folders in <code>output/&lt;run_id&gt;/</code>, each tagged with the base commit, plus the zip.</td></tr>
+    <tr><td>Validation evidence</td><td>Harbor logs (NOP and Oracle), mutation scores, failure cases, repair history, any manual fixes declared, <code>report.html</code>.</td></tr>
+    <tr><td>Technical explanation</td><td>This blueprint plus <code>docs/TECHNICAL.md</code>: design decisions, assumptions, reused components, models, variation strategy.</td></tr>
+    <tr><td>Walkthrough demo</td><td>A 3–5 minute video of a real run from the dashboard (script in Section 15).</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 3. TECHNOLOGY ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 3</div>
+  <h1>Technology choices &amp; why Python</h1>
+  <p class="lead">Front end in React, as the team decided. For the back end, <b>Python 3.12 with FastAPI</b> is the best fit, and the reasons below are specific to this hackathon, not general taste.</p>
+
+  <h2>Why Python for the back end</h2>
+  <div class="callout ok"><b>The hackathon guide recommends it</b>Under "Pipeline Implementation" the guide says the pipeline may be written in any language, "(Python is suggested)". It also requires every generated task to use the repository's own language, and for Click that is Python as well.</div>
+  <ol>
+    <li><b>The grader is Python.</b> Harbor 0.25 installs with <code>pip</code> and needs Python 3.12 or newer, so our code calls it directly instead of through a second language.</li>
+    <li><b>The project is Python.</b> Click and its pytest tests are Python, so the pipeline reads, checks and changes that code with Python's own tools (<code>ast</code> to read code, pytest's output to read results).</li>
+    <li><b>One language for the whole engine.</b> Pipeline, API, command line and scripts are all Python; only the screens are TypeScript. Fewer moving parts, fewer bugs.</li>
+    <li><b>Best AI tooling.</b> The official Anthropic SDK, plus Pydantic to check that every AI answer has the right shape before we trust it.</li>
+    <li><b>Easy for judges to run.</b> One <code>pip install</code>, one SQLite file, no separate database server; it runs the same inside Docker.</li>
+    <li><b>Ready for Track 2.</b> Pillow, NumPy and OpenCV make image work straightforward if we enter the visual track.</li>
+  </ol>
+  <table class="small">
+    <tr><th style="width:16%">Alternative</th><th>Why not here</th></tr>
+    <tr><td>Node.js</td><td>Great for web servers, but Harbor and Click are Python, so we would maintain two languages.</td></tr>
+    <tr><td>Go / Java</td><td>Fast and strict, but no Harbor library, thinner AI SDKs, and slower to write in a short hackathon.</td></tr>
+    <tr><td>PHP</td><td>Ruled out by the team.</td></tr>
+  </table>
+  <div class="callout"><b>Note on the "no FastAPI/React" rule</b>The guide forbids choosing a repository <i>built in</i> Django, Flask, FastAPI, React, Java or Kotlin as the task source. It does not restrict what <i>our own pipeline</i> is written in. Our tool uses FastAPI and React; the repository we generate tasks from is Click.</div>
+
+  <h2 style="page-break-before:always;margin-top:0">Full stack</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Front end (dashboard)</h3>
+      <table class="small">
+        <tr><td style="width:40%"><b>React 18 + TypeScript</b></td><td>Screens and components; types catch mistakes before runtime</td></tr>
+        <tr><td><b>Vite 6</b></td><td>Fast dev server and production build</td></tr>
+        <tr><td><b>Tailwind CSS</b></td><td>Consistent spacing, colour and type</td></tr>
+        <tr><td><b>React Router</b></td><td>One URL per screen, shareable links</td></tr>
+        <tr><td><b>TanStack Query</b></td><td>Fetching, caching and refreshing server data</td></tr>
+        <tr><td><b>Zustand</b></td><td>Small UI state (open panels, help mode)</td></tr>
+        <tr><td><b>Recharts</b></td><td>Mutation and progress charts</td></tr>
+        <tr><td><b>lucide-react</b></td><td>Icons that always sit next to a text label</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Back end (engine)</h3>
+      <table class="small">
+        <tr><td style="width:40%"><b>Python 3.12</b></td><td>Required by Harbor 0.25</td></tr>
+        <tr><td><b>FastAPI + Uvicorn</b></td><td>REST API, SSE live stream, serves the built UI</td></tr>
+        <tr><td><b>asyncio</b></td><td>Orchestrator, worker pool of 2 tasks at once</td></tr>
+        <tr><td><b>SQLAlchemy 2 + SQLite (WAL)</b></td><td>One-file database, zero setup for judges</td></tr>
+        <tr><td><b>Pydantic 2</b></td><td>Validates every request, response and AI output</td></tr>
+        <tr><td><b>Jinja2</b></td><td>Templates for Dockerfile, task.toml, report</td></tr>
+        <tr><td><b>Typer + Rich</b></td><td>The command-line interface</td></tr>
+        <tr><td><b>anthropic SDK</b></td><td>Claude models for writing and judging</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>Outside tools the engine drives</h2>
+  <table class="small">
+    <tr><th style="width:18%">Tool</th><th style="width:16%">Version</th><th>Used for</th></tr>
+    <tr><td>Docker Desktop</td><td>24+</td><td>Every test run, the baseline, mutation runs, and Harbor's task containers</td></tr>
+    <tr><td>Harbor CLI</td><td>0.25.x</td><td>Official NOP and Oracle validation and reward calculation</td></tr>
+    <tr><td>Git</td><td>2.40+</td><td>Mirror clone, pinning to a commit, clean worktrees, patches</td></tr>
+    <tr><td>Claude models</td><td>Opus 5.5, Sonnet 5.5</td><td>Opus writes specs, tests and solutions; Sonnet ideates, triages failures and acts as second solver</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 4. ARCHITECTURE ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 4</div>
+  <h1>System architecture</h1>
+  <p class="lead">Four layers. The dashboard and the command line are two doors into the same engine, so a run started in one can be watched, resumed or exported from the other.</p>
+
+  <figure>
+  <svg viewBox="0 0 720 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker>
+    </defs>
+    <!-- layer labels -->
+    <g font-size="10" fill="#5b6573" font-weight="600">
+      <text x="8" y="40">PEOPLE</text><text x="8" y="128">INTERFACES</text><text x="8" y="276">ENGINE</text><text x="8" y="431">OUTSIDE</text><text x="8" y="444">TOOLS</text>
+    </g>
+    <!-- people -->
+    <rect x="110" y="18" width="250" height="40" rx="8" fill="#f3f5f8" stroke="#d9dee5"/>
+    <text x="235" y="43" text-anchor="middle" font-size="12">Team member / judge (browser)</text>
+    <rect x="450" y="18" width="250" height="40" rx="8" fill="#f3f5f8" stroke="#d9dee5"/>
+    <text x="575" y="43" text-anchor="middle" font-size="12">Developer / CI (terminal)</text>
+    <!-- interfaces -->
+    <rect x="110" y="92" width="250" height="64" rx="8" fill="#EEF0FB" stroke="#4A55C9"/>
+    <text x="235" y="116" text-anchor="middle" font-size="12.5" font-weight="650" fill="#4A55C9">React dashboard</text>
+    <text x="235" y="134" text-anchor="middle" font-size="10" fill="#1c2330">7 screens · TanStack Query · SSE</text>
+    <text x="235" y="148" text-anchor="middle" font-size="10" fill="#1c2330">help layer for non-coders</text>
+    <rect x="450" y="92" width="250" height="64" rx="8" fill="#EEF0FB" stroke="#4A55C9"/>
+    <text x="575" y="116" text-anchor="middle" font-size="12.5" font-weight="650" fill="#4A55C9">CLI (Typer)</text>
+    <text x="575" y="134" text-anchor="middle" font-size="10">doctor · fixture · run · resume</text>
+    <text x="575" y="148" text-anchor="middle" font-size="10">validate · report · ui</text>
+    <line x1="235" y1="58" x2="235" y2="90" stroke="#5b6573" marker-end="url(#ar)"/>
+    <line x1="575" y1="58" x2="575" y2="90" stroke="#5b6573" marker-end="url(#ar)"/>
+    <!-- API -->
+    <rect x="110" y="182" width="250" height="44" rx="8" fill="#fff" stroke="#4A55C9"/>
+    <text x="235" y="201" text-anchor="middle" font-size="12" font-weight="650">FastAPI server</text>
+    <text x="235" y="217" text-anchor="middle" font-size="10">REST /api/* · SSE /events · static UI</text>
+    <line x1="235" y1="156" x2="235" y2="180" stroke="#5b6573" marker-end="url(#ar)" marker-start="url(#ar)"/>
+    <text x="243" y="172" font-size="9" fill="#5b6573">HTTP JSON + SSE</text>
+    <!-- orchestrator -->
+    <rect x="110" y="248" width="590" height="50" rx="8" fill="#4A55C9"/>
+    <text x="405" y="269" text-anchor="middle" font-size="13" font-weight="650" fill="#fff">Orchestrator (asyncio)</text>
+    <text x="405" y="287" text-anchor="middle" font-size="10" fill="#DDE0F7">runs the 8 stages · task state machine · worker pool (2) · budget &amp; time limits · resume</text>
+    <line x1="235" y1="226" x2="235" y2="246" stroke="#5b6573" marker-end="url(#ar)"/>
+    <line x1="575" y1="156" x2="575" y2="246" stroke="#5b6573" marker-end="url(#ar)"/>
+    <text x="583" y="210" font-size="9" fill="#5b6573">direct Python call</text>
+    <!-- services row -->
+    <g font-size="10">
+      <rect x="110" y="318" width="135" height="70" rx="8" fill="#fff" stroke="#d9dee5"/>
+      <text x="177" y="336" text-anchor="middle" font-weight="650" font-size="11">Pipeline modules</text>
+      <text x="177" y="351" text-anchor="middle">analyzer · ideator</text>
+      <text x="177" y="364" text-anchor="middle">filter · generator</text>
+      <text x="177" y="377" text-anchor="middle">validator · repair · packager</text>
+      <rect x="262" y="318" width="135" height="70" rx="8" fill="#fff" stroke="#d9dee5"/>
+      <text x="329" y="336" text-anchor="middle" font-weight="650" font-size="11">LLM gateway</text>
+      <text x="329" y="351" text-anchor="middle">versioned prompts</text>
+      <text x="329" y="364" text-anchor="middle">cache · retries</text>
+      <text x="329" y="377" text-anchor="middle">cost &amp; budget meter</text>
+      <rect x="414" y="318" width="135" height="70" rx="8" fill="#fff" stroke="#d9dee5"/>
+      <text x="481" y="336" text-anchor="middle" font-weight="650" font-size="11">Run services</text>
+      <text x="481" y="351" text-anchor="middle">git · docker</text>
+      <text x="481" y="364" text-anchor="middle">harbor · mutation</text>
+      <text x="481" y="377" text-anchor="middle">report · doctor</text>
+      <rect x="566" y="318" width="134" height="70" rx="8" fill="#fff" stroke="#d9dee5"/>
+      <text x="633" y="336" text-anchor="middle" font-weight="650" font-size="11">Event bus + DB</text>
+      <text x="633" y="351" text-anchor="middle">SQLite (WAL)</text>
+      <text x="633" y="364" text-anchor="middle">write first, then</text>
+      <text x="633" y="377" text-anchor="middle">fan out to SSE</text>
+    </g>
+    <g stroke="#5b6573"><line x1="177" y1="298" x2="177" y2="316" marker-end="url(#ar)"/><line x1="329" y1="298" x2="329" y2="316" marker-end="url(#ar)"/><line x1="481" y1="298" x2="481" y2="316" marker-end="url(#ar)"/><line x1="633" y1="298" x2="633" y2="316" marker-end="url(#ar)"/></g>
+    <!-- outside -->
+    <g font-size="10.5">
+      <rect x="262" y="414" width="135" height="40" rx="8" fill="#fbf0dc" stroke="#9a6200"/>
+      <text x="329" y="438" text-anchor="middle">Anthropic API (HTTPS)</text>
+      <rect x="414" y="414" width="135" height="40" rx="8" fill="#fbf0dc" stroke="#9a6200"/>
+      <text x="481" y="431" text-anchor="middle">Docker daemon</text>
+      <text x="481" y="445" text-anchor="middle">+ Harbor CLI</text>
+      <rect x="110" y="414" width="135" height="40" rx="8" fill="#fbf0dc" stroke="#9a6200"/>
+      <text x="177" y="431" text-anchor="middle">GitHub (clone once)</text>
+      <text x="177" y="445" text-anchor="middle">pallets/click</text>
+      <rect x="566" y="414" width="134" height="40" rx="8" fill="#fbf0dc" stroke="#9a6200"/>
+      <text x="633" y="431" text-anchor="middle">File system</text>
+      <text x="633" y="445" text-anchor="middle">runs/ output/ reports/</text>
+    </g>
+    <g stroke="#9a6200"><line x1="329" y1="388" x2="329" y2="412" marker-end="url(#ar)"/><line x1="481" y1="388" x2="481" y2="412" marker-end="url(#ar)"/><line x1="200" y1="388" x2="200" y2="412" marker-end="url(#ar)"/><line x1="633" y1="388" x2="633" y2="412" marker-end="url(#ar)"/></g>
+  </svg>
+  <figcaption>Figure 1 — Layers of TaskOS. Blue boxes are ours; amber boxes are outside systems the engine calls.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:20%">Component</th><th>Responsibility</th><th style="width:30%">Design rule</th></tr>
+    <tr><td>React dashboard</td><td>Shows progress, explains every check, lets a person start, pause, resume, inspect and export.</td><td>Never computes results itself; it only displays what the API says.</td></tr>
+    <tr><td>FastAPI server</td><td>Translates HTTP requests into orchestrator calls; streams events.</td><td>Thin: no pipeline logic inside route handlers.</td></tr>
+    <tr><td>Orchestrator</td><td>Owns the run: stage order, task states, retries, limits, resume.</td><td>Every state change is persisted before it is announced.</td></tr>
+    <tr><td>Pipeline modules</td><td>One module per stage, each with typed inputs and outputs.</td><td>Pure where possible; side effects go through services.</td></tr>
+    <tr><td>LLM gateway</td><td>The only code that talks to AI models.</td><td>Prompts are versioned files; every call is logged with cost.</td></tr>
+    <tr><td>Run services</td><td>Wrap Git, Docker, Harbor, mutation testing, reports.</td><td>Each command has a timeout and resource limits.</td></tr>
+    <tr><td>Adapter (YAML)</td><td>Everything specific to Click: install, test command, paths, feature families.</td><td>Switching to zod or jsoncpp = new adapter, not new code paths.</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 5. COMMUNICATION ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 5</div>
+  <h1>How the parts communicate</h1>
+  <p class="lead">Five kinds of connection. Only one of them leaves the machine during a run: calls to the AI model.</p>
+
+  <table>
+    <tr><th style="width:24%">From → To</th><th style="width:20%">Channel</th><th>What travels</th></tr>
+    <tr><td>Dashboard → API</td><td>HTTP + JSON (REST)</td><td>Commands (start, resume, cancel, re-validate) and reads (runs, tasks, reports).</td></tr>
+    <tr><td>API → Dashboard</td><td>Server-Sent Events</td><td>Live events: stage started, task state changed, log line, cost update. Each event has an id; a reconnecting browser sends <code>Last-Event-ID</code> and receives everything it missed.</td></tr>
+    <tr><td>API / CLI → Orchestrator</td><td>In-process Python call</td><td>Run configuration (repo, ref, number of tasks, budget, checks).</td></tr>
+    <tr><td>Engine → AI model</td><td>HTTPS (Anthropic SDK)</td><td>Prompts with repository context; structured JSON answers validated by Pydantic.</td></tr>
+    <tr><td>Engine → Docker / Harbor / Git</td><td>Sub-process (command line)</td><td>Build images, run tests with <code>--network none</code>, run <code>harbor run -a nop|oracle</code>, read rewards and logs.</td></tr>
+    <tr><td>Everything → Database</td><td>SQLAlchemy → SQLite file</td><td>Runs, candidates, tasks, validation results, repair attempts, events, model calls, artifacts.</td></tr>
+  </table>
+
+  <h2>Sequence: a person presses "Start run"</h2>
+  <figure>
+  <svg viewBox="0 0 720 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c2330"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f4b"/></marker></defs>
+    <g font-size="11" font-weight="650" text-anchor="middle">
+      <rect x="10" y="6" width="96" height="30" rx="6" fill="#EEF0FB" stroke="#4A55C9"/><text x="58" y="25">Dashboard</text>
+      <rect x="130" y="6" width="96" height="30" rx="6" fill="#EEF0FB" stroke="#4A55C9"/><text x="178" y="25">FastAPI</text>
+      <rect x="250" y="6" width="110" height="30" rx="6" fill="#4A55C9"/><text x="305" y="25" fill="#fff">Orchestrator</text>
+      <rect x="384" y="6" width="96" height="30" rx="6" fill="#f3f5f8" stroke="#d9dee5"/><text x="432" y="25">SQLite</text>
+      <rect x="504" y="6" width="96" height="30" rx="6" fill="#fbf0dc" stroke="#9a6200"/><text x="552" y="25">Claude API</text>
+      <rect x="616" y="6" width="96" height="30" rx="6" fill="#fbf0dc" stroke="#9a6200"/><text x="664" y="25">Docker+Harbor</text>
+    </g>
+    <g stroke="#c4cad3" stroke-dasharray="3 3"><line x1="58" y1="36" x2="58" y2="425"/><line x1="178" y1="36" x2="178" y2="425"/><line x1="305" y1="36" x2="305" y2="425"/><line x1="432" y1="36" x2="432" y2="425"/><line x1="552" y1="36" x2="552" y2="425"/><line x1="664" y1="36" x2="664" y2="425"/></g>
+    <g font-size="9.5" fill="#1c2330">
+      <line x1="58" y1="58" x2="176" y2="58" stroke="#1c2330" marker-end="url(#a2)"/><text x="62" y="53">1 POST /api/runs {repo, ref, n:5}</text>
+      <line x1="178" y1="82" x2="303" y2="82" stroke="#1c2330" marker-end="url(#a2)"/><text x="182" y="77">2 start_run(config)</text>
+      <line x1="305" y1="104" x2="430" y2="104" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="99">3 INSERT run (status=queued)</text>
+      <line x1="178" y1="126" x2="60" y2="126" stroke="#1a7f4b" marker-end="url(#a3)"/><text x="64" y="121" fill="#1a7f4b">4 201 Created {run_id}</text>
+      <line x1="58" y1="150" x2="176" y2="150" stroke="#1c2330" marker-end="url(#a2)"/><text x="62" y="145">5 GET /events (SSE)</text>
+      <line x1="305" y1="174" x2="662" y2="174" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="169">6 clone, pin SHA, run original tests (baseline)</text>
+      <line x1="305" y1="198" x2="550" y2="198" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="193">7 ideate ~18 features → filter → pick 5</text>
+      <line x1="305" y1="222" x2="550" y2="222" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="217">8 per task: spec, hidden tests, solution</text>
+      <line x1="305" y1="246" x2="662" y2="246" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="241">9 harbor run -a nop (×3) and -a oracle (×3), mutants</text>
+      <line x1="662" y1="270" x2="307" y2="270" stroke="#1a7f4b" marker-end="url(#a3)"/><text x="420" y="265" fill="#1a7f4b">10 rewards 0.0 / 1.0, logs</text>
+      <line x1="305" y1="294" x2="430" y2="294" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="289">11 save result + event</text>
+      <line x1="432" y1="318" x2="180" y2="318" stroke="#1a7f4b" marker-end="url(#a3)"/><text x="190" y="313" fill="#1a7f4b">12 event fan-out</text>
+      <line x1="178" y1="342" x2="60" y2="342" stroke="#1a7f4b" marker-end="url(#a3)"/><text x="64" y="337" fill="#1a7f4b">13 task.state → card moves</text>
+      <rect x="250" y="358" width="300" height="26" rx="5" fill="#fbf0dc" stroke="#9a6200"/>
+      <text x="400" y="375" text-anchor="middle">if a check fails: triage → repair → re-validate (max 3)</text>
+      <line x1="305" y1="400" x2="430" y2="400" stroke="#1c2330" marker-end="url(#a2)"/><text x="309" y="395">14 package + report, run=completed</text>
+      <line x1="178" y1="420" x2="60" y2="420" stroke="#1a7f4b" marker-end="url(#a3)"/><text x="64" y="415" fill="#1a7f4b">15 "Run finished" banner</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2 — Messages exchanged during one run. Green arrows are replies or pushed updates.</figcaption>
+  </figure>
+
+  <div class="callout"><b>Why Server-Sent Events, not WebSockets</b>Updates only flow one way (server → browser), SSE works over plain HTTP, reconnects by itself, and resumes from the last event id. Commands still go over normal REST calls.</div>
+</div>
+
+<!-- ============================== 6. PIPELINE ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 6</div>
+  <h1>The task-factory pipeline</h1>
+  <p class="lead">Eight stages. Each finished stage is recorded, so an interrupted run resumes from where it stopped.</p>
+
+  <figure>
+  <svg viewBox="0 0 720 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker></defs>
+    <g font-size="10" text-anchor="middle">
+      <rect x="6" y="20" width="160" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="86" y="42" font-weight="650" font-size="11">1 Prepare</text><text x="86" y="58">clone · pin 40-char SHA</text>
+      <rect x="186" y="20" width="160" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="266" y="42" font-weight="650" font-size="11">2 Analyze</text><text x="266" y="58">public API · test style · history</text>
+      <rect x="366" y="20" width="160" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="446" y="42" font-weight="650" font-size="11">3 Baseline</text><text x="446" y="58">all original tests green</text>
+      <rect x="546" y="20" width="168" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="630" y="42" font-weight="650" font-size="11">4 Ideate</text><text x="630" y="58">~18 ideas, 7 feature families</text>
+      <rect x="546" y="112" width="168" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="630" y="134" font-weight="650" font-size="11">5 Filter &amp; select</text><text x="630" y="150">no fixes · no leaks · 5 distinct</text>
+      <rect x="306" y="104" width="220" height="72" rx="8" fill="#4A55C9"/><text x="416" y="126" font-weight="650" font-size="11" fill="#fff">6 Build &amp; check (per task)</text><text x="416" y="143" fill="#DDE0F7">spec → tests → solution</text><text x="416" y="158" fill="#DDE0F7">→ 7 quality gates → repair</text>
+      <rect x="126" y="112" width="160" height="56" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="206" y="134" font-weight="650" font-size="11">7 Package</text><text x="206" y="150">Harbor folders · checksums · zip</text>
+      <rect x="6" y="196" width="160" height="48" rx="8" fill="#e4f4ea" stroke="#1a7f4b"/><text x="86" y="216" font-weight="650" font-size="11">8 Report</text><text x="86" y="232">report.html + report.json</text>
+    </g>
+    <g stroke="#5b6573"><line x1="166" y1="48" x2="184" y2="48" marker-end="url(#a4)"/><line x1="346" y1="48" x2="364" y2="48" marker-end="url(#a4)"/><line x1="526" y1="48" x2="544" y2="48" marker-end="url(#a4)"/><line x1="630" y1="76" x2="630" y2="110" marker-end="url(#a4)"/><line x1="546" y1="140" x2="528" y2="140" marker-end="url(#a4)"/><line x1="306" y1="140" x2="288" y2="140" marker-end="url(#a4)"/><line x1="160" y1="168" x2="120" y2="194" marker-end="url(#a4)"/></g>
+    <path d="M520,176 C540,215 330,215 330,180" fill="none" stroke="#9a6200" stroke-dasharray="4 3" marker-end="url(#a4)"/>
+    <text x="425" y="222" text-anchor="middle" font-size="9.5" fill="#9a6200">failed gate → triage → repair (≤ 3) · rejected → next reserve idea</text>
+  </svg>
+  <figcaption>Figure 3 — The eight stages. Stage 6 runs two tasks in parallel.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:14%">Stage</th><th>What happens</th><th style="width:28%">Output</th></tr>
+    <tr><td>1 Prepare</td><td>Mirror-clone Click once, resolve tag <code>8.5.1</code> to its full SHA, create a clean detached worktree.</td><td>Pinned worktree</td></tr>
+    <tr><td>2 Analyze</td><td>Read modules and public API with <code>ast</code>, sample test conventions, read <code>CHANGES.md</code> and later commits (for leak checks).</td><td><code>repo_context.json</code></td></tr>
+    <tr><td>3 Baseline</td><td>Run the full original suite in Docker. Must be green (Click 8.5.1: 2356 passed, 102 skipped, 1 xfailed). Passing test ids become the regression list.</td><td><code>pass_to_pass</code> list</td></tr>
+    <tr><td>4 Ideate</td><td>AI proposes ~18 features spread across families: parameter processing, command interaction, context management, help docs, completion, testing utilities, terminal output.</td><td>Candidate list</td></tr>
+    <tr><td>5 Filter</td><td>Reject bug fixes, out-of-scope, untestable, network-dependent, or already-upstream ideas; then greedily pick 5 that are least similar; keep the rest as reserves.</td><td>5 selected + reserves + variation matrix</td></tr>
+    <tr><td>6 Build</td><td>Per task, three separate AI writers (spec, tests, solution) who cannot see each other's secret work; then the gates in Section 7; failures go to triage and repair.</td><td>Accepted or rejected tasks</td></tr>
+    <tr><td>7 Package</td><td>Write the Harbor folder, compute SHA-256 checksums, zip the run.</td><td><code>output/&lt;run&gt;/</code></td></tr>
+    <tr><td>8 Report</td><td>Evidence report: gate table, rewards, mutation scores, costs, failures, repairs.</td><td><code>reports/&lt;run&gt;/</code></td></tr>
+  </table>
+
+  <h2>Task life cycle</h2>
+  <figure>
+  <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker></defs>
+    <g font-size="10.5" text-anchor="middle" font-weight="600">
+      <rect x="4" y="40" width="90" height="32" rx="16" fill="#f3f5f8" stroke="#d9dee5"/><text x="49" y="60">Waiting</text>
+      <rect x="120" y="40" width="100" height="32" rx="16" fill="#EEF0FB" stroke="#4A55C9"/><text x="170" y="60">Creating</text>
+      <rect x="246" y="40" width="100" height="32" rx="16" fill="#EEF0FB" stroke="#4A55C9"/><text x="296" y="60">Checking</text>
+      <rect x="372" y="40" width="100" height="32" rx="16" fill="#e4f4ea" stroke="#1a7f4b"/><text x="422" y="60">Ready</text>
+      <rect x="498" y="40" width="100" height="32" rx="16" fill="#e4f4ea" stroke="#1a7f4b"/><text x="548" y="60">Packaged</text>
+      <rect x="246" y="2" width="100" height="28" rx="14" fill="#fbf0dc" stroke="#9a6200"/><text x="296" y="20">Fixing</text>
+      <rect x="372" y="86" width="100" height="28" rx="14" fill="#fbe5e3" stroke="#b3261e"/><text x="422" y="104">Not passed</text>
+    </g>
+    <g stroke="#5b6573" fill="none"><line x1="94" y1="56" x2="118" y2="56" marker-end="url(#a5)"/><line x1="220" y1="56" x2="244" y2="56" marker-end="url(#a5)"/><line x1="346" y1="56" x2="370" y2="56" marker-end="url(#a5)"/><line x1="472" y1="56" x2="496" y2="56" marker-end="url(#a5)"/>
+      <path d="M320,40 L320,31" marker-end="url(#a5)"/><path d="M250,16 C200,16 180,26 175,38" marker-end="url(#a5)"/><path d="M320,72 C330,95 350,100 370,100" marker-end="url(#a5)"/></g>
+    <text x="4" y="96" font-size="9" fill="#5b6573">Code names: QUEUED → GENERATING → VALIDATING</text>
+    <text x="4" y="109" font-size="9" fill="#5b6573">→ ACCEPTED → PACKAGED · REPAIRING · REJECTED</text>
+  </svg>
+  <figcaption>Figure 4 — Each task card moves through these columns on the Live run. The UI shows plain names; the code uses the capitalised names.</figcaption>
+  </figure>
+</div>
+
+<!-- ============================== 7. GATES ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 7</div>
+  <h1>Quality gates &amp; validation</h1>
+  <p class="lead">A task is only accepted after passing all seven gates. The plain-English name is what the dashboard shows; the technical name is what the code and reports use.</p>
+
+  <table>
+    <tr><th style="width:23%">On screen (plain)</th><th style="width:17%">Technical</th><th>How it is checked</th><th style="width:15%">Pass when</th></tr>
+    <tr><td><b>Not already solved</b></td><td>Harbor NOP</td><td><code>harbor run -p &lt;task&gt; -a nop -k 1 -o &lt;out&gt; --no-delete -y</code>, repeated 3×. Repository untouched; new feature tests must fail, old tests must pass.</td><td>Reward 0.0 every time</td></tr>
+    <tr><td><b>Answer key works</b></td><td>Harbor Oracle</td><td>Same command with <code>-a oracle</code>, 3×. Reference solution applied.</td><td>Reward 1.0 every time</td></tr>
+    <tr><td><b>Nothing else broke</b></td><td>Regression (pass_to_pass)</td><td>All originally passing tests run with the solution applied.</td><td>All pass</td></tr>
+    <tr><td><b>Tests catch wrong answers</b></td><td>Mutation testing</td><td>Small deliberate changes to the solution's added lines (flip a comparison, drop a branch, change a constant); hidden tests run against each.</td><td>≥ 80% of mutants caught</td></tr>
+    <tr><td><b>Instructions are enough</b></td><td>Second solver</td><td>A different model solves the task from <code>instruction.md</code> alone, with no tests and no answer key.</td><td>Solver passes, or triage says the solver (not the spec) was at fault</td></tr>
+    <tr><td><b>Not copied from the real project</b></td><td>Upstream-leak check</td><td>Search later commits and changelog for the same feature; an AI judge reviews any hits.</td><td>No match</td></tr>
+    <tr><td><b>Truly different from the others</b></td><td>Variation matrix</td><td>Pairwise comparison of behaviour, acceptance criteria and API surface across the five tasks.</td><td>Below similarity limit</td></tr>
+  </table>
+
+  <h2>How Harbor scores a task</h2>
+  <div class="grid3">
+    <div class="card"><span class="pill p-bad">0.0</span><p class="small" style="margin-top:4pt">Any regression test fails — the change broke existing behaviour.</p></div>
+    <div class="card"><span class="pill p-warn">0.0 – 1.0</span><p class="small" style="margin-top:4pt">Regressions pass; reward is the share of new feature tests that pass.</p></div>
+    <div class="card"><span class="pill p-ok">1.0</span><p class="small" style="margin-top:4pt">Every regression test and every feature test passes. <i>null</i> means the environment crashed.</p></div>
+  </div>
+
+  <h2>Who is allowed to see what</h2>
+  <p>To stop the AI from "marking its own homework", each writer gets only what it needs.</p>
+  <table>
+    <tr><th style="width:26%">Writer</th><th>Sees</th><th style="width:32%">Never sees</th></tr>
+    <tr><td>Specification writer</td><td>Repository context, the chosen idea</td><td>—</td></tr>
+    <tr><td>Hidden-test writer</td><td>Specification, public API, test conventions</td><td>The reference solution</td></tr>
+    <tr><td>Solution writer</td><td>Specification, relevant source files</td><td>The hidden tests</td></tr>
+    <tr><td>Second solver</td><td>Specification, source files</td><td>Tests and reference solution</td></tr>
+    <tr><td>Repair feedback</td><td>Failure messages from the test side only</td><td>Test source code</td></tr>
+  </table>
+
+  <h2>Repair loop</h2>
+  <p>When a gate fails, a triage step decides <i>which part</i> is wrong (the spec, the tests, or the solution) using the failure log, then only that part is rewritten. One generation plus up to three repairs; after that the task is marked <b>Not passed</b> and the next reserve idea takes its place. Every attempt is kept and shown in the Task detail screen, which doubles as the "failure cases and manual fixes" evidence the judges ask for.</p>
+</div>
+
+<!-- ============================== 8. PACKAGE ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 8</div>
+  <h1>Task package &amp; Harbor contract</h1>
+  <p class="lead">Each accepted task is one folder that Harbor 0.25 can run on any machine with Docker.</p>
+
+<pre>output/&lt;run_id&gt;/task_001_intrange_step/
+├── instruction.md            ← the only file the evaluated AI agent reads
+├── task.toml                 ← metadata: repo, base_commit (40 chars), license, timeouts
+├── environment/
+│   └── Dockerfile            ← python:3.11-slim, clone Click, checkout base_commit, pip install -e .
+├── solution/
+│   ├── solution.patch        ← reference implementation as a git diff
+│   └── solve.sh              ← applies the patch (used by the Oracle agent)
+├── tests/
+│   ├── test.sh               ← runs pytest, writes /logs/verifier/reward.txt
+│   ├── test_feature.py       ← new hidden feature tests
+│   ├── fail_to_pass.json     ← feature test ids: fail before, pass after
+│   └── pass_to_pass.json     ← regression test ids: must pass before and after
+└── validation_report.json    ← our evidence: rewards, mutants, checksums</pre>
+  <div class="callout warn"><b>These tests are required by the rules</b>The <code>tests/</code> folder inside each task package is part of the Harbor format: it is how Harbor scores the task. It is not a test suite for TaskOS itself. We do not write one; TaskOS is proven by running it end to end (Section 15).</div>
+
+  <h2>task.toml (shape)</h2>
+<pre>[metadata]
+repository     = "pallets/click"
+base_ref       = "8.5.1"
+base_commit    = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license        = "BSD-3-Clause"
+task_kind      = "feature"
+
+[agent]
+timeout_sec = 1800
+
+[verifier]
+timeout_sec      = 900
+environment_mode = "shared"</pre>
+
+  <div class="callout"><b>Harbor details learned while building</b><code>solution/solve.sh</code> applies the answer key; <code>tests/test.sh</code> must write the reward to <code>/logs/verifier/reward.txt</code>; the verifier uses <code>environment_mode = "shared"</code> so tests run in the same container the agent changed. Harbor is invoked as <code>python -c "from harbor.cli.main import app; app()"</code> on Windows machines that block unsigned launchers.</div>
+
+  <h2>instruction.md — what a good one contains</h2>
+  <ol>
+    <li><b>Context</b> — one paragraph on what part of Click this touches and why a user would want it.</li>
+    <li><b>Required behaviour</b> — numbered, testable statements, including edge cases and error messages.</li>
+    <li><b>Public interface</b> — exact names, parameters, defaults and types.</li>
+    <li><b>Examples</b> — a short command-line example with expected output.</li>
+    <li><b>Out of scope</b> — what must not change.</li>
+  </ol>
+  <p class="muted small">The instruction never mentions the hidden tests' file names or internals, and never contains solution code.</p>
+</div>
+
+<!-- ============================== 9. DATA + API ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 9</div>
+  <h1>Data model &amp; API</h1>
+
+  <h2>Database tables (SQLite, WAL mode)</h2>
+  <table>
+    <tr><th style="width:18%">Table</th><th>Key fields</th><th style="width:30%">Purpose</th></tr>
+    <tr><td><b>runs</b></td><td>id, repo, ref, base_commit, status, stages_done, budget_usd, spent_usd, started_at, finished_at</td><td>One factory run</td></tr>
+    <tr><td><b>candidates</b></td><td>id, run_id, title, family, decision, reason, similarity</td><td>Every idea and why it was kept or rejected</td></tr>
+    <tr><td><b>tasks</b></td><td>id, run_id, candidate_id, slug, state, attempt, path</td><td>The five (plus replacement) tasks</td></tr>
+    <tr><td><b>validation_results</b></td><td>id, task_id, kind (nop/oracle/mutation/solver/leak), repeat, reward, passed, log_path</td><td>Gate evidence</td></tr>
+    <tr><td><b>repair_attempts</b></td><td>id, task_id, attempt, blamed_part, summary</td><td>Repair history</td></tr>
+    <tr><td><b>run_events</b></td><td>id (monotonic), run_id, type, payload, created_at</td><td>Live stream + replay</td></tr>
+    <tr><td><b>model_calls</b></td><td>id, run_id, role, model, prompt_version, tokens_in/out, cost_usd, cache_hit</td><td>Cost and model declaration</td></tr>
+    <tr><td><b>artifacts</b></td><td>id, task_id, kind, path, sha256</td><td>Files produced</td></tr>
+  </table>
+
+  <h2>REST API</h2>
+  <table class="small">
+    <tr><th style="width:10%">Verb</th><th style="width:38%">Path</th><th>Used by</th></tr>
+    <tr><td>GET</td><td><code>/api/health</code></td><td>Status light in the header</td></tr>
+    <tr><td>GET</td><td><code>/api/system/check</code></td><td>Setup check screen (Docker, Harbor, Git, Python, model access, disk)</td></tr>
+    <tr><td>GET</td><td><code>/api/repositories</code></td><td>New run wizard, step 1</td></tr>
+    <tr><td>POST</td><td><code>/api/runs</code></td><td>"Start run" button</td></tr>
+    <tr><td>GET</td><td><code>/api/runs</code>, <code>/api/runs/{id}</code></td><td>Welcome list, Live run header</td></tr>
+    <tr><td>GET</td><td><code>/api/runs/{id}/events</code> (SSE), <code>/events/history</code></td><td>Live run updates and log</td></tr>
+    <tr><td>POST</td><td><code>/api/runs/{id}/resume</code>, <code>/api/runs/{id}/cancel</code></td><td>"Resume" and "Stop run" buttons</td></tr>
+    <tr><td>GET</td><td><code>/api/runs/{id}/tasks</code>, <code>/candidates</code>, <code>/variation</code></td><td>Kanban, Variation screen</td></tr>
+    <tr><td>GET</td><td><code>/api/tasks/{id}</code>, <code>/validation</code>, <code>/log</code></td><td>Task detail tabs</td></tr>
+    <tr><td>POST</td><td><code>/api/tasks/{id}/validate</code></td><td>"Check again" button</td></tr>
+    <tr><td>POST</td><td><code>/api/runs/{id}/explain</code> <span class="pill p-info">new</span></td><td>Explain panel: a question plus this run's saved events → a plain-language answer with the source event</td></tr>
+    <tr><td>GET</td><td><code>/api/runs/{id}/report</code>, <code>/api/runs/{id}/export</code></td><td>Evidence screen: open report, download zip</td></tr>
+    <tr><td>GET</td><td><code>/api/demo</code></td><td>Demo mode (recorded run, no Docker or key needed)</td></tr>
+  </table>
+
+  <p class="small"><b>Live event types:</b> <code>run.stage</code> · <code>run.status</code> · <code>task.state</code> · <code>task.gate</code> · <code>log.line</code> · <code>cost.update</code> · <code>run.finished</code>. Each carries an id; the database write always happens before the broadcast, so the screen can never show something that was not saved.</p>
+</div>
+
+<!-- ============================== 10. UI RESEARCH ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 10</div>
+  <h1>UI research — what we learned</h1>
+  <p class="lead">We studied tools that people find calm and easy, and took one idea from each. We borrow <b>patterns, not looks</b>: no logos, colours, fonts or artwork are copied.</p>
+
+  <table>
+    <tr><th style="width:13%">Product</th><th style="width:30%">What people like about it</th><th style="width:37%">What TaskOS borrows</th><th>Where</th></tr>
+    <tr><td><b>Claude</b></td><td>A calm, quiet reading space. You can simply ask a question in your own words.</td><td><b>Explain panel</b>: ask "why is task 2 being fixed?" and get a plain answer that points to the event it came from.</td><td>Live run, Task page</td></tr>
+    <tr><td><b>Excalidraw</b></td><td>The hand-drawn look feels friendly and unintimidating; tiny toolbar; works with no sign-up.</td><td><b>Factory map</b>: the pipeline drawn as a sketch, with task cards sliding along it. The demo opens with no setup.</td><td>Home, Live run</td></tr>
+    <tr><td><b>Linear</b></td><td>Calm but information-rich; soft borders; nothing shouts unless it matters.</td><td>One main button per screen, soft separators, quiet colours, a <b>⌘K command menu</b> for fast users.</td><td>Every screen</td></tr>
+    <tr><td><b>Vercel</b></td><td>Clear deploy states (Queued → Building → Ready / Error); logs inside the overview; one-click copy.</td><td><b>Stage timeline</b> with the same four-state idea; raw logs hidden behind "Show technical log"; copy buttons.</td><td>Live run, Setup</td></tr>
+    <tr><td><b>Typeform</b></td><td>One question at a time; never a wall of fields.</td><td><b>New run wizard</b>: one decision per step, with the recommended choice pre-selected.</td><td>New run</td></tr>
+  </table>
+
+  <h2>What UX research says about non-technical users</h2>
+  <div class="grid2">
+    <div class="card"><h3>Summary first, detail on demand</h3><p class="small">Progressive disclosure: the essential answer up front, technical detail on request. "Answer key works ✓" first; the Harbor result one click deeper.</p></div>
+    <div class="card"><h3>The five-second test</h3><p class="small">In five seconds a visitor should know where they are and what to do next, so every screen opens with a plain title, a purpose line and one main button.</p></div>
+    <div class="card"><h3>Short help, in context</h3><p class="small">Tooltips and inline hints beat manuals, as long as they are short. Each ⓘ answers two questions only: what happens if I click, and why would I.</p></div>
+    <div class="card"><h3>Test with five people</h3><p class="small">A handful of users finds most problems. Two non-coder friends try demo mode while we silently note every hesitation.</p></div>
+  </div>
+
+  <h2>Our UX rules</h2>
+  <table class="small">
+    <tr><td style="width:4%"><b>1</b></td><td><b>Say what the page is for</b> — title as a question or plain statement ("Is my computer ready?"), one-line purpose under it.</td></tr>
+    <tr><td><b>2</b></td><td><b>Plain words first, jargon on hover</b> — "Answer key works"; hover shows "Harbor Oracle check · reward 1.0".</td></tr>
+    <tr><td><b>3</b></td><td><b>Status = colour + icon + word</b> — never colour alone; readable for colour-blind people and in print.</td></tr>
+    <tr><td><b>4</b></td><td><b>One main action per screen</b> — the filled button is always the obvious next step.</td></tr>
+    <tr><td><b>5</b></td><td><b>Every problem comes with its fix</b> — "Docker is not running. Open Docker Desktop, then Check again."</td></tr>
+    <tr><td><b>6</b></td><td><b>Progress you can trust</b> — step x of 8, time left, money spent; plain-language activity, not a frozen spinner.</td></tr>
+    <tr><td><b>7</b></td><td><b>Safe to explore</b> — demo mode with a visible banner; destructive buttons ask first; nothing is lost on Stop.</td></tr>
+    <tr><td><b>8</b></td><td><b>Ask, don't search</b> — the Explain panel answers questions about the current run in plain words.</td></tr>
+  </table>
+  <p class="muted" style="font-size:7.8pt">Sources: linear.app/blog/behind-the-latest-design-refresh · vercel.com/geist/deployment-status · vercel.com/blog/dashboard-redesign · hackdesign.org/toolkit/excalidraw · ixdf.org/literature/topics/progressive-disclosure · smashingmagazine.com/2025/09/ux-strategies-real-time-dashboards</p>
+</div>
+
+<!-- ============================== 11. DESIGN SYSTEM ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 11</div>
+  <h1>Design system — "Calm workshop"</h1>
+  <p class="lead">Warm paper background, white cards, one indigo accent, and status colours used only for status. A hand-drawn style appears in exactly one place, the factory map, to make the process feel approachable.</p>
+
+  <figure>
+  <svg viewBox="0 0 720 352" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="720" height="352" rx="10" class="m-paper"/>
+    <text x="16" y="24" class="m-h2">Colours</text>
+    <g>
+      <rect x="16" y="34" width="62" height="40" rx="6" fill="#FAF8F4" stroke="#E8E4DC"/><text x="16" y="86" class="m-xs m-bold">Paper</text><text x="16" y="97" class="m-xs mono">#FAF8F4</text>
+      <rect x="86" y="34" width="62" height="40" rx="6" fill="#FFFFFF" stroke="#E8E4DC"/><text x="86" y="86" class="m-xs m-bold">Card</text><text x="86" y="97" class="m-xs mono">#FFFFFF</text>
+      <rect x="156" y="34" width="62" height="40" rx="6" fill="#1F1E1B"/><text x="156" y="86" class="m-xs m-bold">Ink</text><text x="156" y="97" class="m-xs mono">#1F1E1B</text>
+      <rect x="226" y="34" width="62" height="40" rx="6" fill="#6B6760"/><text x="226" y="86" class="m-xs m-bold">Muted</text><text x="226" y="97" class="m-xs mono">#6B6760</text>
+      <rect x="296" y="34" width="62" height="40" rx="6" fill="#E8E4DC"/><text x="296" y="86" class="m-xs m-bold">Line</text><text x="296" y="97" class="m-xs mono">#E8E4DC</text>
+      <rect x="366" y="34" width="62" height="40" rx="6" fill="#4A55C9"/><text x="366" y="86" class="m-xs m-bold">Accent</text><text x="366" y="97" class="m-xs mono">#4A55C9</text>
+      <rect x="436" y="34" width="62" height="40" rx="6" fill="#2F7D4F"/><text x="436" y="86" class="m-xs m-bold">Ready</text><text x="436" y="97" class="m-xs mono">#2F7D4F</text>
+      <rect x="506" y="34" width="62" height="40" rx="6" fill="#B26B00"/><text x="506" y="86" class="m-xs m-bold">Fixing</text><text x="506" y="97" class="m-xs mono">#B26B00</text>
+      <rect x="576" y="34" width="62" height="40" rx="6" fill="#C2412D"/><text x="576" y="86" class="m-xs m-bold">Problem</text><text x="576" y="97" class="m-xs mono">#C2412D</text>
+      <rect x="646" y="34" width="58" height="40" rx="6" fill="#EEF0FB"/><text x="646" y="86" class="m-xs m-bold">Accent tint</text><text x="646" y="97" class="m-xs mono">#EEF0FB</text>
+    </g>
+
+    <text x="16" y="128" class="m-h2">Type</text>
+    <text x="16" y="152" style="font-size:20px;font-weight:650" fill="#1F1E1B">Page title</text><text x="130" y="152" class="m-xs">Inter 22 · semibold</text>
+    <text x="16" y="174" style="font-size:14px;font-weight:650" fill="#1F1E1B">Section heading</text><text x="130" y="174" class="m-xs">Inter 15 · semibold</text>
+    <text x="16" y="194" class="m-b">Body text for explanations</text><text x="160" y="194" class="m-xs">Inter 14</text>
+    <text x="16" y="214" class="m-b mono">pytest -q</text><text x="130" y="214" class="m-xs">JetBrains Mono 13 · commands only</text>
+    <text x="16" y="238" class="m-hand" style="font-size:14px" style="fill:#1F1E1B">Factory map labels</text><text x="160" y="238" class="m-xs">handwritten · map only</text>
+
+    <text x="300" y="128" class="m-h2">Buttons</text>
+    <rect x="300" y="138" width="90" height="26" rx="7" class="m-acc"/><text x="345" y="155" class="m-b m-w" text-anchor="middle">Start a run</text>
+    <rect x="398" y="138" width="86" height="26" rx="7" class="m-card"/><text x="441" y="155" class="m-b" text-anchor="middle">Open demo</text>
+    <text x="496" y="155" class="m-b" style="fill:#4A55C9">Show advanced ›</text>
+    <rect x="600" y="138" width="80" height="26" rx="7" fill="#fff" stroke="#C2412D"/><text x="640" y="155" class="m-b" style="fill:#C2412D" text-anchor="middle">Stop run</text>
+    <text x="300" y="180" class="m-xs">Main · one per screen</text><text x="398" y="180" class="m-xs">Secondary</text><text x="496" y="180" class="m-xs">Quiet link</text><text x="600" y="180" class="m-xs">Destructive · confirms</text>
+
+    <text x="300" y="210" class="m-h2">Status chips</text>
+    <rect x="300" y="220" width="70" height="20" rx="10" fill="#F0EEE9"/><text x="335" y="234" class="m-xs m-bold" text-anchor="middle" style="fill:#6B6760">○ Waiting</text>
+    <rect x="376" y="220" width="74" height="20" rx="10" class="m-accs"/><text x="413" y="234" class="m-xs m-bold" text-anchor="middle" style="fill:#4A55C9">● Working</text>
+    <rect x="456" y="220" width="64" height="20" rx="10" class="m-warns"/><text x="488" y="234" class="m-xs m-bold" text-anchor="middle" style="fill:#B26B00">↻ Fixing</text>
+    <rect x="526" y="220" width="62" height="20" rx="10" class="m-oks"/><text x="557" y="234" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓ Ready</text>
+    <rect x="594" y="220" width="86" height="20" rx="10" class="m-bads"/><text x="637" y="234" class="m-xs m-bold" text-anchor="middle" style="fill:#C2412D">✕ Not passed</text>
+
+    <text x="16" y="276" class="m-h2">Help pieces</text>
+    <rect x="16" y="288" width="330" height="26" rx="7" class="m-accs"/><text x="28" y="305" class="m-s" style="fill:#1F1E1B">ⓘ  This page shows the five tasks being built.</text><text x="334" y="305" class="m-s" text-anchor="end">✕</text>
+    <text x="16" y="330" class="m-xs">Page purpose banner · dismissable</text>
+    <rect x="370" y="270" width="250" height="44" rx="7" fill="#1F1E1B"/><path d="M420,314 l8,8 l8,-8z" fill="#1F1E1B"/>
+    <text x="382" y="288" class="m-xs m-bold" style="fill:#fff">Answer key works</text><text x="382" y="302" class="m-xs" style="fill:#D8D5CE">We applied our model answer and every test passed.</text>
+    <text x="382" y="344" class="m-xs">Tooltip · opens on hover and on keyboard focus</text>
+    <circle cx="660" cy="292" r="14" class="m-accs"/><text x="660" y="297" class="m-b" style="fill:#4A55C9" text-anchor="middle">✦</text><text x="640" y="330" class="m-xs">Explain</text>
+  </svg>
+  <figcaption>Figure 5 — Colours, type, buttons, status chips and help pieces. Mockups in this document use system fonts; the product uses Inter, JetBrains Mono and an open-licence handwritten font (e.g. Kalam).</figcaption>
+  </figure>
+
+  <h2>Layout</h2>
+  <table class="small">
+    <tr><td style="width:22%"><b>Top bar</b></td><td>Product name, the current run, a <b>⌘K "Search or ask"</b> box, Help (?) and the Demo switch.</td></tr>
+    <tr><td><b>Left menu</b></td><td>Seven items named as plain actions, in the order people use them: Home · Check my computer · Start new run · Live run · Tasks · Compare tasks · Submit.</td></tr>
+    <tr><td><b>Main area</b></td><td>Title, one-line purpose, then content as white cards on the warm background. Max width 1200 px so lines stay readable.</td></tr>
+    <tr><td><b>Explain panel</b></td><td>Slides in from the right on Live run and Task pages; closed by default elsewhere.</td></tr>
+    <tr><td><b>Motion</b></td><td>Task cards glide between columns (200 ms); nothing blinks or bounces. Respects "reduce motion".</td></tr>
+  </table>
+
+  <h2>Libraries for the redesign</h2>
+  <table class="small">
+    <tr><th style="width:24%">Library (all MIT)</th><th>Used for</th></tr>
+    <tr><td>Radix UI primitives</td><td>Accessible tooltips, dialogs, tabs and switches (keyboard and screen-reader ready)</td></tr>
+    <tr><td>rough.js</td><td>The hand-drawn boxes and arrows of the factory map</td></tr>
+    <tr><td>Framer Motion</td><td>Cards sliding between columns</td></tr>
+    <tr><td>cmdk</td><td>The ⌘K command menu</td></tr>
+    <tr><td>Already in use</td><td>React, Tailwind, TanStack Query, Zustand, Recharts, lucide-react icons</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 12. SCREENS ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 12</div>
+  <h1>Screens</h1>
+  <p class="lead">Seven screens. Each mockup shows real wording, because for non-coders the words are the interface.</p>
+
+  <h2>1 · Home — "What would you like to do?"</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="51" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="64" class="m-s">Welcome back</text>
+    <text x="156" y="86" class="m-h1">What would you like to do?</text>
+    <text x="156" y="104" class="m-s" style="fill:#1F1E1B">TaskOS builds practice coding exercises for AI assistants and proves each one is fair.</text>
+
+    <rect x="156" y="118" width="174" height="114" rx="10" fill="#fff" stroke="#4A55C9" stroke-width="1.5"/>
+    <circle cx="178" cy="142" r="12" class="m-accs"/><text x="178" y="147" class="m-b" style="fill:#4A55C9" text-anchor="middle">＋</text>
+    <text x="198" y="146" class="m-h2">Build new tasks</text>
+    <text x="168" y="172" class="m-s">Creates 5 new exercises from the</text><text x="168" y="184" class="m-s">Click project. About 40 minutes.</text>
+    <rect x="168" y="198" width="88" height="24" rx="7" class="m-acc"/><text x="212" y="214" class="m-s m-w m-bold" text-anchor="middle">Start a run</text>
+
+    <rect x="342" y="118" width="174" height="114" rx="10" class="m-card"/>
+    <circle cx="364" cy="142" r="12" fill="#F0EEE9"/><text x="364" y="146" class="m-s" text-anchor="middle" style="fill:#1F1E1B">▶</text>
+    <text x="384" y="146" class="m-h2">Watch a demo</text>
+    <text x="354" y="172" class="m-s">A recorded run you can click</text><text x="354" y="184" class="m-s">through. Nothing real happens.</text>
+    <rect x="354" y="198" width="84" height="24" rx="7" class="m-card"/><text x="396" y="214" class="m-s m-bold" style="fill:#1F1E1B" text-anchor="middle">Open demo</text>
+
+    <rect x="528" y="118" width="176" height="114" rx="10" class="m-card"/>
+    <circle cx="550" cy="142" r="12" class="m-warns"/><text x="550" y="146" class="m-s m-bold" text-anchor="middle" style="fill:#B26B00">!</text>
+    <text x="570" y="146" class="m-h2">Check my computer</text>
+    <rect x="540" y="156" width="74" height="16" rx="8" class="m-warns"/><text x="577" y="167" class="m-xs m-bold" text-anchor="middle" style="fill:#B26B00">4 of 6 ready</text>
+    <text x="540" y="186" class="m-s">Docker and AI sign-in need you.</text>
+    <rect x="540" y="198" width="76" height="24" rx="7" class="m-card"/><text x="578" y="214" class="m-s m-bold" style="fill:#1F1E1B" text-anchor="middle">Fix setup</text>
+
+    <text x="156" y="256" class="m-h2">How it works</text><text x="240" y="256" class="m-s">the whole idea in five steps</text>
+    <g filter="url(#rough)" fill="#fff" stroke="#1F1E1B" stroke-width="1.3">
+      <rect x="156" y="266" width="96" height="50" rx="4"/><rect x="269" y="266" width="96" height="50" rx="4"/><rect x="382" y="266" width="96" height="50" rx="4"/><rect x="495" y="266" width="96" height="50" rx="4" fill="#E5F2EA"/><rect x="608" y="266" width="96" height="50" rx="4"/>
+      <path d="M254,291 L266,291" marker-end="url(#ha)" fill="none"/><path d="M367,291 L379,291" marker-end="url(#ha)" fill="none"/><path d="M480,291 L492,291" marker-end="url(#ha)" fill="none"/><path d="M593,291 L605,291" marker-end="url(#ha)" fill="none"/>
+    </g>
+    <g class="m-hand" font-size="10.5" style="fill:#1F1E1B" text-anchor="middle">
+      <text x="204" y="287">Read the</text><text x="204" y="302">real project</text>
+      <text x="317" y="287">Invent new</text><text x="317" y="302">features</text>
+      <text x="430" y="287">Write the</text><text x="430" y="302">exercise</text>
+      <text x="543" y="287">Prove it's</text><text x="543" y="302">fair ✓</text>
+      <text x="656" y="287">Pack it</text><text x="656" y="302">for judges</text>
+    </g>
+
+    <text x="156" y="344" class="m-h2">Recent runs</text>
+    <rect x="156" y="352" width="548" height="30" rx="7" class="m-card"/>
+    <text x="168" y="371" class="m-b m-bold">Run · 6 Dec, 14:02</text><text x="290" y="371" class="m-s">Click 8.5.1 · 5 tasks · $11.40</text>
+    <rect x="530" y="359" width="86" height="16" rx="8" class="m-oks"/><text x="573" y="370" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓ 5 of 5 ready</text>
+    <text x="692" y="371" class="m-s m-bold" style="fill:#4A55C9" text-anchor="end">Open →</text>
+    <rect x="156" y="388" width="548" height="30" rx="7" class="m-card"/>
+    <text x="168" y="407" class="m-b m-bold">Run · 5 Dec, 22:10</text><text x="290" y="407" class="m-s">Stopped at step 6 of 8 · progress saved</text>
+    <rect x="530" y="395" width="56" height="16" rx="8" class="m-warns"/><text x="558" y="406" class="m-xs m-bold" text-anchor="middle" style="fill:#B26B00">Paused</text>
+    <text x="692" y="407" class="m-s m-bold" style="fill:#4A55C9" text-anchor="end">Resume →</text>
+    <rect x="0.5" y="0.5" width="719" height="429" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 6 — Home. Three big choices, a five-step sketch that explains the product, and recent runs with Resume.</figcaption>
+  </figure>
+  <h2>2 · Check my computer — "Is my computer ready?"</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 420" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="75" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="72" class="m-h1">Is my computer ready?</text>
+    <text x="156" y="91" class="m-s" style="fill:#1F1E1B">TaskOS needs six things. Fix anything marked, then press Check again.</text>
+    <circle cx="612" cy="78" r="17" fill="none" stroke="#E8E4DC" stroke-width="5"/>
+    <circle cx="612" cy="78" r="17" fill="none" stroke="#4A55C9" stroke-width="5" stroke-dasharray="71.2 106.8" transform="rotate(-90 612 78)"/>
+    <text x="612" y="82" class="m-xs m-bold" text-anchor="middle" style="fill:#1F1E1B">4/6</text>
+    <rect x="636" y="66" width="68" height="24" rx="7" class="m-acc"/><text x="670" y="82" class="m-s m-w m-bold" text-anchor="middle">Check again</text>
+
+    <g>
+      <rect x="156" y="108" width="548" height="42" rx="8" class="m-card"/><circle cx="178" cy="129" r="10" class="m-oks"/><text x="178" y="133" class="m-s m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="198" y="125" class="m-b m-bold">Python 3.12</text><text x="198" y="140" class="m-s">Found. TaskOS itself runs on this.</text><text x="692" y="133" class="m-xs mono" text-anchor="end">python 3.12.7</text>
+
+      <rect x="156" y="156" width="548" height="42" rx="8" class="m-card"/><circle cx="178" cy="177" r="10" class="m-oks"/><text x="178" y="181" class="m-s m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="198" y="173" class="m-b m-bold">Git</text><text x="198" y="188" class="m-s">Downloads the Click project and records changes.</text><text x="692" y="181" class="m-xs mono" text-anchor="end">git 2.47</text>
+
+      <rect x="156" y="204" width="548" height="42" rx="8" fill="#fff" stroke="#C2412D"/><circle cx="178" cy="225" r="10" class="m-bads"/><text x="178" y="229" class="m-s m-bold" text-anchor="middle" style="fill:#C2412D">✕</text>
+      <text x="198" y="221" class="m-b m-bold">Docker is not running</text><text x="198" y="236" class="m-s">Docker runs every test in a sealed box. Open Docker Desktop, then Check again.</text>
+      <rect x="616" y="214" width="78" height="22" rx="7" class="m-card"/><text x="655" y="229" class="m-xs m-bold" text-anchor="middle" style="fill:#1F1E1B">Show me how</text>
+
+      <rect x="156" y="252" width="548" height="42" rx="8" class="m-card"/><circle cx="178" cy="273" r="10" class="m-oks"/><text x="178" y="277" class="m-s m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="198" y="269" class="m-b m-bold">Harbor 0.25</text><text x="198" y="284" class="m-s">The official grading tool from the hackathon.</text><text x="692" y="277" class="m-xs mono" text-anchor="end">harbor 0.25.3</text>
+
+      <rect x="156" y="300" width="548" height="42" rx="8" fill="#fff" stroke="#B26B00"/><circle cx="178" cy="321" r="10" class="m-warns"/><text x="178" y="325" class="m-s m-bold" text-anchor="middle" style="fill:#B26B00">!</text>
+      <text x="198" y="317" class="m-b m-bold">AI model not signed in</text><text x="198" y="332" class="m-s">TaskOS uses Claude to write tasks. Sign in once with one command.</text>
+      <rect x="610" y="310" width="84" height="22" rx="7" class="m-card"/><text x="652" y="325" class="m-xs m-bold" text-anchor="middle" style="fill:#1F1E1B">⧉ Copy command</text>
+
+      <rect x="156" y="348" width="548" height="42" rx="8" class="m-card"/><circle cx="178" cy="369" r="10" class="m-oks"/><text x="178" y="373" class="m-s m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="198" y="365" class="m-b m-bold">Disk space</text><text x="198" y="380" class="m-s">42 GB free. A full run needs about 5 GB.</text><text x="692" y="373" class="m-xs mono" text-anchor="end">42 GB</text>
+    </g>
+    <rect x="452" y="262" width="242" height="38" rx="7" fill="#1F1E1B"/><path d="M640,300 l7,7 l7,-7z" fill="#1F1E1B"/>
+    <text x="464" y="278" class="m-xs m-bold" style="fill:#fff">Copies "ant auth login"</text><text x="464" y="291" class="m-xs" style="fill:#D8D5CE">Paste it into a terminal and follow the browser.</text>
+    <rect x="0.5" y="0.5" width="719" height="419" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 7 — Setup check. Every row says what the thing is for; every problem has its fix and a copy button (tooltip shown).</figcaption>
+  </figure>
+
+</div>
+
+<div class="section">
+  <h2 style="margin-top:0">3 · Start new run — one decision at a time</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="99" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="72" class="m-h1">Start a new run</text>
+    <line x1="232" y1="100" x2="290" y2="100" stroke="#4A55C9" stroke-width="2"/>
+    <line x1="384" y1="100" x2="410" y2="100" stroke="#E8E4DC" stroke-width="2"/>
+    <line x1="466" y1="100" x2="520" y2="100" stroke="#E8E4DC" stroke-width="2"/>
+    <circle cx="176" cy="100" r="9" class="m-ok"/><text x="176" y="104" class="m-xs m-bold m-w" text-anchor="middle">✓</text><text x="190" y="104" class="m-s">Project</text>
+    <circle cx="300" cy="100" r="9" class="m-acc"/><text x="300" y="104" class="m-xs m-bold m-w" text-anchor="middle">2</text><text x="314" y="104" class="m-s m-bold" style="fill:#1F1E1B">Tasks &amp; checks</text>
+    <circle cx="420" cy="100" r="9" fill="#fff" stroke="#C9C4BA"/><text x="420" y="104" class="m-xs" text-anchor="middle">3</text><text x="434" y="104" class="m-s">Limits</text>
+    <circle cx="530" cy="100" r="9" fill="#fff" stroke="#C9C4BA"/><text x="530" y="104" class="m-xs" text-anchor="middle">4</text><text x="544" y="104" class="m-s">Review</text>
+
+    <rect x="156" y="122" width="370" height="262" rx="10" class="m-card"/>
+    <text x="172" y="146" class="m-h2">How many tasks should we build?</text>
+    <text x="172" y="162" class="m-s">The hackathon asks for five. More takes longer and costs more.</text>
+    <rect x="172" y="172" width="70" height="28" rx="7" class="m-card"/><text x="207" y="190" class="m-b" text-anchor="middle">3</text>
+    <rect x="248" y="172" width="124" height="28" rx="7" class="m-acc"/><text x="310" y="190" class="m-b m-w m-bold" text-anchor="middle">5 · recommended</text>
+    <rect x="378" y="172" width="70" height="28" rx="7" class="m-card"/><text x="413" y="190" class="m-b" text-anchor="middle">8</text>
+    <text x="172" y="230" class="m-h2">Which checks should run?</text>
+    <text x="172" y="246" class="m-s">All are on. The first three are required by the hackathon rules.</text>
+    <g>
+      <rect x="172" y="258" width="26" height="14" rx="7" class="m-acc"/><circle cx="191" cy="265" r="5" fill="#fff"/><text x="208" y="269" class="m-b">Not already solved</text><text x="510" y="269" class="m-xs" text-anchor="end">🔒 required</text>
+      <rect x="172" y="280" width="26" height="14" rx="7" class="m-acc"/><circle cx="191" cy="287" r="5" fill="#fff"/><text x="208" y="291" class="m-b">Answer key works</text><text x="510" y="291" class="m-xs" text-anchor="end">🔒 required</text>
+      <rect x="172" y="302" width="26" height="14" rx="7" class="m-acc"/><circle cx="191" cy="309" r="5" fill="#fff"/><text x="208" y="313" class="m-b">Nothing else broke</text><text x="510" y="313" class="m-xs" text-anchor="end">🔒 required</text>
+      <rect x="172" y="324" width="26" height="14" rx="7" class="m-acc"/><circle cx="191" cy="331" r="5" fill="#fff"/><text x="208" y="335" class="m-b">Tests catch wrong answers</text><text x="510" y="335" class="m-xs" text-anchor="end">ⓘ</text>
+      <rect x="172" y="346" width="26" height="14" rx="7" class="m-acc"/><circle cx="191" cy="353" r="5" fill="#fff"/><text x="208" y="357" class="m-b">Instructions are enough on their own</text><text x="510" y="357" class="m-xs" text-anchor="end">ⓘ</text>
+    </g>
+    <text x="172" y="377" class="m-s" style="fill:#4A55C9">Show advanced settings ›</text>
+
+    <rect x="538" y="122" width="166" height="262" rx="10" class="m-accs"/>
+    <text x="550" y="146" class="m-h2" style="fill:#4A55C9">✦ What this means</text>
+    <g class="m-s" style="fill:#1F1E1B">
+      <text x="550" y="168">A task is a practice exercise</text><text x="550" y="181">for an AI coding assistant.</text>
+      <text x="550" y="203">Checks are how we prove an</text><text x="550" y="216">exercise is fair before we</text><text x="550" y="229">hand it in.</text>
+      <text x="550" y="251">"Tests catch wrong answers"</text><text x="550" y="264">breaks our answer on purpose</text><text x="550" y="277">and makes sure the tests</text><text x="550" y="290">notice.</text>
+      <text x="550" y="316" class="m-bold">Tip: keep the defaults.</text><text x="550" y="329">They match the hackathon</text><text x="550" y="342">rules exactly.</text>
+    </g>
+    <rect x="156" y="394" width="70" height="26" rx="7" class="m-card"/><text x="191" y="411" class="m-s m-bold" style="fill:#1F1E1B" text-anchor="middle">← Back</text>
+    <rect x="598" y="394" width="106" height="26" rx="7" class="m-acc"/><text x="651" y="411" class="m-s m-bold m-w" text-anchor="middle">Next: Limits →</text>
+    <rect x="0.5" y="0.5" width="719" height="429" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 8 — New run wizard, step 2. The recommended answer is pre-selected; the right card explains the step in plain words.</figcaption>
+  </figure>
+  <h2>4 · Live run — the factory map</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 500" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="123" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="68" class="m-h1">Run · 6 Dec, 14:02</text>
+    <rect x="156" y="78" width="150" height="18" rx="9" class="m-accs"/><text x="231" y="91" class="m-xs m-bold" text-anchor="middle" style="fill:#4A55C9">● Building tasks · step 6 of 8</text>
+    <text x="314" y="91" class="m-s">about 18 min left · $3.10 of $20 spent</text>
+    <rect x="456" y="54" width="60" height="24" rx="7" fill="#fff" stroke="#C2412D"/><text x="486" y="70" class="m-s m-bold" text-anchor="middle" style="fill:#C2412D">Stop</text>
+
+    <line x1="166" y1="116" x2="506" y2="116" stroke="#E8E4DC" stroke-width="2"/>
+    <line x1="166" y1="116" x2="409" y2="116" stroke="#2F7D4F" stroke-width="2"/>
+    <g>
+      <circle cx="166" cy="116" r="7" class="m-ok"/><circle cx="214.6" cy="116" r="7" class="m-ok"/><circle cx="263.1" cy="116" r="7" class="m-ok"/><circle cx="311.7" cy="116" r="7" class="m-ok"/><circle cx="360.3" cy="116" r="7" class="m-ok"/>
+      <circle cx="408.9" cy="116" r="9" fill="#fff" stroke="#4A55C9" stroke-width="3"/>
+      <circle cx="457.4" cy="116" r="7" fill="#fff" stroke="#C9C4BA"/><circle cx="506" cy="116" r="7" fill="#fff" stroke="#C9C4BA"/>
+    </g>
+    <g class="m-xs m-w m-bold" text-anchor="middle"><text x="166" y="119">✓</text><text x="214.6" y="119">✓</text><text x="263.1" y="119">✓</text><text x="311.7" y="119">✓</text><text x="360.3" y="119">✓</text></g>
+    <g class="m-xs" text-anchor="middle"><text x="166" y="136">Prepare</text><text x="214.6" y="136">Read code</text><text x="263.1" y="136">Old tests</text><text x="311.7" y="136">Ideas</text><text x="360.3" y="136">Pick 5</text><text x="408.9" y="136" class="m-bold" style="fill:#4A55C9">Build</text><text x="457.4" y="136">Pack</text><text x="506" y="136">Report</text></g>
+
+    <rect x="156" y="146" width="362" height="182" rx="10" fill="url(#dots)" stroke="#E8E4DC"/>
+    <text x="168" y="164" class="m-hand" font-size="11" style="fill:#1F1E1B">Factory map</text><circle cx="250" cy="160" r="3" class="m-ok"/><text x="256" y="163" class="m-xs">live</text>
+    <g filter="url(#rough)" fill="none" stroke="#9C978D" stroke-width="1.1" stroke-dasharray="4 3">
+      <rect x="164" y="186" width="64" height="112" rx="5"/><rect x="234" y="186" width="64" height="112" rx="5"/><rect x="304" y="186" width="64" height="112" rx="5"/><rect x="374" y="186" width="64" height="112" rx="5"/><rect x="444" y="186" width="66" height="112" rx="5"/>
+    </g>
+    <g class="m-hand" font-size="10" text-anchor="middle" style="fill:#1F1E1B"><text x="196" y="181">Waiting</text><text x="266" y="181">Creating</text><text x="336" y="181">Checking</text><text x="406" y="181">Fixing</text><text x="477" y="181">Ready ✓</text></g>
+    <g filter="url(#rough)" stroke="#1F1E1B" stroke-width="1">
+      <rect x="168" y="194" width="56" height="36" rx="4" fill="#F0EEE9"/>
+      <rect x="238" y="194" width="56" height="36" rx="4" fill="#EEF0FB"/>
+      <rect x="308" y="194" width="56" height="36" rx="4" fill="#EEF0FB"/>
+      <rect x="378" y="194" width="56" height="36" rx="4" fill="#FBF1DE"/>
+      <rect x="449" y="194" width="56" height="36" rx="4" fill="#E5F2EA"/>
+      <rect x="449" y="236" width="56" height="36" rx="4" fill="#E5F2EA"/>
+    </g>
+    <g class="m-hand" font-size="9" style="fill:#1F1E1B">
+      <text x="173" y="208">#5 Prompt</text><text x="173" y="221">confirm</text>
+      <text x="243" y="208">#4 Shell</text><text x="243" y="221">completion</text>
+      <text x="313" y="208">#3 Help</text><text x="313" y="221">sections</text>
+      <text x="383" y="208">#2 Context</text><text x="383" y="221">defaults ↻</text>
+      <text x="454" y="208">#1 Number</text><text x="454" y="221">step</text>
+      <text x="454" y="250">#6 Env var</text><text x="454" y="263">prefix</text>
+    </g>
+    <path d="M366,212 C372,206 372,206 376,210" fill="none" stroke="#B26B00" filter="url(#rough)" marker-end="url(#ha2)"/>
+    <text x="168" y="318" class="m-hand" font-size="9.5" style="fill:#6B6760">cards move right as they pass checks →</text>
+
+    <text x="156" y="352" class="m-h2">What's happening now</text>
+    <text x="516" y="352" class="m-s" style="fill:#4A55C9" text-anchor="end">Show technical log ›</text>
+    <g>
+      <rect x="156" y="360" width="360" height="26" rx="7" class="m-card"/><circle cx="172" cy="373" r="7" class="m-oks"/><text x="172" y="376" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="186" y="377" class="m-s" style="fill:#1F1E1B">Task 3: the answer key works (3 of 3 tries).</text><text x="508" y="377" class="m-xs" text-anchor="end">14:02</text>
+      <rect x="156" y="390" width="360" height="26" rx="7" class="m-card"/><circle cx="172" cy="403" r="7" class="m-warns"/><text x="172" y="406" class="m-xs m-bold" text-anchor="middle" style="fill:#B26B00">↻</text>
+      <text x="186" y="407" class="m-s" style="fill:#1F1E1B">Task 2: tests too easy to fool, making them stricter.</text><text x="508" y="407" class="m-xs" text-anchor="end">14:02</text>
+      <rect x="156" y="420" width="360" height="26" rx="7" class="m-card"/><circle cx="172" cy="433" r="7" class="m-accs"/><text x="172" y="436" class="m-xs m-bold" text-anchor="middle" style="fill:#4A55C9">✎</text>
+      <text x="186" y="437" class="m-s" style="fill:#1F1E1B">Task 4: hidden tests written (9 tests).</text><text x="508" y="437" class="m-xs" text-anchor="end">14:03</text>
+      <rect x="156" y="450" width="360" height="26" rx="7" class="m-card"/><circle cx="172" cy="463" r="7" class="m-oks"/><text x="172" y="466" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text>
+      <text x="186" y="467" class="m-s" style="fill:#1F1E1B">Task 6 is ready: passed all 7 checks.</text><text x="508" y="467" class="m-xs" text-anchor="end">14:01</text>
+    </g>
+
+    <rect x="530" y="38" width="190" height="462" fill="#fff"/><line x1="530" y1="38" x2="530" y2="500" stroke="#E8E4DC"/>
+    <text x="546" y="62" class="m-h2"><tspan fill="#4A55C9">✦</tspan> Explain</text><text x="704" y="62" class="m-s" text-anchor="end">✕</text>
+    <text x="546" y="77" class="m-xs">Ask anything about this run</text>
+    <rect x="596" y="90" width="112" height="34" rx="10" fill="#F0EEE9"/>
+    <text x="606" y="104" class="m-s" style="fill:#1F1E1B">Why is task 2</text><text x="606" y="117" class="m-s" style="fill:#1F1E1B">being fixed?</text>
+    <g class="m-b">
+      <text x="546" y="144">Its hidden tests didn't notice</text><text x="546" y="158">6 of 12 deliberately broken</text><text x="546" y="172">answers, so they are too</text><text x="546" y="186">easy to fool.</text>
+      <text x="546" y="208">TaskOS is rewriting only the</text><text x="546" y="222">tests to be stricter. This is</text><text x="546" y="236">try 1 of 3.</text>
+    </g>
+    <rect x="546" y="246" width="118" height="18" rx="9" class="m-accs"/><text x="555" y="258" class="m-xs" style="fill:#4A55C9">↳ from event at 14:02:40</text>
+    <text x="546" y="290" class="m-xs m-bold">Try asking</text>
+    <rect x="546" y="298" width="150" height="20" rx="10" class="m-card"/><text x="556" y="311" class="m-xs" style="fill:#1F1E1B">What does "broken answer" mean?</text>
+    <rect x="546" y="324" width="112" height="20" rx="10" class="m-card"/><text x="556" y="337" class="m-xs" style="fill:#1F1E1B">When will it finish?</text>
+    <rect x="546" y="350" width="130" height="20" rx="10" class="m-card"/><text x="556" y="363" class="m-xs" style="fill:#1F1E1B">Is anything going wrong?</text>
+    <rect x="542" y="458" width="166" height="30" rx="15" class="m-paper" stroke="#E8E4DC"/><text x="556" y="477" class="m-s">Ask about this run…</text>
+    <circle cx="694" cy="473" r="10" class="m-acc"/><text x="694" y="477" class="m-xs m-bold m-w" text-anchor="middle">↑</text>
+    <rect x="0.5" y="0.5" width="719" height="499" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 9 — Live run. Stage timeline (top), hand-drawn factory map with task cards, plain-language activity feed, and the Explain panel.</figcaption>
+  </figure>
+</div>
+
+<div class="section">
+  <h2 style="margin-top:0">5 · Task page — "Is this task ready?"</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 440" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="147" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="60" class="m-s">Tasks  ›  Task 1</text>
+    <text x="156" y="82" class="m-h1">Number options can take a step size</text>
+    <rect x="156" y="92" width="118" height="17" rx="8.5" class="m-accs"/><text x="215" y="104" class="m-xs m-bold" text-anchor="middle" style="fill:#4A55C9">Parameter handling</text>
+    <rect x="280" y="92" width="70" height="17" rx="8.5" fill="#F0EEE9"/><text x="315" y="104" class="m-xs" text-anchor="middle">Click 8.5.1</text>
+    <rect x="356" y="92" width="96" height="17" rx="8.5" fill="#F0EEE9"/><text x="404" y="104" class="m-xs" text-anchor="middle">Built on first try</text>
+
+    <rect x="156" y="120" width="548" height="42" rx="9" class="m-oks"/>
+    <circle cx="178" cy="141" r="11" class="m-ok"/><text x="178" y="145" class="m-s m-bold m-w" text-anchor="middle">✓</text>
+    <text x="198" y="137" class="m-h2" style="fill:#2F7D4F">Ready to hand in</text><text x="198" y="152" class="m-s" style="fill:#1F1E1B">It passed all 7 checks. Nothing needed fixing.</text>
+    <rect x="610" y="129" width="84" height="24" rx="7" class="m-card"/><text x="652" y="145" class="m-s m-bold" text-anchor="middle" style="fill:#1F1E1B">↻ Check again</text>
+
+    <rect x="156" y="172" width="262" height="260" rx="10" class="m-card"/>
+    <text x="168" y="192" class="m-h2">The 7 checks</text><text x="406" y="192" class="m-xs" text-anchor="end">hover ⓘ for details</text>
+    <g>
+      <circle cx="176" cy="212" r="7" class="m-oks"/><text x="176" y="215" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="211" class="m-b">Not already solved</text><text x="190" y="223" class="m-xs">Harbor NOP · reward 0.0 in 3 of 3 runs</text>
+      <circle cx="176" cy="244" r="7" class="m-oks"/><text x="176" y="247" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="243" class="m-b">Answer key works</text><text x="190" y="255" class="m-xs">Harbor Oracle · reward 1.0 in 3 of 3 runs</text>
+      <circle cx="176" cy="276" r="7" class="m-oks"/><text x="176" y="279" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="275" class="m-b">Nothing else broke</text><text x="190" y="287" class="m-xs">2,356 existing Click tests still pass</text>
+      <circle cx="176" cy="308" r="7" class="m-oks"/><text x="176" y="311" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="307" class="m-b">Tests catch wrong answers</text><text x="190" y="319" class="m-xs">11 of 12 broken versions caught (92%)</text>
+      <circle cx="176" cy="340" r="7" class="m-oks"/><text x="176" y="343" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="339" class="m-b">Instructions are enough</text><text x="190" y="351" class="m-xs">A second AI solved it from the text alone</text>
+      <circle cx="176" cy="372" r="7" class="m-oks"/><text x="176" y="375" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="371" class="m-b">Not copied from Click</text><text x="190" y="383" class="m-xs">No match in Click's later history</text>
+      <circle cx="176" cy="404" r="7" class="m-oks"/><text x="176" y="407" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="190" y="403" class="m-b">Different from the others</text><text x="190" y="415" class="m-xs">Most similar: task 5 at 31% (limit 60%)</text>
+    </g>
+
+    <g class="m-s"><text x="432" y="188" class="m-bold" style="fill:#1F1E1B">Instructions</text><text x="502" y="188">Hidden tests</text><text x="568" y="188">Answer key</text><text x="628" y="188">Files</text><text x="662" y="188">History</text></g>
+    <line x1="430" y1="195" x2="704" y2="195" stroke="#E8E4DC"/><line x1="430" y1="195" x2="490" y2="195" stroke="#4A55C9" stroke-width="2.5"/>
+    <text x="432" y="211" class="m-xs">👁 The only part the AI being tested will see.</text>
+    <rect x="430" y="218" width="274" height="214" rx="10" class="m-card"/>
+    <text x="442" y="238" class="m-h2">Add a step to IntRange</text>
+    <g class="m-s" style="fill:#1F1E1B"><text x="442" y="256">Number options limited by IntRange should also</text><text x="442" y="268">accept a step, so only every Nth value is allowed.</text></g>
+    <text x="442" y="290" class="m-s m-bold" style="fill:#1F1E1B">Required behaviour</text>
+    <g class="m-s" style="fill:#1F1E1B"><text x="442" y="304">1. IntRange(0, 10, step=2) accepts 0, 2, 4 … 10.</text><text x="442" y="317">2. Other values fail with a clear error message.</text><text x="442" y="330">3. step must be a positive whole number.</text><text x="442" y="343">4. Without step, behaviour is unchanged.</text></g>
+    <rect x="442" y="354" width="250" height="44" rx="6" fill="#F3F1EC"/>
+    <text x="452" y="371" class="m-xs mono" style="fill:#1F1E1B">$ app --size 3</text><text x="452" y="386" class="m-xs mono" style="fill:#C2412D">Error: 3 is not in the range 0-10 step 2.</text>
+    <text x="442" y="420" class="m-xs" style="fill:#4A55C9">Show the full instructions ›</text>
+    <rect x="0.5" y="0.5" width="719" height="439" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 10 — Task page. The verdict comes first; the seven checks use plain names with the technical result underneath; the instructions are shown as a readable document.</figcaption>
+  </figure>
+
+  <h2>6 · Compare tasks — "How different are the five?"</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 400" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="171" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="72" class="m-h1">How different are the five tasks?</text>
+    <rect x="156" y="86" width="548" height="38" rx="9" class="m-accs"/>
+    <text x="168" y="101" class="m-b m-bold">All five change different parts of Click.</text>
+    <text x="168" y="116" class="m-s" style="fill:#1F1E1B">Most alike: task 2 and task 5 at 31%. The limit is 60%, so all five count as different.</text>
+
+    <rect x="156" y="134" width="252" height="258" rx="10" class="m-card"/>
+    <text x="168" y="154" class="m-h2">How alike each pair is</text>
+    <g class="m-xs m-bold" text-anchor="middle"><text x="221" y="174">1</text><text x="255" y="174">2</text><text x="289" y="174">3</text><text x="323" y="174">4</text><text x="357" y="174">5</text>
+      <text x="190" y="199">1</text><text x="190" y="233">2</text><text x="190" y="267">3</text><text x="190" y="301">4</text><text x="190" y="335">5</text></g>
+    <g stroke="#fff" stroke-width="2">
+      <rect x="204" y="180" width="34" height="34" fill="#F0EEE9"/><rect x="238" y="180" width="34" height="34" fill="#4A55C9" fill-opacity=".15"/><rect x="272" y="180" width="34" height="34" fill="#4A55C9" fill-opacity=".23"/><rect x="306" y="180" width="34" height="34" fill="#4A55C9" fill-opacity=".11"/><rect x="340" y="180" width="34" height="34" fill="#4A55C9" fill-opacity=".19"/>
+      <rect x="204" y="214" width="34" height="34" fill="#4A55C9" fill-opacity=".15"/><rect x="238" y="214" width="34" height="34" fill="#F0EEE9"/><rect x="272" y="214" width="34" height="34" fill="#4A55C9" fill-opacity=".28"/><rect x="306" y="214" width="34" height="34" fill="#4A55C9" fill-opacity=".18"/><rect x="340" y="214" width="34" height="34" fill="#4A55C9" fill-opacity=".39"/>
+      <rect x="204" y="248" width="34" height="34" fill="#4A55C9" fill-opacity=".23"/><rect x="238" y="248" width="34" height="34" fill="#4A55C9" fill-opacity=".28"/><rect x="272" y="248" width="34" height="34" fill="#F0EEE9"/><rect x="306" y="248" width="34" height="34" fill="#4A55C9" fill-opacity=".25"/><rect x="340" y="248" width="34" height="34" fill="#4A55C9" fill-opacity=".14"/>
+      <rect x="204" y="282" width="34" height="34" fill="#4A55C9" fill-opacity=".11"/><rect x="238" y="282" width="34" height="34" fill="#4A55C9" fill-opacity=".18"/><rect x="272" y="282" width="34" height="34" fill="#4A55C9" fill-opacity=".25"/><rect x="306" y="282" width="34" height="34" fill="#F0EEE9"/><rect x="340" y="282" width="34" height="34" fill="#4A55C9" fill-opacity=".21"/>
+      <rect x="204" y="316" width="34" height="34" fill="#4A55C9" fill-opacity=".19"/><rect x="238" y="316" width="34" height="34" fill="#4A55C9" fill-opacity=".39"/><rect x="272" y="316" width="34" height="34" fill="#4A55C9" fill-opacity=".14"/><rect x="306" y="316" width="34" height="34" fill="#4A55C9" fill-opacity=".21"/><rect x="340" y="316" width="34" height="34" fill="#F0EEE9"/>
+    </g>
+    <g class="m-xs" text-anchor="middle" style="fill:#1F1E1B">
+      <text x="221" y="200">—</text><text x="255" y="200">12</text><text x="289" y="200">18</text><text x="323" y="200">9</text><text x="357" y="200">15</text>
+      <text x="221" y="234">12</text><text x="255" y="234">—</text><text x="289" y="234">22</text><text x="323" y="234">14</text><text x="357" y="234" class="m-bold">31</text>
+      <text x="221" y="268">18</text><text x="255" y="268">22</text><text x="289" y="268">—</text><text x="323" y="268">20</text><text x="357" y="268">11</text>
+      <text x="221" y="302">9</text><text x="255" y="302">14</text><text x="289" y="302">20</text><text x="323" y="302">—</text><text x="357" y="302">17</text>
+      <text x="221" y="336">15</text><text x="255" y="336" class="m-bold">31</text><text x="289" y="336">11</text><text x="323" y="336">17</text><text x="357" y="336">—</text>
+    </g>
+    <text x="168" y="370" class="m-xs">% alike. Darker = more alike.</text><text x="168" y="382" class="m-xs">Under 60% counts as different.</text>
+
+    <rect x="420" y="134" width="284" height="258" rx="10" class="m-card"/>
+    <text x="432" y="154" class="m-h2">Ideas we didn't use (13)</text><text x="432" y="168" class="m-xs">Every rejected idea, with the reason.</text>
+    <g>
+      <text x="432" y="194" class="m-s" style="fill:#1F1E1B">Fix wrong error text in Choice</text><rect x="594" y="183" width="100" height="16" rx="8" class="m-bads"/><text x="644" y="194" class="m-xs m-bold" text-anchor="middle" style="fill:#C2412D">Bug fix · not allowed</text>
+      <line x1="432" y1="206" x2="694" y2="206" stroke="#F0EEE9"/>
+      <text x="432" y="224" class="m-s" style="fill:#1F1E1B">Typed choices for enums</text><rect x="594" y="213" width="100" height="16" rx="8" class="m-warns"/><text x="644" y="224" class="m-xs m-bold" text-anchor="middle" style="fill:#B26B00">Already in later Click</text>
+      <line x1="432" y1="236" x2="694" y2="236" stroke="#F0EEE9"/>
+      <text x="432" y="254" class="m-s" style="fill:#1F1E1B">Colour help text by section</text><rect x="594" y="243" width="100" height="16" rx="8" fill="#F0EEE9"/><text x="644" y="254" class="m-xs m-bold" text-anchor="middle">Too close to task 3</text>
+      <line x1="432" y1="266" x2="694" y2="266" stroke="#F0EEE9"/>
+      <text x="432" y="284" class="m-s" style="fill:#1F1E1B">Load defaults from a web URL</text><rect x="594" y="273" width="100" height="16" rx="8" class="m-bads"/><text x="644" y="284" class="m-xs m-bold" text-anchor="middle" style="fill:#C2412D">Needs internet</text>
+      <line x1="432" y1="296" x2="694" y2="296" stroke="#F0EEE9"/>
+      <text x="432" y="314" class="m-s" style="fill:#1F1E1B">Rewrite prompts to be async</text><rect x="594" y="303" width="100" height="16" rx="8" fill="#F0EEE9"/><text x="644" y="314" class="m-xs m-bold" text-anchor="middle">Too big for one task</text>
+      <line x1="432" y1="326" x2="694" y2="326" stroke="#F0EEE9"/>
+    </g>
+    <text x="432" y="348" class="m-s m-bold" style="fill:#4A55C9">Show 8 more ›</text>
+    <rect x="0.5" y="0.5" width="719" height="399" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 11 — Compare tasks. A one-sentence verdict first, then the similarity grid and every rejected idea with its reason.</figcaption>
+  </figure>
+</div>
+
+<div class="section">
+  <h2 style="margin-top:0">7 · Submit — "Ready to submit?"</h2>
+  <figure class="mock">
+  <svg viewBox="0 0 720 390" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <use href="#chrome"/>
+    <rect x="8" y="195" width="122" height="22" rx="6" fill="#4A55C9" fill-opacity=".13"/>
+    <text x="156" y="72" class="m-h1">Ready to submit?</text>
+    <text x="156" y="90" class="m-s" style="fill:#1F1E1B">Everything the judges asked for, in one place.</text>
+    <rect x="156" y="102" width="548" height="8" rx="4" fill="#E8E4DC"/><rect x="156" y="102" width="470" height="8" rx="4" class="m-acc"/>
+    <text x="704" y="124" class="m-xs m-bold" text-anchor="end">6 of 7 done</text>
+
+    <rect x="156" y="132" width="340" height="248" rx="10" class="m-card"/>
+    <g>
+      <circle cx="176" cy="156" r="8" class="m-oks"/><text x="176" y="160" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="155" class="m-b m-bold">Runnable source code</text><text x="192" y="167" class="m-xs">Repository with step-by-step setup</text>
+      <circle cx="176" cy="188" r="8" class="m-oks"/><text x="176" y="192" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="187" class="m-b m-bold">5 task packages</text><text x="192" y="199" class="m-xs">Each tagged to commit cf19179e…</text>
+      <circle cx="176" cy="220" r="8" class="m-oks"/><text x="176" y="224" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="219" class="m-b m-bold">Proof that they work</text><text x="192" y="231" class="m-xs">Harbor logs, broken-answer scores, fixes made</text>
+      <circle cx="176" cy="252" r="8" class="m-oks"/><text x="176" y="256" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="251" class="m-b m-bold">Technical explanation</text><text x="192" y="263" class="m-xs">This blueprint and the docs folder</text>
+      <circle cx="176" cy="284" r="8" class="m-oks"/><text x="176" y="288" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="283" class="m-b m-bold">Models and tools declared</text><text x="192" y="295" class="m-xs">Every AI model and tool, listed</text>
+      <circle cx="176" cy="316" r="8" fill="#fff" stroke="#B26B00" stroke-width="1.5"/><text x="192" y="315" class="m-b m-bold">Walkthrough video</text><text x="192" y="327" class="m-xs">Not added yet</text>
+      <rect x="420" y="306" width="64" height="22" rx="7" class="m-card"/><text x="452" y="321" class="m-xs m-bold" text-anchor="middle" style="fill:#4A55C9">Add link</text>
+      <circle cx="176" cy="348" r="8" class="m-oks"/><text x="176" y="352" class="m-xs m-bold" text-anchor="middle" style="fill:#2F7D4F">✓</text><text x="192" y="347" class="m-b m-bold">No secrets in the files</text><text x="192" y="359" class="m-xs">Scan found no API keys or passwords</text>
+    </g>
+
+    <rect x="508" y="132" width="196" height="62" rx="10" class="m-acc"/>
+    <text x="522" y="156" class="m-h2 m-w">⬇ Download tasks</text><text x="522" y="174" class="m-xs" style="fill:#DDE0F7">5 folders + evidence · .zip · 2.1 MB</text>
+    <rect x="508" y="204" width="196" height="54" rx="10" class="m-card"/>
+    <text x="522" y="226" class="m-b m-bold">Open evidence report</text><text x="522" y="242" class="m-xs">The one page to show the judges</text>
+    <rect x="508" y="268" width="196" height="54" rx="10" class="m-card"/>
+    <text x="522" y="290" class="m-b m-bold">⧉ Copy check commands</text><text x="522" y="306" class="m-xs">Anyone can re-run Harbor themselves</text>
+    <text x="508" y="350" class="m-xs">Nothing is uploaded anywhere.</text><text x="508" y="362" class="m-xs">You submit the files yourself.</text>
+    <rect x="0.5" y="0.5" width="719" height="389" rx="10" fill="none" stroke="#E8E4DC"/>
+  </svg>
+  <figcaption>Figure 12 — Submit. The judges' five deliverables become a checklist; the main button downloads everything.</figcaption>
+  </figure>
+
+  <h2>Why each screen looks this way</h2>
+  <table class="small">
+    <tr><td style="width:20%"><b>Home</b></td><td>A first-time visitor needs one sentence and three choices. The sketch strip explains the product without words like "pipeline" or "Harbor".</td></tr>
+    <tr><td><b>Check my computer</b></td><td>Each row says what the tool is <i>for</i>, so a red row is understandable, and its fix is right next to it.</td></tr>
+    <tr><td><b>Start new run</b></td><td>One decision per step, recommended answer pre-selected, plain explanation beside it. Nobody faces a wall of settings.</td></tr>
+    <tr><td><b>Live run</b></td><td>The map answers "how far along is each task?", the feed answers "what just happened?", the raw log stays one click away for coders. Explain reads only this run's saved events (never code or keys) and names its source.</td></tr>
+    <tr><td><b>Task page</b></td><td>Verdict first, then the evidence, then the files: the order a reviewer asks questions in.</td></tr>
+    <tr><td><b>Compare tasks</b></td><td>A one-sentence answer to the rule "five substantively different tasks", backed by the grid and every rejected idea.</td></tr>
+    <tr><td><b>Submit</b></td><td>The judges' list of deliverables becomes a checklist, so nothing is forgotten on deadline night.</td></tr>
+  </table>
+
+  <h2>Command menu and keyboard</h2>
+  <table class="small">
+    <tr><td style="width:18%"><b>⌘K / Ctrl K</b></td><td>Opens "Search or ask": jump to any task or screen, run an action ("Resume run"), or type a question that goes to the Explain panel.</td></tr>
+    <tr><td><b>?</b></td><td>Opens the glossary drawer with the plain definitions from Section 18.</td></tr>
+  </table>
+
+  <h2>Empty, loading and error states</h2>
+  <table class="small">
+    <tr><th style="width:22%">Situation</th><th>What the screen says</th></tr>
+    <tr><td>No runs yet</td><td>"You haven't built any tasks yet." + main button "Start a run" + quiet link "Watch the demo first".</td></tr>
+    <tr><td>Waiting on a slow step</td><td>The current step's plain description ("Running Click's 2,356 existing tests to make sure the starting point is healthy · usually 2–3 min") and a live count, never a bare spinner.</td></tr>
+    <tr><td>Run failed</td><td>Red card: what failed in one sentence, what TaskOS already tried, the next step, and "Resume" or "Show technical log".</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 13. BUTTON GUIDE ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 13</div>
+  <h1>Button guide</h1>
+  <p class="lead">Every button, what it does, and the exact tooltip text that tells a non-coder why it is there.</p>
+
+  <table class="small">
+    <tr><th style="width:15%">Screen</th><th style="width:20%">Button / control</th><th style="width:31%">What happens</th><th>Why it is there (tooltip text)</th></tr>
+    <tr><td rowspan="3"><b>Home</b></td><td>Start a run</td><td>Opens the New run wizard.</td><td>"Build five new practice tasks from the Click project."</td></tr>
+    <tr><td>Open demo</td><td>Opens a recorded run with a demo banner.</td><td>"Look around safely. Nothing real runs and nothing costs money."</td></tr>
+    <tr><td>Open → / Resume →</td><td>Opens that run, or continues it.</td><td>"Pick up where you or a teammate left off. Progress was saved."</td></tr>
+    <tr><td rowspan="2"><b>Check my computer</b></td><td>Check again</td><td>Re-runs all six checks.</td><td>"After fixing something, press this to confirm it is now ready."</td></tr>
+    <tr><td>Copy command</td><td>Copies the exact fix command.</td><td>"Paste it into a terminal to fix this item."</td></tr>
+    <tr><td rowspan="3"><b>Start new run</b></td><td>Back / Next</td><td>Moves through 4 steps: project → tasks &amp; checks → limits → review.</td><td>"One decision at a time, with safe defaults already chosen."</td></tr>
+    <tr><td>Show advanced settings</td><td>Reveals repeats, strictness, model choice.</td><td>"Only needed if you want to change how strict the checks are."</td></tr>
+    <tr><td>Start run (last step)</td><td>Creates the run and opens Live run.</td><td>"Starts the factory. You can stop and resume at any time."</td></tr>
+    <tr><td rowspan="4"><b>Live run</b></td><td>Stop</td><td>Asks to confirm, then pauses after the current step.</td><td>"Saves progress so nothing is lost. Use Resume to continue."</td></tr>
+    <tr><td>Task card on the map</td><td>Opens that task's page.</td><td>"See what this task asks for and how its checks went."</td></tr>
+    <tr><td>Show technical log</td><td>Expands the raw log with filters and copy.</td><td>"The exact output, for coders and for debugging."</td></tr>
+    <tr><td>✦ Explain / Ask</td><td>Opens the Explain panel; sends the question.</td><td>"Ask in your own words. Answers come from this run's saved events."</td></tr>
+    <tr><td rowspan="3"><b>Task page</b></td><td>Check again</td><td>Re-runs Harbor's two checks on this task.</td><td>"Get fresh proof, for example after a manual edit."</td></tr>
+    <tr><td>ⓘ on each check</td><td>Shows the technical name, command and numbers.</td><td>"What this check proves, and the raw result."</td></tr>
+    <tr><td>Tabs</td><td>Instructions · Hidden tests · Answer key · Files · History.</td><td>"Instructions is all the tested AI sees; the rest is hidden from it."</td></tr>
+    <tr><td><b>Compare tasks</b></td><td>Grid cell / Show more</td><td>Opens the two tasks side by side; lists all rejected ideas.</td><td>"Proves the five tasks are really different, as the rules require."</td></tr>
+    <tr><td rowspan="3"><b>Submit</b></td><td>Download tasks</td><td>Downloads a .zip of all task folders and evidence.</td><td>"This is what we hand in as sample outputs."</td></tr>
+    <tr><td>Open evidence report</td><td>Opens the HTML report.</td><td>"The one page to show the judges."</td></tr>
+    <tr><td>Copy check commands</td><td>Copies Harbor NOP and Oracle commands for every task.</td><td>"Lets anyone re-check our results with the official tool."</td></tr>
+    <tr><td><b>Top bar</b></td><td>⌘K · ? Help · Demo</td><td>Command menu · glossary · switch demo mode.</td><td>"Find anything" · "What does this word mean?" · "Practice without a real run."</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 12. TRACK 2 ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 14 · optional</div>
+  <h1>Track 2 design — Vision Lab</h1>
+  <p class="lead">If the team enters Track 2, it reuses the same platform: React shell, FastAPI, orchestrator, event stream, database and report service. Only the pipeline modules change.</p>
+
+  <h2>Proposed visual problem</h2>
+  <div class="callout"><b>Reading analogue gauges and meters from photos</b>Utilities, factories and field inspectors still read dial gauges (pressure, temperature, electricity, water) by eye. A model that reads them reliably from a phone photo saves site visits and catches unsafe readings. The answer is a number, so scoring is objective, and gauges can be <b>generated</b> with a known true value, which makes it a factory like Track 1 rather than a hand-labelled dataset.</div>
+
+  <figure>
+  <svg viewBox="0 0 720 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6573"/></marker></defs>
+    <g font-size="10" text-anchor="middle">
+      <rect x="4" y="20" width="128" height="66" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="68" y="42" font-weight="650" font-size="11">1 Generate</text><text x="68" y="58">gauges with known</text><text x="68" y="72">value + difficulty tags</text>
+      <rect x="150" y="20" width="128" height="66" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="214" y="42" font-weight="650" font-size="11">2 Perturb</text><text x="214" y="58">blur · glare · tilt</text><text x="214" y="72">· crop · low light</text>
+      <rect x="296" y="20" width="128" height="66" rx="8" fill="#EEF0FB" stroke="#4A55C9"/><text x="360" y="42" font-weight="650" font-size="11">3 Package</text><text x="360" y="58">image + question +</text><text x="360" y="72">answer + tolerance</text>
+      <rect x="442" y="20" width="128" height="66" rx="8" fill="#4A55C9"/><text x="506" y="42" font-weight="650" font-size="11" fill="#fff">4 Evaluate</text><text x="506" y="58" fill="#DDE0F7">3+ vision models,</text><text x="506" y="72" fill="#DDE0F7">same prompt, JSON out</text>
+      <rect x="588" y="20" width="128" height="66" rx="8" fill="#e4f4ea" stroke="#1a7f4b"/><text x="652" y="42" font-weight="650" font-size="11">5 Analyze</text><text x="652" y="58">accuracy by factor,</text><text x="652" y="72">failure gallery</text>
+    </g>
+    <g stroke="#5b6573"><line x1="132" y1="53" x2="148" y2="53" marker-end="url(#a6)"/><line x1="278" y1="53" x2="294" y2="53" marker-end="url(#a6)"/><line x1="424" y1="53" x2="440" y2="53" marker-end="url(#a6)"/><line x1="570" y1="53" x2="586" y2="53" marker-end="url(#a6)"/></g>
+    <text x="360" y="110" text-anchor="middle" font-size="9.5" fill="#5b6573">plus a small set of real photographed gauges, labelled by hand, to check that results on generated images hold up on real ones</text>
+  </svg>
+  <figcaption>Figure 13 — Vision Lab pipeline.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:18%">Part</th><th>Design</th></tr>
+    <tr><td>Generator</td><td>Python + Pillow/NumPy draws gauges with controlled factors: scale range, linear vs non-linear scale, number of ticks, needle style, units, two needles, digital sub-display.</td></tr>
+    <tr><td>Task package</td><td><code>image.png</code>, <code>question.md</code> ("What is the pressure in bar?"), <code>answer.json</code> (value, unit, tolerance), <code>factors.json</code> (difficulty tags).</td></tr>
+    <tr><td>Model runner</td><td>Same LLM gateway, extended with image input; each model returns <code>{value, unit, confidence}</code> as JSON; responses cached so re-runs are free.</td></tr>
+    <tr><td>Scoring</td><td>Correct if within tolerance; also absolute error, unit correctness, refusal / unparseable rate, and calibration (confidence vs correctness).</td></tr>
+    <tr><td>Findings</td><td>Accuracy per factor per model (e.g. "drops from 94% to 41% when the scale is non-linear"), a gallery of typical failures, and plain-language strengths and weaknesses.</td></tr>
+    <tr><td>Screens</td><td>Dataset browser (image grid with filters), Model comparison (bar chart per factor), Failure gallery (image, true value, each model's answer).</td></tr>
+  </table>
+  <p class="muted small">Track 2's guide section is short; before building, the team should confirm any extra format rules with the organisers.</p>
+</div>
+
+<!-- ============================== 13. SECURITY ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 15</div>
+  <h1>Security, reliability, repeatability</h1>
+
+  <div class="grid2">
+    <div class="card"><h3>Sandboxing</h3><ul class="small"><li>All generated code runs only inside Docker containers.</li><li><code>--network none</code> during tests; CPU, memory and process limits; timeouts on every command.</li><li>Tasks never include vulnerabilities, malicious code, network access or real credentials (guide rule).</li></ul></div>
+    <div class="card"><h3>Secrets</h3><ul class="small"><li>API key only in environment variables or <code>.env</code> (git-ignored), or via <code>ant auth login</code>.</li><li>Never written to the database, logs, reports or task folders.</li><li>Dashboard binds to <code>127.0.0.1</code> only.</li></ul></div>
+    <div class="card"><h3>Reliability</h3><ul class="small"><li>Every stage is resumable; state is saved before it is announced.</li><li>AI output is validated against Pydantic schemas; malformed answers are retried.</li><li>Reserve ideas replace rejected tasks, so a run still ends with five.</li><li>Budget and time limits stop a runaway run cleanly.</li></ul></div>
+    <div class="card"><h3>Repeatability (judged first)</h3><ul class="small"><li>Pinned commit, pinned pytest (8.4.1), pinned base image, pinned Harbor 0.25.x.</li><li>Prompts are versioned files; model names and settings recorded per call.</li><li>Model responses cached so a re-run reproduces the same tasks.</li><li><code>docker compose up</code> or venv + <code>doctor</code>, both documented.</li></ul></div>
+  </div>
+
+  <h2>How we prove TaskOS works</h2>
+  <p>There is no separate test suite for TaskOS itself. It is proven the same way the judges will check it:</p>
+  <ol>
+    <li><b>Milestone task</b>: a hand-written task (<code>IntRange(step=…)</code>) through real Harbor NOP and Oracle, proving the Harbor format before any AI generation.</li>
+    <li><b>Full run</b>: five tasks on Click 8.5.1, end to end, from the dashboard.</li>
+    <li><b>Independent re-check</b>: every exported folder re-run with the bare Harbor CLI.</li>
+    <li><b>Screens</b>: TypeScript build, then a walk through every screen in demo mode with two non-coders watching.</li>
+  </ol>
+</div>
+
+<!-- ============================== 14. REPO LAYOUT ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 16</div>
+  <h1>Repository layout &amp; tools</h1>
+<pre>taskos/
+├── README.md                  quick start, commands, outputs
+├── pyproject.toml             Python dependencies (harbor==0.25.*, fastapi, anthropic, …)
+├── Dockerfile, docker-compose.yml
+├── backend/
+│   ├── cli.py                 Typer commands: doctor fixture run resume validate report ui
+│   ├── api/main.py            FastAPI routes + SSE + serves built UI
+│   ├── core/                  orchestrator, state_machine, events, database, schemas, config
+│   ├── pipeline/              analyzer, ideator, variation_filter, generator,
+│   │                          validator, repair, packager, standalone
+│   ├── services/              git, docker, harbor, mutation, llm_gateway, report, doctor
+│   ├── adapters/click.yaml    everything specific to the target repository
+│   ├── prompts/*.v1.md        versioned prompts (ideate, spec, tests, solution, triage, solver…)
+│   └── templates/             Dockerfile, task.toml, test.sh, report.html (Jinja2)
+├── frontend/
+│   └── src/
+│       ├── pages/             Home Setup NewRun LiveRun Task Compare Submit
+│       ├── components/        Layout, FactoryMap, ExplainPanel, CommandMenu, DiffView, shared UI
+│       └── lib/               API client, SSE hook, types
+├── fixtures/                  hand-written milestone task
+├── demo/                      recorded demo run
+├── docs/                      ARCHITECTURE, TECHNICAL, MODELS_AND_TOOLS, ASSUMPTIONS, this blueprint
+└── (generated) runs/  output/  reports/  workspace/</pre>
+
+
+  <h2>Commands</h2>
+  <table class="small">
+    <tr><th style="width:42%">Command</th><th>Purpose</th></tr>
+    <tr><td><code>python -m backend doctor</code></td><td>Check machine; print a fix for every failure</td></tr>
+    <tr><td><code>python -m backend fixture</code></td><td>Milestone: hand-written task through Harbor NOP + Oracle</td></tr>
+    <tr><td><code>python -m backend run --repo click --ref 8.5.1 --n 5</code></td><td>Full factory run</td></tr>
+    <tr><td><code>python -m backend resume &lt;run_id&gt;</code></td><td>Continue an interrupted run</td></tr>
+    <tr><td><code>python -m backend validate &lt;task_dir&gt; --repeats 3</code></td><td>Harbor NOP + Oracle on any task folder</td></tr>
+    <tr><td><code>python -m backend report &lt;run_id&gt; --open</code></td><td>Rebuild the evidence report</td></tr>
+    <tr><td><code>python -m backend ui</code></td><td>Dashboard at http://127.0.0.1:8765</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 15. PLAN ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 17</div>
+  <h1>Plan to the deadline &amp; submission</h1>
+  <p class="lead">Status as of 5 December 2026. Submission closes Sunday 6 December, 11:55 PM IST.</p>
+
+  <table>
+    <tr><th style="width:4%">#</th><th>Work item</th><th style="width:14%">Owner</th><th style="width:15%">Status</th></tr>
+    <tr><td>1</td><td>Backend engine, CLI, 8-stage pipeline, database, events</td><td>Backend</td><td><span class="pill p-ok">Done</span></td></tr>
+    <tr><td>2</td><td>First dashboard: 7 screens, demo mode, live updates over SSE</td><td>Frontend</td><td><span class="pill p-ok">Done</span></td></tr>
+    <tr><td>3</td><td>Minimal README, docs, Dockerfile, Compose</td><td>All</td><td><span class="pill p-ok">Done</span></td></tr>
+    <tr><td>4</td><td>Install Docker Desktop; sign in to Claude (<code>ant auth login</code>) or set the key; <code>doctor</code> all green</td><td>Machine owner</td><td><span class="pill p-bad">Blocking</span></td></tr>
+    <tr><td>5</td><td>Milestone: <code>python -m backend fixture</code> gives NOP 0.0 and Oracle 1.0</td><td>Backend</td><td><span class="pill p-warn">Next</span></td></tr>
+    <tr><td>6</td><td>Full run: 5 accepted tasks; re-check each with the bare Harbor CLI</td><td>Backend</td><td><span class="pill p-warn">Next</span></td></tr>
+    <tr><td>7</td><td>Redesign the dashboard to Sections 10–13: Calm workshop style, factory map, Explain panel, tooltips, glossary</td><td>Frontend</td><td><span class="pill p-warn">To do</span></td></tr>
+    <tr><td>8</td><td>Evidence pack: report.html, Harbor logs, mutation results, failures and any manual fixes declared</td><td>All</td><td><span class="pill p-warn">To do</span></td></tr>
+    <tr><td>9</td><td>Record the walkthrough video; push the clean repository; submit</td><td>All</td><td><span class="pill p-warn">To do</span></td></tr>
+  </table>
+
+  <div class="callout warn"><b>Order matters</b>Items 4 → 5 → 6 decide the score ("automated pipeline reliability takes precedence"). Item 7 is valuable but should not delay them. Leave at least 3 hours before 11:55 PM for the video and upload.</div>
+
+  <h2>Walkthrough video script (3–5 minutes)</h2>
+  <ol>
+    <li><b>Problem (20 s)</b> — why hand-written coding tasks do not scale.</li>
+    <li><b>Setup check (20 s)</b> — every light green.</li>
+    <li><b>Start a run (30 s)</b> — the 4-step wizard, Click 8.5.1, five tasks, budget.</li>
+    <li><b>Live run (60 s)</b> — stages ticking, cards moving, one task going through repair.</li>
+    <li><b>Task detail (45 s)</b> — instructions, hidden tests, answer key, NOP 0.0 / Oracle 1.0, mutation score.</li>
+    <li><b>Variation (20 s)</b> — the five tasks are genuinely different; why other ideas were dropped.</li>
+    <li><b>Evidence (30 s)</b> — report, zip, and re-running one task with the bare Harbor CLI in a terminal.</li>
+    <li><b>Close (15 s)</b> — models and tools declared, how judges can reproduce it.</li>
+  </ol>
+
+  <h2>Final submission checklist</h2>
+  <table class="small">
+    <tr><td style="width:4%">☐</td><td>Repository builds from a clean clone using only the README</td></tr>
+    <tr><td>☐</td><td><code>base_commit</code> in every <code>task.toml</code> is the full 40-character SHA</td></tr>
+    <tr><td>☐</td><td>Every task: NOP 0.0 and Oracle 1.0 with logs included</td></tr>
+    <tr><td>☐</td><td>No bug-fix tasks; no feature that exists upstream; five behaviourally different tasks</td></tr>
+    <tr><td>☐</td><td>All models and tools declared; manual fixes (if any) documented</td></tr>
+    <tr><td>☐</td><td>No API keys anywhere in the repository or outputs</td></tr>
+    <tr><td>☐</td><td>Video uploaded and link working</td></tr>
+  </table>
+</div>
+
+<!-- ============================== 16. RISKS + GLOSSARY ============================== -->
+<div class="section">
+  <div class="eyebrow">Section 18</div>
+  <h1>Risks &amp; glossary</h1>
+
+  <table>
+    <tr><th style="width:30%">Risk</th><th style="width:12%">Impact</th><th>Mitigation</th></tr>
+    <tr><td>Docker not available on the main laptop in time</td><td><span class="pill p-bad">High</span></td><td>Install now; fallback is a teammate's machine or a cloud VM with Docker. The pipeline is machine-independent.</td></tr>
+    <tr><td>Windows Smart App Control blocks tools</td><td><span class="pill p-warn">Medium</span></td><td>Already handled: python.org Python 3.12, tools invoked as <code>python -m …</code>, wasm Rollup for the UI build.</td></tr>
+    <tr><td>Fewer than 5 tasks pass all gates</td><td><span class="pill p-warn">Medium</span></td><td>~18 ideas with reserves; repair loop; run early so there is time for a second run.</td></tr>
+    <tr><td>Flaky test makes NOP or Oracle unstable</td><td><span class="pill p-warn">Medium</span></td><td>Three repeats per check; flaky tests are dropped from <code>pass_to_pass</code> at baseline.</td></tr>
+    <tr><td>Model budget runs out</td><td><span class="pill p-info">Low</span></td><td>Budget meter, response cache, cheaper model for ideation and triage.</td></tr>
+    <tr><td>Feature already exists upstream</td><td><span class="pill p-info">Low</span></td><td>Leak check against later history and changelog.</td></tr>
+  </table>
+
+  <h2>Glossary <span class="muted small" style="font-weight:400">(also shown in the dashboard's Help drawer)</span></h2>
+  <table class="small">
+    <tr><th style="width:22%">Term</th><th>Meaning</th></tr>
+    <tr><td>Task</td><td>A practice exercise for an AI coding assistant: instructions, hidden tests and an answer key.</td></tr>
+    <tr><td>Task factory</td><td>Software that produces many coding exercises automatically.</td></tr>
+    <tr><td>Click</td><td>An open-source Python library for building command-line programs; our source project.</td></tr>
+    <tr><td>Commit / SHA</td><td>A saved version of a project, identified by a 40-character code.</td></tr>
+    <tr><td>Harbor</td><td>The official grading tool used by the hackathon. It runs each exercise in a sealed box and gives a score from 0 to 1.</td></tr>
+    <tr><td>Docker container</td><td>A sealed box on your computer where the tests run, so nothing leaks in or out.</td></tr>
+    <tr><td>Reward</td><td>Harbor's score: 0 = feature missing, 1 = feature fully working and nothing else broken.</td></tr>
+    <tr><td>Regression test</td><td>One of Click's existing tests; it proves old behaviour still works.</td></tr>
+    <tr><td>NOP agent</td><td>A "do nothing" agent: proves the task is not already solved (expects 0.0).</td></tr>
+    <tr><td>Oracle agent</td><td>Applies our answer key: proves the task is solvable (expects 1.0).</td></tr>
+    <tr><td>fail_to_pass / pass_to_pass</td><td>Lists of new tests that must go from failing to passing, and old tests that must keep passing.</td></tr>
+    <tr><td>Mutation testing / mutant</td><td>Breaking the answer key on purpose (each broken copy is a "mutant") to check the tests notice.</td></tr>
+    <tr><td>SSE</td><td>Server-Sent Events: a one-way live feed from server to browser.</td></tr>
+    <tr><td>REST API</td><td>The set of web addresses the dashboard uses to ask the engine for data or give it commands.</td></tr>
+    <tr><td>Orchestrator</td><td>The part of the engine that decides what runs next and keeps track of everything.</td></tr>
+    <tr><td>LLM</td><td>Large language model: the AI (Claude) that writes specs, tests and solutions.</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

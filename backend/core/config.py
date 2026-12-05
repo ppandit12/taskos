@@ -14,6 +14,27 @@ PACKAGE_DIR = ROOT / "backend"
 load_dotenv(ROOT / ".env", override=False)
 
 
+def _add_docker_desktop_to_path() -> None:
+    """Docker Desktop on Windows/macOS can be installed without its CLI folder on PATH (e.g. the shell
+    was opened before installation). Harbor and TaskOS both call `docker`, so for this process only,
+    append the default Docker Desktop CLI folder when `docker` is not already found."""
+    import shutil
+    if shutil.which("docker"):
+        return
+    candidates = [
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Docker" / "Docker" / "resources" / "bin",
+        Path("/Applications/Docker.app/Contents/Resources/bin"),
+        Path("/usr/local/bin"),
+    ]
+    for folder in candidates:
+        if (folder / ("docker.exe" if sys.platform == "win32" else "docker")).exists():
+            os.environ["PATH"] = os.environ.get("PATH", "") + os.pathsep + str(folder)
+            return
+
+
+_add_docker_desktop_to_path()
+
+
 def _env(name: str, default: str | None = None) -> str | None:
     value = os.environ.get(name)
     return value if value not in (None, "") else default

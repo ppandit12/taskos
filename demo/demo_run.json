@@ -40,7 +40,7 @@
     "slot": 1,
     "title": "Step alignment for IntRange",
     "state": "PACKAGED",
-    "label": "Passed (packaged)",
+    "label": "Ready (packaged)",
     "attempt": 0,
     "status_note": "All gates passed",
     "category": "parameter_processing",
@@ -78,7 +78,7 @@
     "slot": 2,
     "title": "Per-group auto_envvar_prefix override",
     "state": "PACKAGED",
-    "label": "Passed (packaged)",
+    "label": "Ready (packaged)",
     "attempt": 1,
     "status_note": "All gates passed",
     "category": "context_management",
@@ -116,7 +116,7 @@
     "slot": 3,
     "title": "Grouped option sections in help",
     "state": "PACKAGED",
-    "label": "Passed (packaged)",
+    "label": "Ready (packaged)",
     "attempt": 0,
     "status_note": "All gates passed",
     "category": "help_documentation",
@@ -177,7 +177,7 @@
     "slot": 5,
     "title": "Custom ETA formatter for progressbar",
     "state": "PACKAGED",
-    "label": "Passed (packaged)",
+    "label": "Ready (packaged)",
     "attempt": 1,
     "status_note": "All gates passed",
     "category": "termui_output",
@@ -215,7 +215,7 @@
     "slot": 4,
     "title": "Choice suggestions for near-miss values",
     "state": "PACKAGED",
-    "label": "Passed (packaged)",
+    "label": "Ready (packaged)",
     "attempt": 0,
     "status_note": "All gates passed",
     "category": "parameter_processing",
@@ -246,7 +246,7 @@
       "apply_ok": true
      }
     },
-    "updated_at": "2026-12-04T10:43:05+00:00"
+    "updated_at": "2026-12-04T11:25:10+00:00"
    }
   ],
   "candidate_counts": {
@@ -499,7 +499,7 @@
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Passed",
+   "message": "Ready",
    "payload": {
     "from": "VALIDATING",
     "to": "ACCEPTED",
@@ -555,7 +555,7 @@
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Needs repair",
+   "message": "Fixing",
    "payload": {
     "from": "VALIDATING",
     "to": "REPAIRING",
@@ -637,7 +637,7 @@
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Passed",
+   "message": "Ready",
    "payload": {
     "from": "VALIDATING",
     "to": "ACCEPTED",
@@ -693,47 +693,6 @@
   {
    "id": 29,
    "run_id": "demo",
-   "task_id": "demo-task-6",
-   "stage": null,
-   "type": "candidate.filtered",
-   "level": "info",
-   "message": "Promoted reserve 'Choice suggestions for near-miss values' into slot 4",
-   "payload": {},
-   "created_at": "2026-12-04T10:24:55+00:00"
-  },
-  {
-   "id": 30,
-   "run_id": "demo",
-   "task_id": "demo-task-6",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Waiting",
-   "payload": {
-    "from": null,
-    "to": "QUEUED",
-    "attempt": 0
-   },
-   "created_at": "2026-12-04T10:25:00+00:00"
-  },
-  {
-   "id": 31,
-   "run_id": "demo",
-   "task_id": "demo-task-6",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Creating",
-   "payload": {
-    "from": "QUEUED",
-    "to": "GENERATING",
-    "attempt": 0
-   },
-   "created_at": "2026-12-04T10:25:05+00:00"
-  },
-  {
-   "id": 32,
-   "run_id": "demo",
    "task_id": "demo-task-3",
    "stage": null,
    "type": "task.validation",
@@ -769,13 +728,13 @@
    "created_at": "2026-12-04T10:26:15+00:00"
   },
   {
-   "id": 33,
+   "id": 30,
    "run_id": "demo",
    "task_id": "demo-task-3",
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Passed",
+   "message": "Ready",
    "payload": {
     "from": "VALIDATING",
     "to": "ACCEPTED",
@@ -784,22 +743,7 @@
    "created_at": "2026-12-04T10:26:17+00:00"
   },
   {
-   "id": 34,
-   "run_id": "demo",
-   "task_id": "demo-task-6",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Checking",
-   "payload": {
-    "from": "GENERATING",
-    "to": "VALIDATING",
-    "attempt": 0
-   },
-   "created_at": "2026-12-04T10:29:05+00:00"
-  },
-  {
-   "id": 35,
+   "id": 31,
    "run_id": "demo",
    "task_id": "demo-task-4",
    "stage": null,
@@ -814,7 +758,7 @@
    "created_at": "2026-12-04T10:41:15+00:00"
   },
   {
-   "id": 36,
+   "id": 32,
    "run_id": "demo",
    "task_id": "demo-task-4",
    "stage": null,
@@ -829,7 +773,261 @@
    "created_at": "2026-12-04T10:41:20+00:00"
   },
   {
+   "id": 33,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:45:20+00:00"
+  },
+  {
+   "id": 34,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 1: oracle: reward 0.67 on run 2 (timing-dependent test)",
+   "payload": {},
+   "created_at": "2026-12-04T10:47:20+00:00"
+  },
+  {
+   "id": 35,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Fixing",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T10:47:21+00:00"
+  },
+  {
+   "id": 36,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:48:20+00:00"
+  },
+  {
    "id": 37,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:52:20+00:00"
+  },
+  {
+   "id": 38,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 2: oracle: reward 0.83 on run 3",
+   "payload": {},
+   "created_at": "2026-12-04T10:54:20+00:00"
+  },
+  {
+   "id": 39,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Fixing",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 1
+   },
+   "created_at": "2026-12-04T10:54:21+00:00"
+  },
+  {
+   "id": 40,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T10:55:20+00:00"
+  },
+  {
+   "id": 41,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T10:59:20+00:00"
+  },
+  {
+   "id": 42,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.repair",
+   "level": "warning",
+   "message": "Repair 3: repeatability: rewards differ between runs",
+   "payload": {},
+   "created_at": "2026-12-04T11:01:20+00:00"
+  },
+  {
+   "id": 43,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Fixing",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REPAIRING",
+    "attempt": 2
+   },
+   "created_at": "2026-12-04T11:01:21+00:00"
+  },
+  {
+   "id": 44,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "REPAIRING",
+    "to": "GENERATING",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:02:20+00:00"
+  },
+  {
+   "id": 45,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:06:20+00:00"
+  },
+  {
+   "id": 46,
+   "run_id": "demo",
+   "task_id": "demo-task-4",
+   "stage": null,
+   "type": "task.state",
+   "level": "warning",
+   "message": "Not passed",
+   "payload": {
+    "from": "VALIDATING",
+    "to": "REJECTED",
+    "attempt": 3
+   },
+   "created_at": "2026-12-04T11:06:50+00:00"
+  },
+  {
+   "id": 47,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "candidate.filtered",
+   "level": "info",
+   "message": "Promoted reserve 'Choice suggestions for near-miss values' into slot 4",
+   "payload": {},
+   "created_at": "2026-12-04T11:07:00+00:00"
+  },
+  {
+   "id": 48,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Waiting",
+   "payload": {
+    "from": null,
+    "to": "QUEUED",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:07:05+00:00"
+  },
+  {
+   "id": 49,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Creating",
+   "payload": {
+    "from": "QUEUED",
+    "to": "GENERATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:07:10+00:00"
+  },
+  {
+   "id": 50,
+   "run_id": "demo",
+   "task_id": "demo-task-6",
+   "stage": null,
+   "type": "task.state",
+   "level": "info",
+   "message": "Checking",
+   "payload": {
+    "from": "GENERATING",
+    "to": "VALIDATING",
+    "attempt": 0
+   },
+   "created_at": "2026-12-04T11:11:10+00:00"
+  },
+  {
+   "id": 51,
    "run_id": "demo",
    "task_id": "demo-task-6",
    "stage": null,
@@ -863,220 +1061,22 @@
      "apply_ok": true
     }
    },
-   "created_at": "2026-12-04T10:43:05+00:00"
+   "created_at": "2026-12-04T11:25:10+00:00"
   },
   {
-   "id": 38,
+   "id": 52,
    "run_id": "demo",
    "task_id": "demo-task-6",
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Passed",
+   "message": "Ready",
    "payload": {
     "from": "VALIDATING",
     "to": "ACCEPTED",
     "attempt": 0
    },
-   "created_at": "2026-12-04T10:43:07+00:00"
-  },
-  {
-   "id": 39,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Checking",
-   "payload": {
-    "from": "GENERATING",
-    "to": "VALIDATING",
-    "attempt": 0
-   },
-   "created_at": "2026-12-04T10:45:20+00:00"
-  },
-  {
-   "id": 40,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.repair",
-   "level": "warning",
-   "message": "Repair 1: oracle: reward 0.67 on run 2 (timing-dependent test)",
-   "payload": {},
-   "created_at": "2026-12-04T10:47:20+00:00"
-  },
-  {
-   "id": 41,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Needs repair",
-   "payload": {
-    "from": "VALIDATING",
-    "to": "REPAIRING",
-    "attempt": 0
-   },
-   "created_at": "2026-12-04T10:47:21+00:00"
-  },
-  {
-   "id": 42,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Creating",
-   "payload": {
-    "from": "REPAIRING",
-    "to": "GENERATING",
-    "attempt": 1
-   },
-   "created_at": "2026-12-04T10:48:20+00:00"
-  },
-  {
-   "id": 43,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Checking",
-   "payload": {
-    "from": "GENERATING",
-    "to": "VALIDATING",
-    "attempt": 1
-   },
-   "created_at": "2026-12-04T10:52:20+00:00"
-  },
-  {
-   "id": 44,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.repair",
-   "level": "warning",
-   "message": "Repair 2: oracle: reward 0.83 on run 3",
-   "payload": {},
-   "created_at": "2026-12-04T10:54:20+00:00"
-  },
-  {
-   "id": 45,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Needs repair",
-   "payload": {
-    "from": "VALIDATING",
-    "to": "REPAIRING",
-    "attempt": 1
-   },
-   "created_at": "2026-12-04T10:54:21+00:00"
-  },
-  {
-   "id": 46,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Creating",
-   "payload": {
-    "from": "REPAIRING",
-    "to": "GENERATING",
-    "attempt": 2
-   },
-   "created_at": "2026-12-04T10:55:20+00:00"
-  },
-  {
-   "id": 47,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Checking",
-   "payload": {
-    "from": "GENERATING",
-    "to": "VALIDATING",
-    "attempt": 2
-   },
-   "created_at": "2026-12-04T10:59:20+00:00"
-  },
-  {
-   "id": 48,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.repair",
-   "level": "warning",
-   "message": "Repair 3: repeatability: rewards differ between runs",
-   "payload": {},
-   "created_at": "2026-12-04T11:01:20+00:00"
-  },
-  {
-   "id": 49,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Needs repair",
-   "payload": {
-    "from": "VALIDATING",
-    "to": "REPAIRING",
-    "attempt": 2
-   },
-   "created_at": "2026-12-04T11:01:21+00:00"
-  },
-  {
-   "id": 50,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Creating",
-   "payload": {
-    "from": "REPAIRING",
-    "to": "GENERATING",
-    "attempt": 3
-   },
-   "created_at": "2026-12-04T11:02:20+00:00"
-  },
-  {
-   "id": 51,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "info",
-   "message": "Checking",
-   "payload": {
-    "from": "GENERATING",
-    "to": "VALIDATING",
-    "attempt": 3
-   },
-   "created_at": "2026-12-04T11:06:20+00:00"
-  },
-  {
-   "id": 52,
-   "run_id": "demo",
-   "task_id": "demo-task-4",
-   "stage": null,
-   "type": "task.state",
-   "level": "warning",
-   "message": "Not passed",
-   "payload": {
-    "from": "VALIDATING",
-    "to": "REJECTED",
-    "attempt": 3
-   },
-   "created_at": "2026-12-04T11:06:50+00:00"
+   "created_at": "2026-12-04T11:25:12+00:00"
   },
   {
    "id": 53,
@@ -1141,7 +1141,7 @@
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Needs repair",
+   "message": "Fixing",
    "payload": {
     "from": "VALIDATING",
     "to": "REPAIRING",
@@ -1223,7 +1223,7 @@
    "stage": null,
    "type": "task.state",
    "level": "info",
-   "message": "Passed",
+   "message": "Ready",
    "payload": {
     "from": "VALIDATING",
     "to": "ACCEPTED",
@@ -1779,7 +1779,7 @@
    "slot": 1,
    "title": "Step alignment for IntRange",
    "state": "PACKAGED",
-   "label": "Passed (packaged)",
+   "label": "Ready (packaged)",
    "attempt": 0,
    "status_note": "All gates passed",
    "category": "parameter_processing",
@@ -1869,7 +1869,7 @@
    "slot": 2,
    "title": "Per-group auto_envvar_prefix override",
    "state": "PACKAGED",
-   "label": "Passed (packaged)",
+   "label": "Ready (packaged)",
    "attempt": 1,
    "status_note": "All gates passed",
    "category": "context_management",
@@ -1955,7 +1955,7 @@
    "slot": 3,
    "title": "Grouped option sections in help",
    "state": "PACKAGED",
-   "label": "Passed (packaged)",
+   "label": "Ready (packaged)",
    "attempt": 0,
    "status_note": "All gates passed",
    "category": "help_documentation",
@@ -2111,7 +2111,7 @@
    "slot": 5,
    "title": "Custom ETA formatter for progressbar",
    "state": "PACKAGED",
-   "label": "Passed (packaged)",
+   "label": "Ready (packaged)",
    "attempt": 1,
    "status_note": "All gates passed",
    "category": "termui_output",
@@ -2201,7 +2201,7 @@
    "slot": 4,
    "title": "Choice suggestions for near-miss values",
    "state": "PACKAGED",
-   "label": "Passed (packaged)",
+   "label": "Ready (packaged)",
    "attempt": 0,
    "status_note": "All gates passed",
    "category": "parameter_processing",
@@ -2232,7 +2232,7 @@
      "apply_ok": true
     }
    },
-   "updated_at": "2026-12-04T10:43:05+00:00",
+   "updated_at": "2026-12-04T11:25:10+00:00",
    "run_id": "demo",
    "candidate": {
     "title": "Choice suggestions for near-miss values",
@@ -3645,7 +3645,7 @@
     "duration_sec": 95.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:30:40+00:00"
+    "created_at": "2026-12-04T11:12:45+00:00"
    },
    {
     "id": "demo-task-6-nop-0",
@@ -3658,7 +3658,7 @@
     "duration_sec": 70.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:31:05+00:00"
+    "created_at": "2026-12-04T11:13:10+00:00"
    },
    {
     "id": "demo-task-6-nop-1",
@@ -3671,7 +3671,7 @@
     "duration_sec": 79.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:32:25+00:00"
+    "created_at": "2026-12-04T11:14:30+00:00"
    },
    {
     "id": "demo-task-6-nop-2",
@@ -3684,7 +3684,7 @@
     "duration_sec": 88.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:33:45+00:00"
+    "created_at": "2026-12-04T11:15:50+00:00"
    },
    {
     "id": "demo-task-6-oracle-0",
@@ -3697,7 +3697,7 @@
     "duration_sec": 70.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:31:05+00:00"
+    "created_at": "2026-12-04T11:13:10+00:00"
    },
    {
     "id": "demo-task-6-oracle-1",
@@ -3710,7 +3710,7 @@
     "duration_sec": 79.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:32:25+00:00"
+    "created_at": "2026-12-04T11:14:30+00:00"
    },
    {
     "id": "demo-task-6-oracle-2",
@@ -3723,7 +3723,7 @@
     "duration_sec": 88.0,
     "log_path": null,
     "details": {},
-    "created_at": "2026-12-04T10:33:45+00:00"
+    "created_at": "2026-12-04T11:15:50+00:00"
    },
    {
     "id": "demo-task-6-mut",
@@ -3867,7 +3867,7 @@
       }
      ]
     },
-    "created_at": "2026-12-04T10:37:25+00:00"
+    "created_at": "2026-12-04T11:19:30+00:00"
    },
    {
     "id": "demo-task-6-solver",
@@ -3882,7 +3882,7 @@
     "details": {
      "outcome": "solved"
     },
-    "created_at": "2026-12-04T10:42:45+00:00"
+    "created_at": "2026-12-04T11:24:50+00:00"
    }
   ]
  }

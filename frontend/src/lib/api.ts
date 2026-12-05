@@ -1,5 +1,5 @@
 import type {
-  CandidateOut, DemoBundle, Repository, RunDetail, RunEvent, RunSummary, SystemCheck, TaskDetail,
+  CandidateOut, DemoBundle, ExplainOut, Repository, RunDetail, RunEvent, RunSummary, SystemCheck, TaskDetail,
   TaskSummary, ValidationOut, VariationMatrix,
 } from "./types";
 
@@ -38,6 +38,8 @@ export const api = {
   validation: (id: string) => req<ValidationOut[]>(`/api/tasks/${id}/validation`),
   revalidate: (id: string) => req<{ started: boolean }>(`/api/tasks/${id}/validate`, { method: "POST" }),
   demo: () => req<DemoBundle>("/api/demo"),
+  explain: (id: string, question: string) =>
+    req<ExplainOut>(`/api/runs/${id}/explain`, { method: "POST", body: JSON.stringify({ question }) }),
   reportUrl: (id: string, format: "html" | "json") => `/api/runs/${id}/report?format=${format}`,
   exportUrl: (id: string) => `/api/runs/${id}/export`,
 };
